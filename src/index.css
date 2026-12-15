@@ -55,3 +55,19 @@
 .animate-fade-slide-up {
   animation: fadeSlideUp 0.35s ease-out forwards;
 }
+
+@keyframes lookbookPan {
+  0% {
+    transform: scale(1) translateY(0%);
+  }
+  50% {
+    transform: scale(1.08) translateY(-2%);
+  }
+  100% {
+    transform: scale(1) translateY(0%);
+  }
+}
+
+.animate-lookbook-pan {
+  animation: lookbookPan 8s ease-in-out infinite;
+}

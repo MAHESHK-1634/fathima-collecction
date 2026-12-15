@@ -40,7 +40,7 @@ export default function AccountDashboardPage() {
 
   return (
     <AccountLayout title="Dashboard">
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <span className="font-script text-2xl text-[#D2622A]">Assalamu Alaikum & Welcome,</span>
           <h1 className="font-serif text-3xl text-[#1C1C1C]">{user?.name}</h1>
@@ -90,9 +90,9 @@ export default function AccountDashboardPage() {
       </div>
 
       {/* Recent Orders */}
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 shadow-soft space-y-4">
+      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-6 shadow-soft space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-2xl text-[#1C1C1C]">Recent Orders</h2>
+          <h2 className="font-serif text-xl sm:text-2xl text-[#1C1C1C]">Recent Orders</h2>
           <Link
             to="/account/orders"
             className="inline-flex items-center gap-1 text-xs font-semibold text-[#D2622A] hover:underline"
@@ -106,23 +106,25 @@ export default function AccountDashboardPage() {
             <Link
               key={order.id}
               to={`/account/orders/${order.id}`}
-              className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#FDF3EA]/70 border border-[#EFE2D5] hover:border-[#D2622A] transition-colors"
+              className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#FDF3EA]/70 border border-[#EFE2D5] hover:border-[#D2622A] transition-colors"
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3 min-w-0">
                 <img
                   src={order.items?.[0]?.image}
                   alt={order.items?.[0]?.name}
-                  className="w-12 h-16 rounded-xl object-cover object-top bg-[#F6DCC6]"
+                  className="w-12 h-16 rounded-xl object-cover object-top bg-[#F6DCC6] shrink-0"
                 />
-                <div>
-                  <p className="text-sm font-semibold text-[#1C1C1C]">Order #{order.id}</p>
-                  <p className="text-xs text-[#7A4A22]">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#1C1C1C] truncate">
+                    Order #{order.id}
+                  </p>
+                  <p className="text-xs text-[#7A4A22] truncate">
                     {order.date} • {order.items?.length} item(s)
                   </p>
                 </div>
               </div>
-              <div className="text-right">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-white border border-[#EFE2D5] text-[11px] font-semibold text-[#D2622A]">
+              <div className="text-right shrink-0">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-white border border-[#EFE2D5] text-[11px] font-semibold text-[#D2622A]">
                   {order.status}
                 </span>
                 <p className="text-sm font-semibold text-[#1C1C1C] mt-1">

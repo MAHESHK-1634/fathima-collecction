@@ -160,7 +160,7 @@ export default function SearchOverlay({ isOpen, onClose }) {
                       <img
                         src={product.images[0]}
                         alt={product.name}
-                        className="w-14 h-18 object-cover rounded-xl bg-[#F6DCC6] shrink-0"
+                        className="w-14 h-[72px] object-cover rounded-xl bg-[#F6DCC6] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[11px] uppercase tracking-wider text-[#7A4A22]/80">

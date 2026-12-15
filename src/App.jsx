@@ -3,6 +3,7 @@ import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
 import { CartProvider } from './context/CartContext';
+import { AdminProvider } from './context/AdminContext';
 import AppRoutes from './routes/AppRoutes';
 
 export default function App() {
@@ -12,7 +13,9 @@ export default function App() {
         <AuthProvider>
           <WishlistProvider>
             <CartProvider>
-              <AppRoutes />
+              <AdminProvider>
+                <AppRoutes />
+              </AdminProvider>
             </CartProvider>
           </WishlistProvider>
         </AuthProvider>

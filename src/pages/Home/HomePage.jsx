@@ -17,7 +17,6 @@ export default function HomePage() {
   const { recentlyViewedIds } = useCart();
 
   const newArrivals = useMemo(() => productService.getNewArrivals(), []);
-  const trendingProducts = useMemo(() => productService.getTrendingProducts(), []);
   const bestSellers = useMemo(() => productService.getBestSellers(), []);
   const recommendedProducts = useMemo(() => productService.getRecommendedProducts(), []);
   const recentlyViewed = useMemo(
@@ -42,18 +41,7 @@ export default function HomePage() {
       {/* 5. New Arrivals (Signature Asymmetric Grid) */}
       <NewArrivalsSection products={newArrivals} />
 
-      {/* 6. Trending Products */}
-      <ProductCarousel
-        eyebrow="Most Loved Right Now"
-        title="Trending Styles"
-        subtitle="Festive favourites and statement silhouettes our shoppers are adding to bag today."
-        viewAllTo="/products?filter=trending"
-        viewAllLabel="Explore Trending"
-        products={trendingProducts}
-        bgClass="bg-white/60 border-y border-[#EFE2D5]"
-      />
-
-      {/* 7. Best Sellers */}
+      {/* 6. Best Sellers */}
       <ProductCarousel
         eyebrow="Customer Favourites"
         title="Best Sellers"
@@ -61,6 +49,7 @@ export default function HomePage() {
         viewAllTo="/products?sort=popular"
         viewAllLabel="Shop Best Sellers"
         products={bestSellers}
+        bgClass="bg-white/60 border-y border-[#EFE2D5]"
       />
 
       {/* 8. Promotional Banner + Social Proof */}

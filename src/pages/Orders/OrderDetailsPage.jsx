@@ -7,6 +7,7 @@ import {
   RefreshCw,
   XCircle,
   Package,
+  ArrowLeft,
 } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
 import { useAuth } from '../../context/AuthContext';
@@ -63,7 +64,7 @@ export default function OrderDetailsPage() {
 
   const handleReorder = () => {
     let addedCount = 0;
-    let skippedNames = [];
+    const skippedNames = [];
 
     order.items.forEach((item) => {
       const product = PRODUCTS.find((p) => p.id === item.productId || p.slug === item.slug);
@@ -99,43 +100,103 @@ export default function OrderDetailsPage() {
 
   return (
     <AccountLayout title={`Order #${order.id}`}>
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-7">
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#EFE2D5]">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#D2622A]">
-              Order Details
-            </span>
-            <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C] mt-1">
-              Order #{order.id}
-            </h1>
-            <p className="text-xs text-[#7A4A22] mt-1">
-              Placed on {order.date} • {order.paymentMethod}
-            </p>
-          </div>
+      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6 sm:space-y-7">
+        {/* Back link on mobile + Header */}
+        <div className="space-y-4 pb-5 border-b border-[#EFE2D5]">
+          <Link
+            to="/account/orders"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7A4A22] hover:text-[#D2622A]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to My Orders
+          </Link>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setInvoiceOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#EFE2D5] bg-[#FDF3EA] hover:bg-[#F6DCC6] text-xs font-semibold text-[#1C1C1C]"
-            >
-              <Printer className="w-3.5 h-3.5 text-[#D2622A]" /> Download Invoice
-            </button>
-            <button
-              type="button"
-              onClick={handleReorder}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-xs font-semibold transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" /> Re-order
-            </button>
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D2622A]">
+                Order Details
+              </span>
+              <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C] mt-0.5">
+                Order #{order.id}
+              </h1>
+              <p className="text-xs text-[#7A4A22] mt-1">
+                Placed on {order.date} • {order.paymentMethod}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setInvoiceOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full border border-[#EFE2D5] bg-[#FDF3EA] hover:bg-[#F6DCC6] text-xs font-semibold text-[#1C1C1C] min-h-[44px]"
+              >
+                <Printer className="w-3.5 h-3.5 text-[#D2622A] shrink-0" />
+                <span>Invoice</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleReorder}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-xs font-semibold transition-colors min-h-[44px]"
+              >
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                <span>Re-order</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* 6-Step Order Tracking Timeline */}
         {order.status !== 'Cancelled' ? (
           <div className="space-y-3">
-            <h2 className="font-serif text-xl text-[#1C1C1C]">Order Tracking Timeline</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-lg sm:text-xl text-[#1C1C1C]">
+                Order Tracking Timeline
+              </h2>
+              <span className="px-3 py-0.5 rounded-full bg-[#F6DCC6] text-[#D2622A] text-[11px] font-semibold">
+                {order.status}
+              </span>
+            </div>
+
+            {/* Mobile Vertical Stepper */}
+            <div className="sm:hidden bg-[#FDF3EA]/55 rounded-2xl border border-[#EFE2D5] p-4 space-y-3">
+              {TRACKING_STEPS.map((label, idx) => {
+                const stepNum = idx + 1;
+                const completed = stepNum <= activeStep;
+                const isLast = idx === TRACKING_STEPS.length - 1;
+                return (
+                  <div key={label} className="flex items-start gap-3">
+                    <div className="flex flex-col items-center">
+                      <CheckCircle2
+                        className={`w-5 h-5 shrink-0 ${
+                          completed ? 'text-[#2E9E5B]' : 'text-[#7A4A22]/30'
+                        }`}
+                      />
+                      {!isLast && (
+                        <span
+                          className={`w-[2px] h-4 mt-1 rounded-full ${
+                            stepNum < activeStep ? 'bg-[#2E9E5B]' : 'bg-[#EFE2D5]'
+                          }`}
+                        />
+                      )}
+                    </div>
+                    <div className="flex-1 flex items-center justify-between pt-0.5">
+                      <span
+                        className={`text-xs font-semibold ${
+                          completed ? 'text-[#1C1C1C]' : 'text-[#7A4A22]/60'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                      <span className="text-[10px] text-[#7A4A22]/75">
+                        {completed ? 'Completed' : 'Pending'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Tablet & Desktop Horizontal Grid */}
+            <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {TRACKING_STEPS.map((label, idx) => {
                 const stepNum = idx + 1;
                 const completed = stepNum <= activeStep;
@@ -167,46 +228,54 @@ export default function OrderDetailsPage() {
 
         {/* Ordered Items */}
         <div className="space-y-3">
-          <h2 className="font-serif text-xl text-[#1C1C1C]">Items in Order</h2>
+          <h2 className="font-serif text-lg sm:text-xl text-[#1C1C1C]">Items in Order</h2>
           {order.items?.map((item, idx) => (
             <div
               key={`${item.productId}-${idx}`}
-              className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FDF3EA]/55 border border-[#EFE2D5]"
+              className="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-[#FDF3EA]/55 border border-[#EFE2D5]"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-14 h-18 rounded-xl object-cover object-top bg-[#F6DCC6]"
-                />
-                <div className="min-w-0">
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-16 h-[84px] rounded-xl object-cover object-top bg-[#F6DCC6] shrink-0"
+              />
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-4">
                   <Link
                     to={`/product/${item.slug}`}
-                    className="text-sm font-medium text-[#1C1C1C] hover:text-[#D2622A] truncate block"
+                    className="text-sm font-medium text-[#1C1C1C] hover:text-[#D2622A] line-clamp-2"
                   >
                     {item.name}
                   </Link>
-                  <p className="text-xs text-[#7A4A22] mt-0.5">
-                    Size: {item.selectedSize} • Colour: {item.selectedColor} • Qty:{' '}
-                    {item.quantity}
+                  <p className="text-sm font-semibold text-[#1C1C1C] shrink-0">
+                    {formatPrice(item.price * item.quantity)}
                   </p>
                 </div>
+
+                <div className="flex flex-wrap gap-1.5 text-[11px] text-[#7A4A22]">
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    Size: {item.selectedSize}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    {item.selectedColor}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    Qty: {item.quantity}
+                  </span>
+                </div>
               </div>
-              <p className="text-sm font-semibold text-[#1C1C1C] shrink-0">
-                {formatPrice(item.price * item.quantity)}
-              </p>
             </div>
           ))}
         </div>
 
         {/* Shipping & Price Breakdown */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div className="p-4 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] space-y-1 text-xs">
             <p className="font-semibold uppercase tracking-wider text-[#D2622A]">
               Shipping Address
             </p>
             <p className="font-semibold text-[#1C1C1C]">{order.address?.fullName}</p>
-            <p className="text-[#7A4A22]">
+            <p className="text-[#7A4A22] leading-relaxed">
               {order.address?.house}, {order.address?.street}, {order.address?.area},{' '}
               {order.address?.city}, {order.address?.state} — {order.address?.pinCode}
             </p>
@@ -239,10 +308,10 @@ export default function OrderDetailsPage() {
         </div>
 
         {/* Secondary Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#EFE2D5]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#EFE2D5]">
           <Link
             to="/account/returns"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7A4A22] hover:text-[#D2622A]"
+            className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-4 py-2.5 sm:p-0 rounded-full border border-[#EFE2D5] sm:border-0 text-xs font-semibold text-[#7A4A22] hover:text-[#D2622A] min-h-[42px] sm:min-h-0"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Request Return / Exchange
           </Link>
@@ -251,7 +320,7 @@ export default function OrderDetailsPage() {
             <button
               type="button"
               onClick={() => setCancelModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D64545] hover:underline"
+              className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-4 py-2.5 sm:p-0 rounded-full border border-[#D64545]/30 sm:border-0 text-xs font-semibold text-[#D64545] hover:underline min-h-[42px] sm:min-h-0"
             >
               <XCircle className="w-3.5 h-3.5" /> Cancel Order
             </button>
@@ -263,17 +332,17 @@ export default function OrderDetailsPage() {
       <Modal
         isOpen={invoiceOpen}
         onClose={() => setInvoiceOpen(false)}
-        title={`Sample Invoice — #${order.id}`}
+        title={`Invoice #${order.id}`}
       >
-        <div className="bg-white rounded-2xl border border-[#EFE2D5] p-6 space-y-5 text-xs sm:text-sm">
-          <div className="flex justify-between items-start border-b border-[#EFE2D5] pb-4">
+        <div className="bg-white rounded-2xl border border-[#EFE2D5] p-4 sm:p-6 space-y-5 text-xs sm:text-sm">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-2 border-b border-[#EFE2D5] pb-4">
             <div>
-              <p className="font-serif text-xl font-semibold text-[#1C1C1C]">
+              <p className="font-serif text-lg sm:text-xl font-semibold text-[#1C1C1C]">
                 FATHIMA LADIS COLLECTION
               </p>
               <p className="text-xs text-[#7A4A22]">Customer Sample Tax Invoice (Demo)</p>
             </div>
-            <div className="text-right text-xs text-[#7A4A22]">
+            <div className="sm:text-right text-xs text-[#7A4A22]">
               <p>Order ID: #{order.id}</p>
               <p>Date: {order.date}</p>
             </div>
@@ -282,39 +351,41 @@ export default function OrderDetailsPage() {
           <div>
             <p className="text-xs font-semibold uppercase text-[#7A4A22]">Billed & Shipped To</p>
             <p className="font-medium text-[#1C1C1C] mt-1">{order.address?.fullName}</p>
-            <p className="text-xs text-[#7A4A22]">
+            <p className="text-xs text-[#7A4A22] leading-relaxed">
               {order.address?.house}, {order.address?.street}, {order.address?.city},{' '}
               {order.address?.state} — {order.address?.pinCode}
             </p>
           </div>
 
-          <table className="w-full text-left text-xs border-y border-[#EFE2D5]">
-            <thead>
-              <tr className="text-[#7A4A22] border-b border-[#EFE2D5]">
-                <th className="py-2">Item</th>
-                <th className="py-2">Variant</th>
-                <th className="py-2">Qty</th>
-                <th className="py-2 text-right">Amount</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#EFE2D5]">
-              {order.items?.map((item, i) => (
-                <tr key={i}>
-                  <td className="py-2.5 font-medium text-[#1C1C1C]">{item.name}</td>
-                  <td className="py-2.5 text-[#7A4A22]">
-                    {item.selectedSize} / {item.selectedColor}
-                  </td>
-                  <td className="py-2.5">{item.quantity}</td>
-                  <td className="py-2.5 text-right font-semibold">
-                    {formatPrice(item.price * item.quantity)}
-                  </td>
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full min-w-[360px] text-left text-xs border-y border-[#EFE2D5]">
+              <thead>
+                <tr className="text-[#7A4A22] border-b border-[#EFE2D5]">
+                  <th className="py-2 pr-2">Item</th>
+                  <th className="py-2 px-2">Variant</th>
+                  <th className="py-2 px-2">Qty</th>
+                  <th className="py-2 pl-2 text-right">Amount</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[#EFE2D5]">
+                {order.items?.map((item, i) => (
+                  <tr key={i}>
+                    <td className="py-2.5 pr-2 font-medium text-[#1C1C1C]">{item.name}</td>
+                    <td className="py-2.5 px-2 text-[#7A4A22]">
+                      {item.selectedSize} / {item.selectedColor}
+                    </td>
+                    <td className="py-2.5 px-2">{item.quantity}</td>
+                    <td className="py-2.5 pl-2 text-right font-semibold">
+                      {formatPrice(item.price * item.quantity)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <div className="flex justify-between items-center font-semibold text-base text-[#1C1C1C]">
-            <span>Total Paid / Payable ({order.paymentMethod})</span>
+          <div className="flex flex-wrap justify-between items-center gap-2 font-semibold text-sm sm:text-base text-[#1C1C1C]">
+            <span>Total ({order.paymentMethod})</span>
             <span>{formatPrice(order.total)}</span>
           </div>
 
@@ -322,7 +393,7 @@ export default function OrderDetailsPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D2622A] text-white text-xs font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#D2622A] text-white text-xs font-semibold min-h-[44px]"
             >
               <Printer className="w-4 h-4" /> Print Invoice
             </button>

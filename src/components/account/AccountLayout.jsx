@@ -38,8 +38,9 @@ export default function AccountLayout({ title, children }) {
         <Breadcrumbs items={[{ label: 'My Account', to: '/account' }, { label: title }]} />
 
         {/* Mobile Horizontal Tabs */}
-        <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
           {ACCOUNT_NAV.map((item) => {
+            const Icon = item.icon;
             const active = item.exact
               ? location.pathname === item.to
               : location.pathname.startsWith(item.to);
@@ -47,13 +48,23 @@ export default function AccountLayout({ title, children }) {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium border transition-colors min-h-[40px] ${
                   active
                     ? 'bg-[#D2622A] text-white border-[#D2622A]'
                     : 'bg-white text-[#7A4A22] border-[#EFE2D5]'
                 }`}
               >
-                {item.label}
+                <Icon className="w-3.5 h-3.5" />
+                <span>{item.label}</span>
+                {item.to === '/account/notifications' && unreadNotificationCount > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      active ? 'bg-white text-[#D2622A]' : 'bg-[#D2622A] text-white'
+                    }`}
+                  >
+                    {unreadNotificationCount}
+                  </span>
+                )}
               </Link>
             );
           })}

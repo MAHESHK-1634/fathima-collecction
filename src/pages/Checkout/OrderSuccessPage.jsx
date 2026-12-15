@@ -68,22 +68,24 @@ export default function OrderSuccessPage() {
             {lastOrder.items?.map((item) => (
               <div
                 key={`${item.id}-${item.selectedSize}-${item.selectedColor}`}
-                className="flex items-center justify-between gap-3 text-xs"
+                className="flex items-start justify-between gap-3 text-xs"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-start gap-3 min-w-0">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-10 h-12 rounded-lg object-cover object-top"
+                    className="w-12 h-16 rounded-lg object-cover object-top shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="font-medium text-[#1C1C1C] truncate">{item.name}</p>
-                    <p className="text-[#7A4A22]">
+                    <p className="font-medium text-[#1C1C1C] line-clamp-2 sm:truncate">
+                      {item.name}
+                    </p>
+                    <p className="text-[#7A4A22] mt-0.5">
                       {item.selectedSize} • {item.selectedColor} × {item.quantity}
                     </p>
                   </div>
                 </div>
-                <span className="font-semibold text-[#1C1C1C]">
+                <span className="font-semibold text-[#1C1C1C] shrink-0">
                   {formatPrice(item.price * item.quantity)}
                 </span>
               </div>

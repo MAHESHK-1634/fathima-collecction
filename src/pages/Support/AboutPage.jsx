@@ -1,14 +1,116 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Heart, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  Heart,
+  ShieldCheck,
+  Play,
+  Instagram,
+  Film,
+  Scissors,
+  Layers,
+  Ruler,
+  PackageCheck,
+  MessageCircle,
+} from 'lucide-react';
+import { BRAND_CONFIG } from '../../styles/designTokens';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
+import Modal from '../../components/common/Modal';
+import InstagramGallery from '../../components/home/InstagramGallery';
+
+const LOOKBOOK_REELS = [
+  {
+    id: 'reel-1',
+    title: 'Haldi & Festive Lehenga Styling',
+    duration: '0:28',
+    tag: 'Festive Reel',
+    caption: 'Pair our Marigold Embroidered Festive Set with temple jhumkas and soft curls.',
+    image: '/images/prod-yellow-festive.jpg',
+    secondaryImage: '/images/hero-festive.jpg',
+    productName: 'Marigold Embroidered Festive Set',
+    productLink: '/product/marigold-embroidered-festive-set',
+  },
+  {
+    id: 'reel-2',
+    title: 'How to Drape Banarasi Silk Effortlessly',
+    duration: '0:35',
+    tag: 'Drape Guide',
+    caption: 'Pinning pleats cleanly for all-evening comfort in our Royal Plum Banarasi Saree.',
+    image: '/images/prod-purple-saree.jpg',
+    secondaryImage: '/images/hero-silk-saree.jpg',
+    productName: 'Royal Plum Banarasi Silk Saree',
+    productLink: '/product/royal-plum-banarasi-silk-saree',
+  },
+  {
+    id: 'reel-3',
+    title: 'Day-to-Dinner Co-ord Transitions',
+    duration: '0:22',
+    tag: 'Styling Story',
+    caption: 'Layer the sheer floral cape for brunch and switch to statement earrings by evening.',
+    image: '/images/prod-floral-coord.jpg',
+    secondaryImage: '/images/prod-rose-organza-saree.jpg',
+    productName: 'Blush Floral Cape Co-ord Set',
+    productLink: '/product/blush-floral-cape-co-ord-set',
+  },
+  {
+    id: 'reel-4',
+    title: 'Inside the Olive Anarkali Twirl',
+    duration: '0:30',
+    tag: 'Atelier Look',
+    caption: '16-kali Chanderi silhouette lined in breathable cotton voile for effortless movement.',
+    image: '/images/prod-olive-anarkali.jpg',
+    secondaryImage: '/images/prod-terracotta-anarkali.jpg',
+    productName: 'Olive Zari Embroidered Anarkali',
+    productLink: '/product/olive-zari-embroidered-anarkali',
+  },
+];
+
+const CRAFT_PILLARS = [
+  {
+    step: '01',
+    icon: Layers,
+    title: 'Curated Fabrics',
+    detail:
+      'From Katan silk and Chanderi blends to cotton-mulmul linings, every fabric is selected for Indian weather and graceful drape.',
+  },
+  {
+    step: '02',
+    icon: Scissors,
+    title: 'Artisanal Detailing',
+    detail:
+      'Fine zari motifs, gotta patti borders, and delicate schiffli eyelet work finished with neat interior seams.',
+  },
+  {
+    step: '03',
+    icon: Ruler,
+    title: 'Inclusive Sizing (XS–XXL)',
+    detail:
+      'Thoughtfully graded Indian fits with transparent bust, waist, hip, and garment length measurements.',
+  },
+  {
+    step: '04',
+    icon: PackageCheck,
+    title: 'Thoughtful Care & Delivery',
+    detail:
+      'Carefully folded garment dispatch across India with a 7-day sample return and size exchange promise.',
+  },
+];
 
 export default function AboutPage() {
+  const [activeReel, setActiveReel] = useState(null);
+  const [reelFrame, setReelFrame] = useState(0);
+
+  const whatsappUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    'Hello Fathima Ladis Collection, I would love to learn more about your collections and styling.'
+  )}`;
+
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="py-6 sm:py-10 space-y-12 sm:space-y-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
         <Breadcrumbs items={[{ label: 'About Us' }]} />
 
-        {/* Hero Story Card */}
+        {/* 1. Hero Story Card */}
         <section className="bg-white rounded-[28px] border border-[#EFE2D5] overflow-hidden shadow-soft grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-7 sm:p-12 flex flex-col justify-center space-y-5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
@@ -26,13 +128,19 @@ export default function AboutPage() {
               Every silhouette balances comfortable fabrics—like mulmul-lined georgette, Chanderi
               silk, and featherlight organza—with warm, celebration-ready artistry.
             </p>
-            <div className="pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/products"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white text-sm font-medium min-h-[46px]"
               >
                 <span>Shop the Collection</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-[#EFE2D5] bg-[#FDF3EA] hover:bg-[#F6DCC6] text-[#1C1C1C] text-sm font-medium min-h-[46px]"
+              >
+                Talk to Our Stylists
               </Link>
             </div>
           </div>
@@ -46,7 +154,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Philosophy Pillars */}
+        {/* 2. Philosophy Pillars */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
             {
@@ -80,7 +188,213 @@ export default function AboutPage() {
             );
           })}
         </section>
+
+        {/* 3. Instagram Lookbook Reels / Video Stories */}
+        <section aria-label="Lookbook video stories" className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A] mb-1.5">
+                <Film className="w-3.5 h-3.5" /> Lookbook Reels & Styling Videos
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1C1C]">
+                In Motion: Festive & Everyday Styling
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#7A4A22] max-w-sm">
+              Tap any reel preview to watch styling highlights and shop the featured outfit.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {LOOKBOOK_REELS.map((reel) => (
+              <button
+                key={reel.id}
+                type="button"
+                onClick={() => {
+                  setActiveReel(reel);
+                  setReelFrame(0);
+                }}
+                className="group relative rounded-[24px] overflow-hidden aspect-[9/14] bg-[#4D2C12] text-left shadow-card hover:shadow-elevated transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D2622A]"
+              >
+                <img
+                  src={reel.image}
+                  alt={reel.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/90 via-[#1C1C1C]/20 to-[#1C1C1C]/25"
+                />
+
+                {/* Top Reel Badges */}
+                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-full bg-white/90 text-[#1C1C1C] text-[10px] font-semibold tracking-wider uppercase">
+                    {reel.tag}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-medium">
+                    {reel.duration}
+                  </span>
+                </div>
+
+                {/* Center Play Icon */}
+                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/90 group-hover:bg-[#D2622A] text-[#1C1C1C] group-hover:text-white flex items-center justify-center shadow-elevated transition-all group-hover:scale-110">
+                  <Play className="w-5 h-5 fill-current ml-0.5" />
+                </span>
+
+                {/* Bottom Caption */}
+                <div className="absolute bottom-0 inset-x-0 p-4 space-y-1">
+                  <h3 className="font-serif text-base sm:text-lg text-white leading-snug">
+                    {reel.title}
+                  </h3>
+                  <p className="text-[11px] text-[#F6DCC6]/90 line-clamp-2">{reel.caption}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Craft & Fabric Story Split */}
+        <section className="bg-[#F6DCC6]/55 rounded-[28px] border border-[#EFE2D5] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-5 h-72 sm:h-96 lg:h-full">
+            <img
+              src="/images/promo-lifestyle.jpg"
+              alt="Handwoven fabrics and warm editorial styling"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-6">
+            <div>
+              <span className="font-script text-2xl text-[#D2622A] block">
+                From Loom to Wardrobe
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1C1C] mt-1">
+                How We Curate Every Collection
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {CRAFT_PILLARS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.step}
+                    className="bg-white rounded-2xl border border-[#EFE2D5] p-4 space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <Icon className="w-4 h-4 text-[#D2622A]" />
+                      <span className="text-xs font-serif font-semibold text-[#7A4A22]/60">
+                        {item.step}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-semibold text-[#1C1C1C]">{item.title}</h3>
+                    <p className="text-xs text-[#7A4A22] leading-relaxed">{item.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       </div>
+
+      {/* 5. Reused Styled on Instagram Gallery */}
+      <InstagramGallery />
+
+      {/* 6. Community & WhatsApp Styling Concierge CTA */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="rounded-[28px] bg-[#4D2C12] text-[#FDF3EA] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-elevated">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F4C762]">
+              <Instagram className="w-3.5 h-3.5" /> Follow @fathimaladis • Personal Concierge
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-white">
+              Looking for Custom Sizing or Wedding Outfit Recommendations?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#FDF3EA]/80 leading-relaxed">
+              Connect with our stylists on WhatsApp or explore our curated sarees, festive sets,
+              and Anarkalis tailored for your upcoming celebration.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs sm:text-sm font-semibold min-h-[44px]"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
+            <Link
+              to="/products?filter=new"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FDF3EA] hover:bg-white text-[#1C1C1C] text-xs sm:text-sm font-medium min-h-[44px]"
+            >
+              <span>Browse New Arrivals</span>
+              <ArrowRight className="w-4 h-4 text-[#D2622A]" />
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      {/* Lookbook Reel Preview Modal */}
+      <Modal
+        isOpen={Boolean(activeReel)}
+        onClose={() => setActiveReel(null)}
+        title={activeReel?.title || 'Lookbook Story'}
+        maxWidth="max-w-lg"
+      >
+        {activeReel && (
+          <div className="space-y-4">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#4D2C12]">
+              <img
+                src={reelFrame === 0 ? activeReel.image : activeReel.secondaryImage}
+                alt={activeReel.title}
+                className="w-full h-full object-cover object-top animate-lookbook-pan"
+              />
+              <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-[11px] font-medium">
+                @fathimaladis • {activeReel.duration} Lookbook Preview
+              </div>
+              <div className="absolute bottom-3 inset-x-3 flex gap-2">
+                {[activeReel.image, activeReel.secondaryImage].map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setReelFrame(idx)}
+                    className={`flex-1 h-1.5 rounded-full transition-colors ${
+                      reelFrame === idx ? 'bg-white' : 'bg-white/40'
+                    }`}
+                    aria-label={`View lookbook angle ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <p className="text-sm text-[#7A4A22] leading-relaxed">{activeReel.caption}</p>
+
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#EFE2D5]">
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-wider text-[#D2622A] font-semibold">
+                  Featured Outfit
+                </p>
+                <p className="text-sm font-medium text-[#1C1C1C] truncate">
+                  {activeReel.productName}
+                </p>
+              </div>
+              <Link
+                to={activeReel.productLink}
+                onClick={() => setActiveReel(null)}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white text-xs font-semibold shrink-0"
+              >
+                <span>Shop Look</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

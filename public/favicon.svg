@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#4D2C12" />
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#E8A317" stroke-opacity="0.45" stroke-width="1.5" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="Georgia, 'Playfair Display', serif"
+    font-size="36"
+    font-weight="600"
+    fill="#FDF3EA"
+  >
+    F
+  </text>
+  <circle cx="45" cy="44" r="3" fill="#E8A317" />
+</svg>

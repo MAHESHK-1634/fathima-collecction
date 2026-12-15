@@ -516,27 +516,27 @@ export default function ProductDetailsPage() {
       </div>
 
       {/* Sticky Mobile Add to Cart Bar */}
-      <div className="fixed bottom-14 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#EFE2D5] px-4 py-2.5 flex items-center justify-between gap-3 shadow-elevated">
-        <div>
-          <p className="text-xs font-medium text-[#7A4A22] truncate max-w-[140px]">
-            {product.name}
+      <div className="fixed bottom-[57px] inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#EFE2D5] px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-elevated">
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-medium text-[#7A4A22] truncate">{product.name}</p>
+          <p className="text-sm sm:text-base font-semibold text-[#1C1C1C]">
+            {formatPrice(product.price)}
           </p>
-          <p className="text-base font-semibold text-[#1C1C1C]">{formatPrice(product.price)}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handleAddToCart}
             disabled={currentComboStock <= 0}
-            className="px-4 py-2.5 rounded-full bg-[#1C1C1C] text-white text-xs font-semibold min-h-[42px]"
+            className="px-3.5 py-2.5 rounded-full bg-[#1C1C1C] text-white text-xs font-semibold min-h-[42px]"
           >
-            Add to Cart
+            Add to Bag
           </button>
           <button
             type="button"
             onClick={handleBuyNow}
             disabled={currentComboStock <= 0}
-            className="px-4 py-2.5 rounded-full bg-[#D2622A] text-white text-xs font-semibold min-h-[42px]"
+            className="px-3.5 py-2.5 rounded-full bg-[#D2622A] text-white text-xs font-semibold min-h-[42px]"
           >
             Buy Now
           </button>

@@ -61,7 +61,7 @@ export default function ReturnsPage() {
 
   return (
     <AccountLayout title="Return & Exchange">
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">
             Return & Exchange Requests
@@ -73,7 +73,7 @@ export default function ReturnsPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="p-5 sm:p-6 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] space-y-4"
+          className="p-4 sm:p-6 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -111,35 +111,41 @@ export default function ReturnsPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {['Exchange', 'Refund'].map((type) => (
-              <button
-                key={type}
-                type="button"
-                onClick={() => setRequestType(type)}
-                className={`px-5 py-2 rounded-full text-xs font-semibold border transition-colors ${
-                  requestType === type
-                    ? 'bg-[#D2622A] text-white border-[#D2622A]'
-                    : 'bg-white text-[#7A4A22] border-[#EFE2D5]'
-                }`}
-              >
-                {type}
-              </button>
-            ))}
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 sm:flex gap-2.5">
+              {['Exchange', 'Refund'].map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => setRequestType(type)}
+                  className={`px-5 py-2.5 rounded-full text-xs font-semibold border transition-colors min-h-[42px] ${
+                    requestType === type
+                      ? 'bg-[#D2622A] text-white border-[#D2622A]'
+                      : 'bg-white text-[#7A4A22] border-[#EFE2D5]'
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
 
             {requestType === 'Exchange' && (
-              <select
-                value={replacementSize}
-                onChange={(e) => setReplacementSize(e.target.value)}
-                aria-label="Replacement size"
-                className="h-9 px-3 rounded-full bg-white border border-[#EFE2D5] text-xs font-semibold text-[#1C1C1C]"
-              >
-                {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((sz) => (
-                  <option key={sz} value={sz}>
-                    Replacement Size: {sz}
-                  </option>
-                ))}
-              </select>
+              <div>
+                <label className="text-xs font-medium text-[#7A4A22] block mb-1">
+                  Replacement Size
+                </label>
+                <select
+                  value={replacementSize}
+                  onChange={(e) => setReplacementSize(e.target.value)}
+                  className="w-full sm:w-56 h-11 px-3.5 rounded-xl bg-white border border-[#EFE2D5] text-sm font-medium text-[#1C1C1C] focus:outline-none focus:border-[#D2622A]"
+                >
+                  {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((sz) => (
+                    <option key={sz} value={sz}>
+                      Size {sz}
+                    </option>
+                  ))}
+                </select>
+              </div>
             )}
           </div>
 
@@ -171,24 +177,26 @@ export default function ReturnsPage() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#EFE2D5] text-xs font-medium text-[#7A4A22] cursor-pointer">
-              <Camera className="w-4 h-4 text-[#D2622A]" />
-              <span>Upload Product Photo</span>
-              <input type="file" accept="image/*" onChange={handlePhoto} className="sr-only" />
-            </label>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-3">
+              <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#EFE2D5] text-xs font-medium text-[#7A4A22] cursor-pointer min-h-[42px]">
+                <Camera className="w-4 h-4 text-[#D2622A]" />
+                <span>Upload Photo</span>
+                <input type="file" accept="image/*" onChange={handlePhoto} className="sr-only" />
+              </label>
 
-            {photoPreview && (
-              <img
-                src={photoPreview}
-                alt="Return upload preview"
-                className="w-12 h-12 rounded-xl object-cover border border-[#EFE2D5]"
-              />
-            )}
+              {photoPreview && (
+                <img
+                  src={photoPreview}
+                  alt="Return upload preview"
+                  className="w-11 h-11 rounded-xl object-cover border border-[#EFE2D5]"
+                />
+              )}
+            </div>
 
             <button
               type="submit"
-              className="ml-auto px-6 py-2.5 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white text-xs sm:text-sm font-medium min-h-[44px]"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white text-xs sm:text-sm font-medium min-h-[44px]"
             >
               Submit Request
             </button>
@@ -201,22 +209,22 @@ export default function ReturnsPage() {
           {returns.map((req) => (
             <div
               key={req.id}
-              className="p-4 rounded-2xl border border-[#EFE2D5] flex flex-wrap items-center justify-between gap-3"
+              className="p-4 rounded-2xl border border-[#EFE2D5] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-full bg-[#F6DCC6] flex items-center justify-center text-[#D2622A] shrink-0">
                   <RefreshCw className="w-4 h-4" />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#1C1C1C]">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#1C1C1C] break-words">
                     {req.id} • {req.type} ({req.productName})
                   </p>
-                  <p className="text-xs text-[#7A4A22] mt-0.5">
+                  <p className="text-xs text-[#7A4A22] mt-0.5 leading-relaxed">
                     Order #{req.orderId} • {req.reason}
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] text-xs font-semibold">
+              <span className="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] text-xs font-semibold">
                 {req.status}
               </span>
             </div>

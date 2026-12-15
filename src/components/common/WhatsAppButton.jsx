@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Mail, MessageCircle } from 'lucide-react';
 import { BRAND_CONFIG } from '../../styles/designTokens';
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 360);
@@ -20,8 +21,14 @@ export default function FloatingActions() {
     'Hello Fathima Ladis Collection, I would like assistance with your fashion collection.'
   )}`;
 
+  // Lift floating buttons above sticky mobile action bar on cart/product pages
+  const hasMobileStickyBar = pathname === '/cart' || pathname.startsWith('/product/');
+  const mobileBottomCls = hasMobileStickyBar ? 'bottom-36' : 'bottom-20';
+
   return (
-    <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5">
+    <div
+      className={`fixed ${mobileBottomCls} lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5`}
+    >
       {showTop && (
         <button
           type="button"
@@ -38,7 +45,7 @@ export default function FloatingActions() {
         to="/contact"
         aria-label="Contact Us"
         title="Contact customer support"
-        className="group flex items-center gap-2 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white px-4 py-2.5 shadow-elevated text-xs font-medium tracking-wide transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
+        className="group flex items-center gap-2 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium tracking-wide transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
       >
         <Mail className="w-4 h-4 shrink-0" />
         <span className="hidden sm:inline">Contact Us</span>
