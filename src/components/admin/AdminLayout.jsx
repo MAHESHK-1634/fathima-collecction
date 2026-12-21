@@ -3,21 +3,25 @@ import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
 import ToastContainer from '../feedback/Toast';
 import { useAdmin } from '../../context/AdminContext';
-import { adminService } from '../../services/adminService';
 
 export default function AdminLayout({ breadcrumb = 'Dashboard', children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { unreadCount } = useAdmin();
+  const { unreadCount, adminOrders, adminReturns } = useAdmin();
 
   const badges = useMemo(() => {
-    const snap = adminService.getDashboardSnapshot(1);
+    const pendingOrders = adminOrders.filter(
+      (o) => o.status === 'Processing' || o.status === 'Order Placed' || o.status === 'Shipped'
+    ).length;
+    const pendingReturns = adminReturns.filter(
+      (r) => r.status === 'Pending' || r.status === 'Requested'
+    ).length;
     return {
-      pendingOrders: snap.kpis.pendingOrders,
-      pendingReturns: snap.kpis.returnRequests,
+      pendingOrders,
+      pendingReturns,
       unreadAlerts: unreadCount,
     };
-  }, [unreadCount]);
+  }, [adminOrders, adminReturns, unreadCount]);
 
   return (
     <div className="min-h-screen bg-[#F7F7F7] text-[#1C1C1C] flex">

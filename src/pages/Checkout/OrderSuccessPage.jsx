@@ -1,11 +1,28 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Package, ArrowRight } from 'lucide-react';
+import {
+  CheckCircle2,
+  Package,
+  ArrowRight,
+  MessageCircle,
+  Copy,
+  Check,
+  ChevronDown,
+} from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useToast } from '../../context/ToastContext';
 import { formatPrice } from '../../utils/formatPrice';
+import {
+  buildAdminOrderWhatsAppText,
+  buildAdminOrderWhatsAppUrl,
+} from '../../utils/whatsappOrderMessage';
 import EmptyState from '../../components/common/EmptyState';
 
 export default function OrderSuccessPage() {
   const { lastOrder } = useCart();
+  const { showToast } = useToast();
+  const [showMessagePreview, setShowMessagePreview] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   if (!lastOrder) {
     return (
@@ -21,9 +38,19 @@ export default function OrderSuccessPage() {
     );
   }
 
+  const whatsappText = buildAdminOrderWhatsAppText(lastOrder);
+  const whatsappUrl = buildAdminOrderWhatsAppUrl(lastOrder);
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(whatsappText);
+    setCopied(true);
+    showToast('Order WhatsApp message copied!', 'success');
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div className="py-10 sm:py-16 px-4">
-      <div className="max-w-2xl mx-auto bg-white rounded-[28px] border border-[#EFE2D5] shadow-elevated p-6 sm:p-10 space-y-6 animate-fade-slide-up">
+      <div className="max-w-2xl mx-auto bg-white rounded-[28px] border border-[#EFE2D5] shadow-elevated p-5 sm:p-10 space-y-6 animate-fade-slide-up">
         <div className="text-center space-y-3">
           <div className="w-16 h-16 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] flex items-center justify-center mx-auto animate-heart-pop">
             <CheckCircle2 className="w-9 h-9" />
@@ -41,7 +68,7 @@ export default function OrderSuccessPage() {
         </div>
 
         {/* Summary Box */}
-        <div className="bg-[#FDF3EA] rounded-2xl border border-[#EFE2D5] p-5 space-y-4">
+        <div className="bg-[#FDF3EA] rounded-2xl border border-[#EFE2D5] p-4 sm:p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
               <p className="font-semibold uppercase tracking-wider text-[#7A4A22]/75">
@@ -93,7 +120,59 @@ export default function OrderSuccessPage() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        {/* WhatsApp Admin Notification Action + Formatted Message Preview */}
+        <div className="rounded-2xl border border-[#25D366]/35 bg-[#25D366]/10 p-4 sm:p-5 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#146C35]">
+                WhatsApp Order Notification
+              </p>
+              <p className="text-xs text-[#1C1C1C]/80 mt-0.5">
+                Send full order, customer address & product image link to Admin WhatsApp.
+              </p>
+            </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold shrink-0 min-h-[42px]"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Send to Admin WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 border-t border-[#25D366]/20 text-xs">
+            <button
+              type="button"
+              onClick={() => setShowMessagePreview((v) => !v)}
+              className="inline-flex items-center gap-1 font-semibold text-[#146C35]"
+            >
+              <span>{showMessagePreview ? 'Hide' : 'Preview'} Formatted Message</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  showMessagePreview ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1 font-semibold text-[#146C35]"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy Message'}</span>
+            </button>
+          </div>
+
+          {showMessagePreview && (
+            <pre className="p-3.5 rounded-xl bg-white border border-[#EFE2D5] text-[11px] text-[#1C1C1C] whitespace-pre-wrap font-sans leading-relaxed overflow-x-auto">
+              {whatsappText}
+            </pre>
+          )}
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
           <Link
             to={`/account/orders/${lastOrder.id}`}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-sm font-medium transition-colors min-h-[46px]"

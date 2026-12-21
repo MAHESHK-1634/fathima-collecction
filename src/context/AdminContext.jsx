@@ -3,7 +3,9 @@ import {
   ADMIN_ACTIVITY_LOGS_INIT,
   ADMIN_CUSTOMERS_SAMPLE,
   ADMIN_NOTIFICATIONS_INIT,
+  ADMIN_REVIEWS_SEED,
   ADMIN_ROLES,
+  ADMIN_STOCK_MOVEMENTS_SEED,
   DEMO_ADMIN_USER,
 } from '../data/adminData';
 import { PRODUCTS } from '../data/products';
@@ -37,6 +39,14 @@ function readJson(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function mergeSeedById(key, seedItems) {
+  const existing = readJson(key, null);
+  if (!Array.isArray(existing) || existing.length === 0) return seedItems;
+  const existingIds = new Set(existing.map((item) => item.id));
+  const missing = seedItems.filter((item) => !existingIds.has(item.id));
+  return missing.length > 0 ? [...existing, ...missing] : existing;
 }
 
 const INIT_CATEGORIES = CATEGORIES.map((c, idx) => ({
@@ -156,10 +166,10 @@ export function AdminProvider({ children }) {
   const [adminUser, setAdminUser] = useState(() => readJson(ADMIN_SESSION_KEY, null));
   const [sessionExpired, setSessionExpired] = useState(false);
   const [notifications, setNotifications] = useState(() =>
-    readJson(ADMIN_NOTIFS_KEY, ADMIN_NOTIFICATIONS_INIT)
+    mergeSeedById(ADMIN_NOTIFS_KEY, ADMIN_NOTIFICATIONS_INIT)
   );
   const [activityLogs, setActivityLogs] = useState(() =>
-    readJson(ADMIN_LOGS_KEY, ADMIN_ACTIVITY_LOGS_INIT)
+    mergeSeedById(ADMIN_LOGS_KEY, ADMIN_ACTIVITY_LOGS_INIT)
   );
 
   // Full Admin Store CRUD States
@@ -178,50 +188,34 @@ export function AdminProvider({ children }) {
     readJson(ADMIN_CATEGORIES_KEY, INIT_CATEGORIES)
   );
   const [stockMovements, setStockMovements] = useState(() =>
-    readJson(ADMIN_STOCK_LOGS_KEY, [
-      {
-        id: 'MOV-101',
-        sku: 'FLC-FW-101',
-        productName: 'Marigold Embroidered Festive Set',
-        variant: 'M / Marigold Yellow',
-        delta: '+6',
-        reason: 'New batch restock',
-        date: '2026-12-14 18:40',
-      },
-      {
-        id: 'MOV-102',
-        sku: 'FLC-SR-103',
-        productName: 'Royal Plum Banarasi Silk Saree',
-        variant: 'Free Size / Royal Plum',
-        delta: '-1',
-        reason: 'Order #FLC-2026-8905 dispatched',
-        date: '2026-12-08 15:10',
-      },
-    ])
+    mergeSeedById(ADMIN_STOCK_LOGS_KEY, ADMIN_STOCK_MOVEMENTS_SEED)
   );
   const [adminOrders, setAdminOrders] = useState(() =>
-    readJson('flc_orders_v1', SAMPLE_ORDERS).map((o) => ({
+    mergeSeedById('flc_orders_v1', SAMPLE_ORDERS).map((o) => ({
       ...o,
       paymentStatus:
-        o.paymentMethod?.includes('Online') || o.status === 'Delivered' ? 'Paid' : 'Pending',
-      codStatus: o.paymentMethod === 'Cash on Delivery'
-        ? o.status === 'Delivered'
-          ? 'Collected'
-          : o.status === 'Cancelled'
-          ? 'Cancelled'
-          : 'Pending Collection'
-        : 'N/A',
+        o.paymentStatus ||
+        (o.paymentMethod?.includes('Online') || o.status === 'Delivered' ? 'Paid' : 'Pending'),
+      codStatus:
+        o.codStatus ||
+        (o.paymentMethod === 'Cash on Delivery'
+          ? o.status === 'Delivered'
+            ? 'Collected'
+            : o.status === 'Cancelled'
+            ? 'Cancelled'
+            : 'Pending Collection'
+          : 'N/A'),
       courier: o.courier || 'BlueDart Express (Demo)',
       trackingId: o.trackingId || `BD${String(o.id).slice(-4)}992IN`,
-      expectedDelivery: o.expectedDelivery || '2026-12-19',
+      expectedDelivery: o.expectedDelivery || '2026-12-24',
       notes: o.notes || '',
     }))
   );
   const [adminReturns, setAdminReturns] = useState(() =>
-    readJson('flc_returns_v1', SAMPLE_RETURNS)
+    mergeSeedById('flc_returns_v1', SAMPLE_RETURNS)
   );
   const [adminCustomers, setAdminCustomers] = useState(() =>
-    readJson(ADMIN_CUSTOMERS_KEY, ADMIN_CUSTOMERS_SAMPLE)
+    mergeSeedById(ADMIN_CUSTOMERS_KEY, ADMIN_CUSTOMERS_SAMPLE)
   );
   const [adminCoupons, setAdminCoupons] = useState(() =>
     readJson(ADMIN_COUPONS_KEY, INIT_COUPONS)
@@ -233,10 +227,10 @@ export function AdminProvider({ children }) {
     )
   );
   const [adminReviews, setAdminReviews] = useState(() =>
-    readJson(
-      ADMIN_REVIEWS_KEY,
-      REVIEWS.map((r) => ({ ...r, status: 'Approved', moderationNote: '' }))
-    )
+    mergeSeedById(ADMIN_REVIEWS_KEY, [
+      ...REVIEWS.map((r) => ({ ...r, status: 'Approved', moderationNote: '' })),
+      ...ADMIN_REVIEWS_SEED,
+    ])
   );
   const [staffList, setStaffList] = useState(() => readJson(ADMIN_STAFF_KEY, INIT_STAFF));
   const [rolesList, setRolesList] = useState(() => readJson(ADMIN_ROLES_KEY, ADMIN_ROLES));

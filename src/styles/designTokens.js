@@ -36,8 +36,8 @@ export const BRAND_CONFIG = {
   shortName: 'FATHIMA',
   subBrand: 'LADIS COLLECTION',
   tagline: 'Timeless Indian elegance crafted for the modern woman.',
-  // Configurable WhatsApp placeholder (do not hardcode a real business number)
-  whatsappNumber: '910000000000',
+  // Configured WhatsApp business/admin number (+91 84284 79218)
+  whatsappNumber: '918428479218',
   supportEmail: 'care@fathimaladiscollection.example',
   supportHours: 'Mon - Sat, 10 AM to 7 PM IST',
   freeShippingThreshold: 999,

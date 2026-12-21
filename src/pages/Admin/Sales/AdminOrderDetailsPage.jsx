@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Printer, CheckCircle2, Save } from 'lucide-react';
+import { ArrowLeft, Printer, CheckCircle2, Save, MessageCircle } from 'lucide-react';
+import { buildAdminOrderWhatsAppUrl } from '../../../utils/whatsappOrderMessage';
 import { useAdmin } from '../../../context/AdminContext';
 import { useToast } from '../../../context/ToastContext';
 import { formatPrice } from '../../../utils/formatPrice';
@@ -82,13 +83,23 @@ export default function AdminOrderDetailsPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setInvoiceOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EAEAEA] hover:border-[#D2622A] text-xs font-semibold text-[#1C1C1C]"
-          >
-            <Printer className="w-4 h-4 text-[#D2622A]" /> Print / Sample Invoice
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={buildAdminOrderWhatsAppUrl(order)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Alert
+            </a>
+            <button
+              type="button"
+              onClick={() => setInvoiceOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EAEAEA] hover:border-[#D2622A] text-xs font-semibold text-[#1C1C1C]"
+            >
+              <Printer className="w-4 h-4 text-[#D2622A]" /> Print / Sample Invoice
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

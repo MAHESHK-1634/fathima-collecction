@@ -34,7 +34,7 @@ import {
 } from '../pages/Support/PolicyPages';
 import NotFoundPage from '../pages/NotFound/NotFoundPage';
 
-// Admin Phase 1 imports
+// Admin Modules
 import ProtectedAdminRoute from '../components/admin/ProtectedAdminRoute';
 import {
   AdminLoginPage,
@@ -42,9 +42,32 @@ import {
   AdminResetPasswordPage,
 } from '../pages/Admin/Auth/AdminAuthPages';
 import AdminDashboardPage from '../pages/Admin/Dashboard/AdminDashboardPage';
+import AdminProductsPage from '../pages/Admin/Catalog/AdminProductsPage';
+import AdminProductFormPage from '../pages/Admin/Catalog/AdminProductFormPage';
+import AdminCategoriesPage from '../pages/Admin/Catalog/AdminCategoriesPage';
+import AdminInventoryPage from '../pages/Admin/Catalog/AdminInventoryPage';
+import AdminSkuPage from '../pages/Admin/Catalog/AdminSkuPage';
+import AdminOrdersPage from '../pages/Admin/Sales/AdminOrdersPage';
+import AdminOrderDetailsPage from '../pages/Admin/Sales/AdminOrderDetailsPage';
+import AdminDeliveryPage from '../pages/Admin/Sales/AdminDeliveryPage';
+import AdminReturnsPage from '../pages/Admin/Sales/AdminReturnsPage';
+import AdminCustomersPage from '../pages/Admin/Sales/AdminCustomersPage';
+import AdminCustomerDetailsPage from '../pages/Admin/Sales/AdminCustomerDetailsPage';
+import AdminCouponsPage from '../pages/Admin/Marketing/AdminCouponsPage';
+import AdminContentPage from '../pages/Admin/Marketing/AdminContentPage';
+import AdminReviewsPage from '../pages/Admin/Marketing/AdminReviewsPage';
+import AdminPaymentsPage from '../pages/Admin/Finance/AdminPaymentsPage';
+import AdminShippingPage from '../pages/Admin/Finance/AdminShippingPage';
+import AdminReportsPage from '../pages/Admin/Analytics/AdminReportsPage';
+import AdminStaffPage from '../pages/Admin/Management/AdminStaffPage';
+import AdminRolesPage from '../pages/Admin/Management/AdminRolesPage';
+import {
+  AdminActivityLogsPage,
+  AdminNotificationsPage,
+} from '../pages/Admin/Management/AdminManagementPages';
+import AdminSettingsPage from '../pages/Admin/Settings/AdminSettingsPage';
 import {
   AdminNotFoundPage,
-  AdminPhasePendingPage,
   AdminUnauthorizedPage,
 } from '../pages/Admin/Errors/AdminErrorPages';
 
@@ -71,7 +94,7 @@ export default function AppRoutes() {
           <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
           <Route path="/admin/unauthorized" element={<AdminUnauthorizedPage />} />
 
-          {/* Admin Phase 1 – Dashboard */}
+          {/* Main */}
           <Route
             path="/admin/dashboard"
             element={
@@ -81,12 +104,12 @@ export default function AppRoutes() {
             }
           />
 
-          {/* Admin Phase 2 – Product & Inventory */}
+          {/* Catalog */}
           <Route
             path="/admin/products"
             element={
               <ProtectedAdminRoute moduleKey="products">
-                <AdminPhasePendingPage title="Product Management" phase="Admin Phase 2" />
+                <AdminProductsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -94,7 +117,7 @@ export default function AppRoutes() {
             path="/admin/products/add"
             element={
               <ProtectedAdminRoute moduleKey="products">
-                <AdminPhasePendingPage title="Add New Product" phase="Admin Phase 2" />
+                <AdminProductFormPage />
               </ProtectedAdminRoute>
             }
           />
@@ -102,7 +125,7 @@ export default function AppRoutes() {
             path="/admin/products/:id"
             element={
               <ProtectedAdminRoute moduleKey="products">
-                <AdminPhasePendingPage title="Product Details" phase="Admin Phase 2" />
+                <AdminProductFormPage />
               </ProtectedAdminRoute>
             }
           />
@@ -110,7 +133,7 @@ export default function AppRoutes() {
             path="/admin/products/:id/edit"
             element={
               <ProtectedAdminRoute moduleKey="products">
-                <AdminPhasePendingPage title="Edit Product" phase="Admin Phase 2" />
+                <AdminProductFormPage />
               </ProtectedAdminRoute>
             }
           />
@@ -118,7 +141,7 @@ export default function AppRoutes() {
             path="/admin/categories"
             element={
               <ProtectedAdminRoute moduleKey="categories">
-                <AdminPhasePendingPage title="Category Management" phase="Admin Phase 2" />
+                <AdminCategoriesPage />
               </ProtectedAdminRoute>
             }
           />
@@ -126,7 +149,7 @@ export default function AppRoutes() {
             path="/admin/categories/add"
             element={
               <ProtectedAdminRoute moduleKey="categories">
-                <AdminPhasePendingPage title="Add Category" phase="Admin Phase 2" />
+                <AdminCategoriesPage />
               </ProtectedAdminRoute>
             }
           />
@@ -134,7 +157,7 @@ export default function AppRoutes() {
             path="/admin/inventory"
             element={
               <ProtectedAdminRoute moduleKey="inventory">
-                <AdminPhasePendingPage title="Inventory Management" phase="Admin Phase 2" />
+                <AdminInventoryPage />
               </ProtectedAdminRoute>
             }
           />
@@ -142,17 +165,17 @@ export default function AppRoutes() {
             path="/admin/sku"
             element={
               <ProtectedAdminRoute moduleKey="sku">
-                <AdminPhasePendingPage title="SKU Management" phase="Admin Phase 2" />
+                <AdminSkuPage />
               </ProtectedAdminRoute>
             }
           />
 
-          {/* Admin Phase 3 – Sales & Orders */}
+          {/* Sales */}
           <Route
             path="/admin/orders"
             element={
               <ProtectedAdminRoute moduleKey="orders">
-                <AdminPhasePendingPage title="Order Management" phase="Admin Phase 3" />
+                <AdminOrdersPage />
               </ProtectedAdminRoute>
             }
           />
@@ -160,7 +183,7 @@ export default function AppRoutes() {
             path="/admin/orders/:id"
             element={
               <ProtectedAdminRoute moduleKey="orders">
-                <AdminPhasePendingPage title="Order Details" phase="Admin Phase 3" />
+                <AdminOrderDetailsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -168,7 +191,7 @@ export default function AppRoutes() {
             path="/admin/delivery"
             element={
               <ProtectedAdminRoute moduleKey="delivery">
-                <AdminPhasePendingPage title="Delivery Management" phase="Admin Phase 3" />
+                <AdminDeliveryPage />
               </ProtectedAdminRoute>
             }
           />
@@ -176,7 +199,7 @@ export default function AppRoutes() {
             path="/admin/returns"
             element={
               <ProtectedAdminRoute moduleKey="returns">
-                <AdminPhasePendingPage title="Return & Exchange Management" phase="Admin Phase 3" />
+                <AdminReturnsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -184,7 +207,7 @@ export default function AppRoutes() {
             path="/admin/customers"
             element={
               <ProtectedAdminRoute moduleKey="customers">
-                <AdminPhasePendingPage title="Customer Management" phase="Admin Phase 3" />
+                <AdminCustomersPage />
               </ProtectedAdminRoute>
             }
           />
@@ -192,17 +215,33 @@ export default function AppRoutes() {
             path="/admin/customers/:id"
             element={
               <ProtectedAdminRoute moduleKey="customers">
-                <AdminPhasePendingPage title="Customer Details" phase="Admin Phase 3" />
+                <AdminCustomerDetailsPage />
               </ProtectedAdminRoute>
             }
           />
 
-          {/* Admin Phase 4 – Marketing & Finance */}
+          {/* Marketing */}
           <Route
             path="/admin/coupons"
             element={
               <ProtectedAdminRoute moduleKey="coupons">
-                <AdminPhasePendingPage title="Coupons & Promotions" phase="Admin Phase 4" />
+                <AdminCouponsPage />
+              </ProtectedAdminRoute>
+            }
+          />
+          <Route
+            path="/admin/coupons/add"
+            element={
+              <ProtectedAdminRoute moduleKey="coupons">
+                <AdminCouponsPage />
+              </ProtectedAdminRoute>
+            }
+          />
+          <Route
+            path="/admin/coupons/:id/edit"
+            element={
+              <ProtectedAdminRoute moduleKey="coupons">
+                <AdminCouponsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -210,7 +249,7 @@ export default function AppRoutes() {
             path="/admin/promotions"
             element={
               <ProtectedAdminRoute moduleKey="coupons">
-                <AdminPhasePendingPage title="Promotions" phase="Admin Phase 4" />
+                <AdminCouponsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -218,7 +257,7 @@ export default function AppRoutes() {
             path="/admin/content"
             element={
               <ProtectedAdminRoute moduleKey="content">
-                <AdminPhasePendingPage title="Homepage & Banner Management" phase="Admin Phase 4" />
+                <AdminContentPage />
               </ProtectedAdminRoute>
             }
           />
@@ -226,15 +265,17 @@ export default function AppRoutes() {
             path="/admin/reviews"
             element={
               <ProtectedAdminRoute moduleKey="reviews">
-                <AdminPhasePendingPage title="Review Moderation" phase="Admin Phase 4" />
+                <AdminReviewsPage />
               </ProtectedAdminRoute>
             }
           />
+
+          {/* Finance */}
           <Route
             path="/admin/payments"
             element={
               <ProtectedAdminRoute moduleKey="payments">
-                <AdminPhasePendingPage title="Payment Management" phase="Admin Phase 4" />
+                <AdminPaymentsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -242,15 +283,7 @@ export default function AppRoutes() {
             path="/admin/cod"
             element={
               <ProtectedAdminRoute moduleKey="cod">
-                <AdminPhasePendingPage title="Cash on Delivery Management" phase="Admin Phase 4" />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/shipping"
-            element={
-              <ProtectedAdminRoute moduleKey="shipping">
-                <AdminPhasePendingPage title="Shipping Charge Settings" phase="Admin Phase 4" />
+                <AdminPaymentsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -258,25 +291,35 @@ export default function AppRoutes() {
             path="/admin/invoices"
             element={
               <ProtectedAdminRoute moduleKey="invoices">
-                <AdminPhasePendingPage title="Invoices" phase="Admin Phase 4" />
+                <AdminPaymentsPage />
+              </ProtectedAdminRoute>
+            }
+          />
+          <Route
+            path="/admin/shipping"
+            element={
+              <ProtectedAdminRoute moduleKey="shipping">
+                <AdminShippingPage />
               </ProtectedAdminRoute>
             }
           />
 
-          {/* Admin Phase 5 – Reports, Management & Settings */}
+          {/* Analytics & Reports */}
           <Route
             path="/admin/reports/*"
             element={
               <ProtectedAdminRoute moduleKey="reports">
-                <AdminPhasePendingPage title="Analytics & Business Reports" phase="Admin Phase 5" />
+                <AdminReportsPage />
               </ProtectedAdminRoute>
             }
           />
+
+          {/* Management */}
           <Route
             path="/admin/staff"
             element={
               <ProtectedAdminRoute moduleKey="staff">
-                <AdminPhasePendingPage title="Staff Accounts" phase="Admin Phase 5" />
+                <AdminStaffPage />
               </ProtectedAdminRoute>
             }
           />
@@ -284,7 +327,7 @@ export default function AppRoutes() {
             path="/admin/roles"
             element={
               <ProtectedAdminRoute moduleKey="roles">
-                <AdminPhasePendingPage title="Roles & Permissions" phase="Admin Phase 5" />
+                <AdminRolesPage />
               </ProtectedAdminRoute>
             }
           />
@@ -292,7 +335,7 @@ export default function AppRoutes() {
             path="/admin/notifications"
             element={
               <ProtectedAdminRoute moduleKey="notifications">
-                <AdminPhasePendingPage title="Admin Notifications" phase="Admin Phase 5" />
+                <AdminNotificationsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -300,15 +343,17 @@ export default function AppRoutes() {
             path="/admin/activity-logs"
             element={
               <ProtectedAdminRoute moduleKey="staff">
-                <AdminPhasePendingPage title="Activity Logs" phase="Admin Phase 5" />
+                <AdminActivityLogsPage />
               </ProtectedAdminRoute>
             }
           />
+
+          {/* Configuration */}
           <Route
             path="/admin/settings"
             element={
               <ProtectedAdminRoute moduleKey="settings">
-                <AdminPhasePendingPage title="Website & Business Settings" phase="Admin Phase 5" />
+                <AdminSettingsPage />
               </ProtectedAdminRoute>
             }
           />
