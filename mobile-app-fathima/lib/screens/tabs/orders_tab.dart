@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../state/admin_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
-import 'order_detail_screen.dart';
+import '../orders/order_detail_screen.dart';
 
 class OrdersTab extends StatefulWidget {
   const OrdersTab({super.key});

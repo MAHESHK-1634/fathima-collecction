@@ -3,7 +3,7 @@ import '../../models/admin_models.dart';
 import '../../state/admin_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
-import 'add_edit_product_screen.dart';
+import '../catalog/add_edit_product_screen.dart';
 
 class CatalogTab extends StatefulWidget {
   const CatalogTab({super.key});
