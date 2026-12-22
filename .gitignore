@@ -1,9 +1,24 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
 # Build output
 dist/
+**/dist/
 dist-ssr/
+
+# Expo & React Native
+.expo/
+**/.expo/
+web-build/
+android/
+ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
 
 # Environment & local caches
 .env
