@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm install --prefix fathima-website",
+  "buildCommand": "npm run build --prefix fathima-website",
+  "outputDirectory": "fathima-website/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
