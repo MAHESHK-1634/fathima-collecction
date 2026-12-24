@@ -4,7 +4,6 @@ import { productService } from '../../services/productService';
 import HeroSlider from '../../components/home/HeroSlider';
 import TrustBar from '../../components/home/TrustBar';
 import ShopByCategory from '../../components/home/ShopByCategory';
-import FlashOffers from '../../components/home/FlashOffers';
 import NewArrivalsSection from '../../components/home/NewArrivalsSection';
 import ProductCarousel from '../../components/home/ProductCarousel';
 import PromoBanner from '../../components/home/PromoBanner';
@@ -18,7 +17,6 @@ export default function HomePage() {
 
   const newArrivals = useMemo(() => productService.getNewArrivals(), []);
   const bestSellers = useMemo(() => productService.getBestSellers(), []);
-  const recommendedProducts = useMemo(() => productService.getRecommendedProducts(), []);
   const recentlyViewed = useMemo(
     () => productService.getProductsByIds(recentlyViewedIds),
     [recentlyViewedIds]
@@ -35,10 +33,7 @@ export default function HomePage() {
       {/* 3. Shop by Category */}
       <ShopByCategory />
 
-      {/* 4. Flash Offers */}
-      <FlashOffers />
-
-      {/* 5. New Arrivals (Signature Asymmetric Grid) */}
+      {/* 4. New Arrivals (Signature Asymmetric Grid) */}
       <NewArrivalsSection products={newArrivals} />
 
       {/* 6. Best Sellers */}
@@ -54,16 +49,6 @@ export default function HomePage() {
 
       {/* 8. Promotional Banner + Social Proof */}
       <PromoBanner />
-
-      {/* 9. Recommended Products */}
-      <ProductCarousel
-        eyebrow="Curated For You"
-        title="Recommended Styles"
-        subtitle="Handpicked pairings of sarees, co-ords, and festive dresses tailored to your taste."
-        viewAllTo="/products"
-        viewAllLabel="View Collection"
-        products={recommendedProducts}
-      />
 
       {/* 10. Recently Viewed Products */}
       {recentlyViewed.length > 0 && (

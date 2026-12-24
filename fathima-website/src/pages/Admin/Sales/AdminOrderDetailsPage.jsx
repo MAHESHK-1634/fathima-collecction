@@ -7,7 +7,7 @@ import { useToast } from '../../../context/ToastContext';
 import { formatPrice } from '../../../utils/formatPrice';
 import AdminLayout from '../../../components/admin/AdminLayout';
 import StatusBadge from '../../../components/admin/StatusBadge';
-import Modal from '../../../components/common/Modal';
+import OrderInvoiceModal from '../../../components/orders/OrderInvoiceModal';
 
 const ALLOWED_FLOW = [
   'Order Placed',
@@ -245,36 +245,12 @@ export default function AdminOrderDetailsPage() {
         </div>
       </div>
 
-      <Modal
+      <OrderInvoiceModal
         isOpen={invoiceOpen}
         onClose={() => setInvoiceOpen(false)}
-        title={`Invoice — #${order.id}`}
-      >
-        <div className="bg-white rounded-xl border border-[#EAEAEA] p-5 space-y-4 text-xs">
-          <div className="flex justify-between border-b border-[#EAEAEA] pb-3">
-            <div>
-              <p className="font-serif text-lg font-semibold">FATHIMA LADIS COLLECTION</p>
-              <p className="text-[#7A4A22]">Admin Sample Invoice</p>
-            </div>
-            <div className="text-right">
-              <p>#{order.id}</p>
-              <p>{order.date}</p>
-            </div>
-          </div>
-          <p>
-            <strong>Customer:</strong> {order.address?.fullName} ({order.address?.city} —{' '}
-            {order.address?.pinCode})
-          </p>
-          <p className="text-sm font-bold">Total: {formatPrice(order.total)}</p>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="px-4 py-2 rounded-xl bg-[#D2622A] text-white font-semibold"
-          >
-            Print Invoice
-          </button>
-        </div>
-      </Modal>
+        order={order}
+        isAdmin
+      />
     </AdminLayout>
   );
 }

@@ -2,11 +2,11 @@ import Breadcrumbs from '../../components/common/Breadcrumbs';
 
 function PolicyShell({ breadcrumb, title, updatedPlaceholder, sections }) {
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="py-3.5 sm:py-10">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         <Breadcrumbs items={[{ label: breadcrumb }]} />
 
-        <article className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-10 shadow-soft space-y-6">
+        <article className="bg-white rounded-2xl sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-10 shadow-soft space-y-4 sm:space-y-6">
           <div className="border-b border-[#EFE2D5] pb-5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
               Editable Sample Policy Document

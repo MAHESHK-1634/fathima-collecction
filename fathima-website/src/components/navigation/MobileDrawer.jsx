@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { X, ChevronRight, Heart, User, MessageCircle, Sparkles } from 'lucide-react';
 import { BRAND_CONFIG } from '../../styles/designTokens';
+import { useWishlist } from '../../context/WishlistContext';
 
 const MOBILE_LINKS = [
-  { label: 'Home', to: '/' },
+  { label: 'Home', to: '/', hideArrow: true },
   { label: 'New Arrivals', to: '/products?filter=new', badge: 'NEW' },
   { label: 'Sarees', to: '/category/sarees' },
   { label: 'Festive Wear', to: '/category/festive-wear' },
@@ -12,11 +13,13 @@ const MOBILE_LINKS = [
   { label: 'Tops & Kurtis', to: '/category/tops' },
   { label: 'Ethnic Wear', to: '/category/ethnic-wear' },
   { label: 'Festive Sale', to: '/products?filter=sale', accent: true },
-  { label: 'About Us', to: '/about' },
-  { label: 'Contact Us', to: '/contact' },
+  { label: 'About Us', to: '/about', hideArrow: true },
+  { label: 'Contact Us', to: '/contact', hideArrow: true },
 ];
 
 export default function MobileDrawer({ isOpen, onClose }) {
+  const { wishlistCount } = useWishlist();
+
   if (!isOpen) return null;
 
   const whatsappUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -82,40 +85,49 @@ export default function MobileDrawer({ isOpen, onClose }) {
                     </span>
                   )}
                 </span>
-                <ChevronRight className="w-4 h-4 text-[#7A4A22]/60" />
+                {!item.hideArrow && (
+                  <ChevronRight className="w-4 h-4 text-[#7A4A22]/60" />
+                )}
               </Link>
             ))}
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#EFE2D5] bg-white space-y-2.5">
-          <div className="grid grid-cols-2 gap-2.5">
-            <Link
-              to="/account"
-              onClick={onClose}
-              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border border-[#EFE2D5] text-xs font-medium text-[#1C1C1C] hover:border-[#D2622A] min-h-[44px]"
-            >
-              <User className="w-4 h-4 text-[#7A4A22]" />
-              Account
-            </Link>
-            <Link
-              to="/wishlist"
-              onClick={onClose}
-              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-full border border-[#EFE2D5] text-xs font-medium text-[#1C1C1C] hover:border-[#D2622A] min-h-[44px]"
-            >
-              <Heart className="w-4 h-4 text-[#D2622A]" />
-              Wishlist
-            </Link>
-          </div>
+        <div className="px-6 py-3.5 border-t border-[#EFE2D5] bg-white flex items-center justify-around">
+          <Link
+            to="/account"
+            onClick={onClose}
+            aria-label="Account"
+            title="Account"
+            className="w-11 h-11 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] flex items-center justify-center text-[#7A4A22] hover:text-[#D2622A] hover:border-[#D2622A] transition-colors"
+          >
+            <User className="w-5 h-5" />
+          </Link>
+
+          <Link
+            to="/wishlist"
+            onClick={onClose}
+            aria-label="Wishlist"
+            title="Wishlist"
+            className="relative w-11 h-11 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] flex items-center justify-center text-[#D2622A] hover:border-[#D2622A] transition-colors"
+          >
+            <Heart className="w-5 h-5" />
+            {wishlistCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#D2622A] text-white text-[10px] font-semibold flex items-center justify-center">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#25D366] text-white text-xs font-semibold min-h-[44px]"
+            aria-label="WhatsApp Stylist Support"
+            title="WhatsApp Stylist Support"
+            className="w-11 h-11 rounded-full bg-[#25D366]/12 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
-            WhatsApp Stylist Support
+            <MessageCircle className="w-5 h-5" />
           </a>
         </div>
       </aside>

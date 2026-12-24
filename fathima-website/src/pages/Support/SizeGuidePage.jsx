@@ -15,11 +15,11 @@ export default function SizeGuidePage() {
   const rows = SIZE_CHART_DATA[tab] || [];
 
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+    <div className="py-3.5 sm:py-10">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-7">
         <Breadcrumbs items={[{ label: 'Size Guide' }]} />
 
-        <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+        <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">

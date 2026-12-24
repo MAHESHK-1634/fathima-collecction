@@ -15,7 +15,7 @@ import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { formatPrice } from '../../utils/formatPrice';
 import AccountLayout from '../../components/account/AccountLayout';
-import Modal from '../../components/common/Modal';
+import OrderInvoiceModal from '../../components/orders/OrderInvoiceModal';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import EmptyState from '../../components/common/EmptyState';
 
@@ -100,7 +100,7 @@ export default function OrderDetailsPage() {
 
   return (
     <AccountLayout title={`Order #${order.id}`}>
-      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6 sm:space-y-7">
+      <div className="bg-white rounded-2xl sm:rounded-[24px] border border-[#EFE2D5] p-3.5 sm:p-8 shadow-soft space-y-5 sm:space-y-7">
         {/* Back link on mobile + Header */}
         <div className="space-y-4 pb-5 border-b border-[#EFE2D5]">
           <Link
@@ -328,78 +328,12 @@ export default function OrderDetailsPage() {
         </div>
       </div>
 
-      {/* Printable Sample Invoice Modal */}
-      <Modal
+      {/* Printable & Downloadable Sample Tax Invoice Modal */}
+      <OrderInvoiceModal
         isOpen={invoiceOpen}
         onClose={() => setInvoiceOpen(false)}
-        title={`Invoice #${order.id}`}
-      >
-        <div className="bg-white rounded-2xl border border-[#EFE2D5] p-4 sm:p-6 space-y-5 text-xs sm:text-sm">
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-2 border-b border-[#EFE2D5] pb-4">
-            <div>
-              <p className="font-serif text-lg sm:text-xl font-semibold text-[#1C1C1C]">
-                FATHIMA LADIS COLLECTION
-              </p>
-              <p className="text-xs text-[#7A4A22]">Customer Sample Tax Invoice (Demo)</p>
-            </div>
-            <div className="sm:text-right text-xs text-[#7A4A22]">
-              <p>Order ID: #{order.id}</p>
-              <p>Date: {order.date}</p>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase text-[#7A4A22]">Billed & Shipped To</p>
-            <p className="font-medium text-[#1C1C1C] mt-1">{order.address?.fullName}</p>
-            <p className="text-xs text-[#7A4A22] leading-relaxed">
-              {order.address?.house}, {order.address?.street}, {order.address?.city},{' '}
-              {order.address?.state} — {order.address?.pinCode}
-            </p>
-          </div>
-
-          <div className="overflow-x-auto -mx-1 px-1">
-            <table className="w-full min-w-[360px] text-left text-xs border-y border-[#EFE2D5]">
-              <thead>
-                <tr className="text-[#7A4A22] border-b border-[#EFE2D5]">
-                  <th className="py-2 pr-2">Item</th>
-                  <th className="py-2 px-2">Variant</th>
-                  <th className="py-2 px-2">Qty</th>
-                  <th className="py-2 pl-2 text-right">Amount</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EFE2D5]">
-                {order.items?.map((item, i) => (
-                  <tr key={i}>
-                    <td className="py-2.5 pr-2 font-medium text-[#1C1C1C]">{item.name}</td>
-                    <td className="py-2.5 px-2 text-[#7A4A22]">
-                      {item.selectedSize} / {item.selectedColor}
-                    </td>
-                    <td className="py-2.5 px-2">{item.quantity}</td>
-                    <td className="py-2.5 pl-2 text-right font-semibold">
-                      {formatPrice(item.price * item.quantity)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="flex flex-wrap justify-between items-center gap-2 font-semibold text-sm sm:text-base text-[#1C1C1C]">
-            <span>Total ({order.paymentMethod})</span>
-            <span>{formatPrice(order.total)}</span>
-          </div>
-
-          <div className="flex justify-end pt-2">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#D2622A] text-white text-xs font-semibold min-h-[44px]"
-            >
-              <Printer className="w-4 h-4" /> Print Invoice
-            </button>
-          </div>
-        </div>
-      </Modal>
+        order={order}
+      />
 
       <ConfirmModal
         isOpen={cancelModalOpen}

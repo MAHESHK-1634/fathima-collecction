@@ -70,7 +70,7 @@ export default function AccountDashboardPage() {
       </div>
 
       {/* Summary Shortcuts */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((item) => {
           const Icon = item.icon;
           return (

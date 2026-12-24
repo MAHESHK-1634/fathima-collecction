@@ -55,39 +55,6 @@ export const ANNOUNCEMENTS = [
   },
 ];
 
-export const FLASH_OFFERS = [
-  {
-    id: 'offer-1',
-    badge: 'LIMITED TIME',
-    title: 'Festive Saree Edit',
-    discount: 'Up to 35% Off',
-    subtitle: 'Handwoven silk & organza drapes',
-    code: 'DRAPE35',
-    to: '/category/sarees',
-    bg: 'bg-[#F6DCC6]',
-  },
-  {
-    id: 'offer-2',
-    badge: 'WEEKEND DROP',
-    title: 'Breezy Co-ord Sets',
-    discount: 'Extra ₹400 Off',
-    subtitle: 'On orders above ₹2,499',
-    code: 'COORD400',
-    to: '/category/co-ords',
-    bg: 'bg-[#FDF3EA]',
-  },
-  {
-    id: 'offer-3',
-    badge: 'FIRST ORDER',
-    title: 'Welcome Privilege',
-    discount: 'Flat 15% Off',
-    subtitle: 'Valid on your first Fathima purchase',
-    code: 'FATHIMA15',
-    to: '/products',
-    bg: 'bg-[#F6DCC6]',
-  },
-];
-
 export const PROMO_BANNER = {
   eyebrow: 'LIMITED TIME ONLY',
   title: 'Up to 30% Off',

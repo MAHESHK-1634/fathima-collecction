@@ -23,7 +23,7 @@ export default function AddressesPage() {
 
   return (
     <AccountLayout title="Saved Addresses">
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+      <div className="bg-transparent sm:bg-white rounded-none sm:rounded-[24px] border-0 sm:border sm:border-[#EFE2D5] p-0 sm:p-8 shadow-none sm:shadow-soft space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">Saved Addresses</h1>

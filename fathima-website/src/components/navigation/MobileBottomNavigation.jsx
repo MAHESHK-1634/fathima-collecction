@@ -1,10 +1,18 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, LayoutGrid, Search, Heart, User } from 'lucide-react';
+import { Home, LayoutGrid, Heart, User } from 'lucide-react';
 import { useWishlist } from '../../context/WishlistContext';
 
-export default function MobileBottomNavigation({ onOpenSearch }) {
+export default function MobileBottomNavigation() {
   const location = useLocation();
   const { wishlistCount } = useWishlist();
+
+  if (
+    location.pathname.startsWith('/product/') ||
+    location.pathname === '/products' ||
+    location.pathname.startsWith('/category/')
+  ) {
+    return null;
+  }
 
   const isActive = (path) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
@@ -14,7 +22,7 @@ export default function MobileBottomNavigation({ onOpenSearch }) {
       aria-label="Mobile bottom navigation"
       className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#EFE2D5] shadow-[0_-4px_20px_rgba(28,28,28,0.06)] px-2 py-1"
     >
-      <div className="grid grid-cols-5 items-center max-w-md mx-auto">
+      <div className="grid grid-cols-4 items-center max-w-md mx-auto">
         <Link
           to="/"
           className={`flex flex-col items-center justify-center py-1.5 min-h-[48px] text-[11px] font-medium transition-colors ${
@@ -34,15 +42,6 @@ export default function MobileBottomNavigation({ onOpenSearch }) {
           <LayoutGrid className="w-5 h-5 mb-0.5" />
           <span>Categories</span>
         </Link>
-
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          className="flex flex-col items-center justify-center py-1.5 min-h-[48px] text-[11px] font-medium text-[#7A4A22] hover:text-[#D2622A] transition-colors"
-        >
-          <Search className="w-5 h-5 mb-0.5" />
-          <span>Search</span>
-        </button>
 
         <Link
           to="/wishlist"

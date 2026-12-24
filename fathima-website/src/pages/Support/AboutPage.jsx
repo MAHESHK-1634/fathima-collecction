@@ -106,13 +106,13 @@ export default function AboutPage() {
   )}`;
 
   return (
-    <div className="py-6 sm:py-10 space-y-12 sm:space-y-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+    <div className="py-3.5 sm:py-10 space-y-7 sm:space-y-14">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-7 sm:space-y-14">
         <Breadcrumbs items={[{ label: 'About Us' }]} />
 
         {/* 1. Hero Story Card */}
         <section className="bg-white rounded-[28px] border border-[#EFE2D5] overflow-hidden shadow-soft grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 p-7 sm:p-12 flex flex-col justify-center space-y-5">
+          <div className="lg:col-span-6 p-5 sm:p-12 flex flex-col justify-center space-y-5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
               Our Brand Story (Editable Sample Content)
             </span>
@@ -205,7 +205,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {LOOKBOOK_REELS.map((reel) => (
               <button
                 key={reel.id}
@@ -214,40 +214,51 @@ export default function AboutPage() {
                   setActiveReel(reel);
                   setReelFrame(0);
                 }}
-                className="group relative rounded-[24px] overflow-hidden aspect-[9/14] bg-[#4D2C12] text-left shadow-card hover:shadow-elevated transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D2622A]"
+                className="group flex flex-col rounded-[20px] overflow-hidden bg-white border border-[#EFE2D5] text-left shadow-card hover:shadow-elevated transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D2622A]"
               >
-                <img
-                  src={reel.image}
-                  alt={reel.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/90 via-[#1C1C1C]/20 to-[#1C1C1C]/25"
-                />
+                {/* Clean Video Poster Thumbnail */}
+                <div className="relative aspect-[4/5] w-full bg-[#4D2C12] overflow-hidden">
+                  <img
+                    src={reel.image}
+                    alt={reel.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/50 via-transparent to-[#1C1C1C]/20"
+                  />
 
-                {/* Top Reel Badges */}
-                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-full bg-white/90 text-[#1C1C1C] text-[10px] font-semibold tracking-wider uppercase">
-                    {reel.tag}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-medium">
-                    {reel.duration}
+                  {/* Top Compact Single-Line Meta */}
+                  <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#1C1C1C]/70 backdrop-blur-sm text-white text-[9.5px] sm:text-[10px] font-semibold tracking-wider uppercase whitespace-nowrap">
+                      {reel.tag}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-white text-[9.5px] sm:text-[10px] font-medium tabular-nums shrink-0">
+                      {reel.duration}
+                    </span>
+                  </div>
+
+                  {/* Corner Play Pill (Unobstructed Model View) */}
+                  <span className="absolute bottom-2.5 right-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 group-hover:bg-[#D2622A] text-[#1C1C1C] group-hover:text-white flex items-center justify-center shadow-md transition-all group-hover:scale-105">
+                    <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current ml-0.5" />
                   </span>
                 </div>
 
-                {/* Center Play Icon */}
-                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/90 group-hover:bg-[#D2622A] text-[#1C1C1C] group-hover:text-white flex items-center justify-center shadow-elevated transition-all group-hover:scale-110">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </span>
-
-                {/* Bottom Caption */}
-                <div className="absolute bottom-0 inset-x-0 p-4 space-y-1">
-                  <h3 className="font-serif text-base sm:text-lg text-white leading-snug">
-                    {reel.title}
-                  </h3>
-                  <p className="text-[11px] text-[#F6DCC6]/90 line-clamp-2">{reel.caption}</p>
+                {/* Crisp Editorial Caption Below Image */}
+                <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2 bg-white">
+                  <div className="space-y-1">
+                    <h3 className="font-serif text-[13.5px] sm:text-base font-medium text-[#1C1C1C] leading-snug group-hover:text-[#D2622A] transition-colors">
+                      {reel.title}
+                    </h3>
+                    <p className="hidden sm:block text-xs text-[#7A4A22]/85 line-clamp-2 leading-relaxed">
+                      {reel.caption}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D2622A]">
+                    <span>Watch Reel</span>
+                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
               </button>
             ))}

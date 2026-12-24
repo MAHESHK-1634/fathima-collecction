@@ -113,7 +113,8 @@ export default function CartDrawer({ isOpen, onClose }) {
               </div>
               <h3 className="font-serif text-2xl text-[#1C1C1C]">Your Bag is Empty</h3>
               <p className="text-xs text-[#7A4A22] leading-relaxed">
-                Tap Quick Add on any saree, dress, or co-ord set to view it here and buy instantly.
+                Open any saree, dress, or co-ord set, select your size and colour, and add it to
+                your bag.
               </p>
               <Link
                 to="/products"

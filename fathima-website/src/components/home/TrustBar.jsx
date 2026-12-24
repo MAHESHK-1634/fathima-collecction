@@ -25,17 +25,21 @@ const BENEFITS = [
 
 export default function TrustBar() {
   return (
-    <section aria-label="Shopping benefits" className="py-7 sm:py-8 border-b border-[#EFE2D5]">
+    <section aria-label="Shopping benefits" className="py-4 sm:py-8 border-b border-[#EFE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div className="grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-white border border-[#EFE2D5] flex items-center justify-center shrink-0 text-[#7A4A22] shadow-xs">
+              <div key={item.title} className="flex items-center justify-center sm:justify-start gap-3.5">
+                <div
+                  title={`${item.title} — ${item.subtitle}`}
+                  aria-label={item.title}
+                  className="w-11 h-11 rounded-2xl bg-white border border-[#EFE2D5] flex items-center justify-center shrink-0 text-[#7A4A22] shadow-xs"
+                >
                   <Icon className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="hidden sm:block">
                   <h3 className="text-xs sm:text-sm font-semibold text-[#1C1C1C]">
                     {item.title}
                   </h3>

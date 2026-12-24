@@ -23,10 +23,10 @@ export default function NewsletterAndWhatsApp() {
   };
 
   return (
-    <section aria-label="WhatsApp concierge and newsletter" className="py-10 sm:py-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+    <section aria-label="WhatsApp concierge and newsletter" className="py-6 sm:py-14">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         {/* WhatsApp Support Banner */}
-        <div className="lg:col-span-6 rounded-[24px] bg-[#4D2C12] text-[#FDF3EA] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-elevated relative overflow-hidden">
+        <div className="lg:col-span-6 rounded-2xl sm:rounded-[24px] bg-[#4D2C12] text-[#FDF3EA] p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 shadow-elevated relative overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[#25D366]/15 blur-2xl pointer-events-none"

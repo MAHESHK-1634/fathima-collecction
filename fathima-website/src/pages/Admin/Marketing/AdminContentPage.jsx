@@ -14,7 +14,6 @@ export default function AdminContentPage() {
     { id: 'hero', name: 'Hero Slider', enabled: true },
     { id: 'trust', name: 'Trust Benefits Bar', enabled: true },
     { id: 'categories', name: 'Shop by Category', enabled: true },
-    { id: 'flash', name: 'Flash Offers', enabled: true },
     { id: 'new_arrivals', name: 'New Arrivals', enabled: true },
     { id: 'best_sellers', name: 'Best Sellers', enabled: true },
     { id: 'promo', name: 'Promotional Sale Banner', enabled: true },

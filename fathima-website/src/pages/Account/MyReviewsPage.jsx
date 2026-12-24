@@ -27,7 +27,7 @@ export default function MyReviewsPage() {
 
   return (
     <AccountLayout title="My Reviews">
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+      <div className="bg-transparent sm:bg-white rounded-none sm:rounded-[24px] border-0 sm:border sm:border-[#EFE2D5] p-0 sm:p-8 shadow-none sm:shadow-soft space-y-4 sm:space-y-6">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">My Reviews</h1>
           <p className="text-xs text-[#7A4A22] mt-1">
@@ -44,11 +44,11 @@ export default function MyReviewsPage() {
             actionTo="/products"
           />
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {userReviews.map((rev) => (
               <article
                 key={rev.id}
-                className="p-5 rounded-2xl border border-[#EFE2D5] bg-[#FDF3EA]/45 space-y-3"
+                className="p-4 sm:p-5 rounded-2xl border border-[#EFE2D5] bg-white sm:bg-[#FDF3EA]/45 shadow-card sm:shadow-none space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>

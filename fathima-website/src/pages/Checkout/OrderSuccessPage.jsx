@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   CheckCircle2,
   Package,
@@ -8,6 +8,7 @@ import {
   Copy,
   Check,
   ChevronDown,
+  FileText,
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
@@ -16,13 +17,36 @@ import {
   buildAdminOrderWhatsAppText,
   buildAdminOrderWhatsAppUrl,
 } from '../../utils/whatsappOrderMessage';
+import OrderInvoiceModal from '../../components/orders/OrderInvoiceModal';
 import EmptyState from '../../components/common/EmptyState';
 
 export default function OrderSuccessPage() {
+  const location = useLocation();
   const { lastOrder } = useCart();
   const { showToast } = useToast();
   const [showMessagePreview, setShowMessagePreview] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
+
+  const whatsappText = lastOrder ? buildAdminOrderWhatsAppText(lastOrder) : '';
+  const whatsappUrl = lastOrder ? buildAdminOrderWhatsAppUrl(lastOrder) : '';
+
+  // Automatic same-tab redirect fallback if browser blocked opening the WhatsApp tab on Place Order
+  useEffect(() => {
+    if (!lastOrder || !whatsappUrl || !location.state?.autoRedirectWhatsApp) return undefined;
+    const guardKey = `flc_wa_sent_${lastOrder.id}`;
+    try {
+      if (sessionStorage.getItem(guardKey)) return undefined;
+      sessionStorage.setItem(guardKey, '1');
+    } catch {
+      // Ignore storage availability errors
+    }
+
+    const timer = setTimeout(() => {
+      window.location.assign(whatsappUrl);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [lastOrder, whatsappUrl, location.state]);
 
   if (!lastOrder) {
     return (
@@ -38,9 +62,6 @@ export default function OrderSuccessPage() {
     );
   }
 
-  const whatsappText = buildAdminOrderWhatsAppText(lastOrder);
-  const whatsappUrl = buildAdminOrderWhatsAppUrl(lastOrder);
-
   const handleCopy = () => {
     navigator.clipboard?.writeText(whatsappText);
     setCopied(true);
@@ -49,96 +70,139 @@ export default function OrderSuccessPage() {
   };
 
   return (
-    <div className="py-10 sm:py-16 px-4">
-      <div className="max-w-2xl mx-auto bg-white rounded-[28px] border border-[#EFE2D5] shadow-elevated p-5 sm:p-10 space-y-6 animate-fade-slide-up">
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] flex items-center justify-center mx-auto animate-heart-pop">
-            <CheckCircle2 className="w-9 h-9" />
+    <div className="py-3.5 sm:py-12 pb-24 lg:pb-16 px-3 sm:px-6">
+      <div className="max-w-2xl mx-auto bg-white rounded-2xl sm:rounded-[28px] border border-[#EFE2D5] shadow-elevated p-4 sm:p-8 space-y-4 sm:space-y-6 animate-fade-slide-up">
+        {/* Clean Confirmation Header */}
+        <div className="text-center space-y-2 pb-4 border-b border-[#EFE2D5]">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] flex items-center justify-center mx-auto animate-heart-pop">
+            <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D2622A] block">
-            Order Placed (Frontend Simulation)
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D2622A] block">
+            Order Confirmed
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#1C1C1C]">
+          <h1 className="font-serif text-2xl sm:text-4xl text-[#1C1C1C] leading-tight">
             Thank You for Shopping With Us!
           </h1>
-          <p className="text-sm text-[#7A4A22] max-w-md mx-auto">
-            Your demonstration order <strong className="text-[#1C1C1C]">#{lastOrder.id}</strong> has
-            been recorded locally. No real payment or external courier dispatch has occurred.
-          </p>
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2 text-xs text-[#7A4A22]">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] font-semibold text-[#1C1C1C] whitespace-nowrap">
+              Order #{lastOrder.id}
+            </span>
+            <span>• Demo order saved locally</span>
+          </div>
         </div>
 
-        {/* Summary Box */}
-        <div className="bg-[#FDF3EA] rounded-2xl border border-[#EFE2D5] p-4 sm:p-5 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-            <div>
-              <p className="font-semibold uppercase tracking-wider text-[#7A4A22]/75">
-                Delivery Address
-              </p>
-              <p className="font-semibold text-[#1C1C1C] mt-1">{lastOrder.address?.fullName}</p>
-              <p className="text-[#7A4A22]">
-                {lastOrder.address?.house}, {lastOrder.address?.street}, {lastOrder.address?.city}{' '}
-                — {lastOrder.address?.pinCode}
-              </p>
+        {/* Ordered Items */}
+        <div className="space-y-2.5">
+          {lastOrder.items?.map((item) => (
+            <div
+              key={`${item.id}-${item.selectedSize}-${item.selectedColor}`}
+              className="flex items-start gap-3 p-3 rounded-2xl bg-[#FDF3EA]/70 border border-[#EFE2D5]"
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-14 h-[72px] rounded-xl object-cover object-top shrink-0 bg-[#F6DCC6]"
+              />
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-xs sm:text-sm font-semibold text-[#1C1C1C] leading-snug">
+                    {item.name}
+                  </p>
+                  <span className="text-xs sm:text-sm font-semibold text-[#1C1C1C] shrink-0">
+                    {formatPrice(item.price * item.quantity)}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-[11px] text-[#7A4A22]">
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    Size: {item.selectedSize}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    {item.selectedColor}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#EFE2D5]">
+                    Qty: {item.quantity}
+                  </span>
+                </div>
+              </div>
             </div>
+          ))}
+        </div>
+
+        {/* Address & Payment Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-3.5 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] space-y-1">
+            <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#D2622A]">
+              Delivery Address
+            </p>
+            <p className="font-semibold text-[#1C1C1C]">{lastOrder.address?.fullName}</p>
+            <p className="text-[#7A4A22] leading-relaxed">
+              {lastOrder.address?.house}, {lastOrder.address?.street}, {lastOrder.address?.city} —{' '}
+              {lastOrder.address?.pinCode}
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] flex sm:flex-col justify-between sm:justify-start gap-2">
             <div>
-              <p className="font-semibold uppercase tracking-wider text-[#7A4A22]/75">
-                Payment & Total
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#D2622A]">
+                Payment Method
               </p>
               <p className="font-semibold text-[#1C1C1C] mt-1">{lastOrder.paymentMethod}</p>
-              <p className="text-sm font-semibold text-[#D2622A] mt-0.5">
-                {formatPrice(lastOrder.total)}
-              </p>
             </div>
-          </div>
-
-          <div className="pt-3 border-t border-[#EFE2D5] space-y-2.5">
-            {lastOrder.items?.map((item) => (
-              <div
-                key={`${item.id}-${item.selectedSize}-${item.selectedColor}`}
-                className="flex items-start justify-between gap-3 text-xs"
-              >
-                <div className="flex items-start gap-3 min-w-0">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-12 h-16 rounded-lg object-cover object-top shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-medium text-[#1C1C1C] line-clamp-2 sm:truncate">
-                      {item.name}
-                    </p>
-                    <p className="text-[#7A4A22] mt-0.5">
-                      {item.selectedSize} • {item.selectedColor} × {item.quantity}
-                    </p>
-                  </div>
-                </div>
-                <span className="font-semibold text-[#1C1C1C] shrink-0">
-                  {formatPrice(item.price * item.quantity)}
-                </span>
-              </div>
-            ))}
+            <div className="text-right sm:text-left sm:pt-1">
+              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#7A4A22]/75">
+                Total Payable
+              </p>
+              <p className="text-base font-bold text-[#D2622A]">{formatPrice(lastOrder.total)}</p>
+            </div>
           </div>
         </div>
 
-        {/* WhatsApp Admin Notification Action + Formatted Message Preview */}
-        <div className="rounded-2xl border border-[#25D366]/35 bg-[#25D366]/10 p-4 sm:p-5 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#146C35]">
-                WhatsApp Order Notification
+        {/* Primary Action Buttons */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button
+            type="button"
+            onClick={() => setInvoiceOpen(true)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+          >
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>View Invoice</span>
+          </button>
+          <Link
+            to={`/account/orders/${lastOrder.id}`}
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+          >
+            <span>Track Order</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
+          <Link
+            to="/products"
+            className="inline-flex items-center justify-center px-4 py-3 rounded-full border border-[#EFE2D5] bg-[#FDF3EA] hover:bg-[#F6DCC6] text-[#1C1C1C] text-xs sm:text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+          >
+            Continue Shopping
+          </Link>
+        </div>
+
+        {/* Compact WhatsApp Admin Notification Strip */}
+        <div className="rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 p-3.5 sm:p-4 space-y-2.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#146C35]">
+                WhatsApp Order Alert
               </p>
-              <p className="text-xs text-[#1C1C1C]/80 mt-0.5">
-                Send full order, customer address & product image link to Admin WhatsApp.
+              <p className="text-xs text-[#1C1C1C]/80 mt-0.5 leading-snug">
+                {location.state?.autoRedirectWhatsApp
+                  ? 'Redirecting automatically to Admin WhatsApp (+91 84284 79218)...'
+                  : 'Admin WhatsApp opened automatically. Tap below if you need to re-send.'}
               </p>
             </div>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold shrink-0 min-h-[42px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold shrink-0 min-h-[42px] whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Send to Admin WhatsApp</span>
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>Send to WhatsApp</span>
             </a>
           </div>
 
@@ -148,7 +212,7 @@ export default function OrderSuccessPage() {
               onClick={() => setShowMessagePreview((v) => !v)}
               className="inline-flex items-center gap-1 font-semibold text-[#146C35]"
             >
-              <span>{showMessagePreview ? 'Hide' : 'Preview'} Formatted Message</span>
+              <span>{showMessagePreview ? 'Hide' : 'Preview'} Message</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform ${
                   showMessagePreview ? 'rotate-180' : ''
@@ -161,33 +225,23 @@ export default function OrderSuccessPage() {
               className="inline-flex items-center gap-1 font-semibold text-[#146C35]"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied' : 'Copy Message'}</span>
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
 
           {showMessagePreview && (
-            <pre className="p-3.5 rounded-xl bg-white border border-[#EFE2D5] text-[11px] text-[#1C1C1C] whitespace-pre-wrap font-sans leading-relaxed overflow-x-auto">
+            <pre className="p-3 rounded-xl bg-white border border-[#EFE2D5] text-[11px] text-[#1C1C1C] whitespace-pre-wrap font-sans leading-relaxed overflow-x-auto">
               {whatsappText}
             </pre>
           )}
         </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-          <Link
-            to={`/account/orders/${lastOrder.id}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-sm font-medium transition-colors min-h-[46px]"
-          >
-            <span>View My Orders</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            to="/products"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#EFE2D5] bg-[#FDF3EA] hover:bg-[#F6DCC6] text-[#1C1C1C] text-sm font-medium transition-colors min-h-[46px]"
-          >
-            Continue Shopping
-          </Link>
-        </div>
       </div>
+
+      <OrderInvoiceModal
+        isOpen={invoiceOpen}
+        onClose={() => setInvoiceOpen(false)}
+        order={lastOrder}
+      />
     </div>
   );
 }

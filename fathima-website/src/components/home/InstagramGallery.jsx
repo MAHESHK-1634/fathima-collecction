@@ -7,10 +7,10 @@ export default function InstagramGallery() {
     <section
       id="instagram-gallery"
       aria-label="Instagram lookbook gallery"
-      className="py-10 sm:py-14 bg-white border-y border-[#EFE2D5]"
+      className="py-6 sm:py-14 bg-white border-y border-[#EFE2D5]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3 mb-4 sm:mb-7">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A] mb-1.5">
               <Instagram className="w-3.5 h-3.5" /> @fathimaladis

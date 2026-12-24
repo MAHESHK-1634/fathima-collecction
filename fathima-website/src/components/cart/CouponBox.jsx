@@ -56,11 +56,11 @@ export default function CouponBox() {
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Enter coupon code"
             aria-label="Coupon code"
-            className="flex-1 h-11 px-4 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] text-sm uppercase placeholder:normal-case focus:outline-none focus:border-[#D2622A]"
+            className="flex-1 min-w-0 h-11 px-4 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] text-sm uppercase placeholder:normal-case focus:outline-none focus:border-[#D2622A]"
           />
           <button
             type="submit"
-            className="px-5 h-11 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-xs font-semibold transition-colors"
+            className="shrink-0 px-5 h-11 rounded-full bg-[#1C1C1C] hover:bg-[#D2622A] text-white text-xs font-semibold transition-colors min-h-[44px]"
           >
             Apply
           </button>

@@ -6,10 +6,10 @@ export default function CustomerReviewsSection() {
   return (
     <section
       aria-label="Customer reviews"
-      className="py-10 sm:py-14 bg-[#F6DCC6]/40 border-y border-[#EFE2D5]"
+      className="py-6 sm:py-14 bg-[#F6DCC6]/40 border-y border-[#EFE2D5]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-xl mx-auto mb-9">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="text-center max-w-xl mx-auto mb-5 sm:mb-9">
           <span className="font-script text-2xl text-[#D2622A] block">
             Loved Across India
           </span>

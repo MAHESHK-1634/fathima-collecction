@@ -65,8 +65,8 @@ export default function ProductReviewsBlock({ product }) {
   };
 
   return (
-    <section className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-7">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EFE2D5] pb-6">
+    <section className="bg-transparent sm:bg-white rounded-none sm:rounded-[24px] border-0 sm:border sm:border-[#EFE2D5] p-0 sm:p-8 shadow-none sm:shadow-soft space-y-4 sm:space-y-7">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-[#EFE2D5] pb-4 sm:pb-6">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
             Verified Impressions
@@ -87,9 +87,9 @@ export default function ProductReviewsBlock({ product }) {
       </div>
 
       {/* Overall Rating + Distribution */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-[#FDF3EA] rounded-2xl p-5 border border-[#EFE2D5]">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-center bg-white sm:bg-[#FDF3EA] rounded-2xl p-4 sm:p-5 border border-[#EFE2D5] shadow-card sm:shadow-none">
         <div className="md:col-span-4 text-center md:border-r border-[#EFE2D5] md:pr-6 space-y-1">
-          <p className="font-serif text-5xl text-[#1C1C1C]">{product.rating.toFixed(1)}</p>
+          <p className="font-serif text-4xl sm:text-5xl text-[#1C1C1C]">{product.rating.toFixed(1)}</p>
           <div className="flex items-center justify-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="w-4 h-4 fill-[#E8A317] text-[#E8A317]" />
@@ -102,7 +102,7 @@ export default function ProductReviewsBlock({ product }) {
           {distribution.map((row) => (
             <div key={row.stars} className="flex items-center gap-3 text-xs">
               <span className="w-10 font-medium text-[#7A4A22]">{row.stars} ★</span>
-              <div className="flex-1 h-2 rounded-full bg-white overflow-hidden border border-[#EFE2D5]">
+              <div className="flex-1 h-2 rounded-full bg-[#FDF3EA] sm:bg-white overflow-hidden border border-[#EFE2D5]">
                 <div
                   className="h-full bg-[#E8A317] rounded-full"
                   style={{ width: `${row.pct}%` }}
@@ -118,7 +118,7 @@ export default function ProductReviewsBlock({ product }) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-[#FDF3EA] rounded-2xl border border-[#EFE2D5] p-5 sm:p-6 space-y-4 animate-fade-slide-up"
+          className="bg-white sm:bg-[#FDF3EA] rounded-2xl border border-[#EFE2D5] p-4 sm:p-6 shadow-card sm:shadow-none space-y-4 animate-fade-slide-up"
         >
           <h3 className="font-serif text-xl text-[#1C1C1C]">Share Your Experience</h3>
 
@@ -214,11 +214,11 @@ export default function ProductReviewsBlock({ product }) {
       )}
 
       {/* Review List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
         {allProductReviews.map((rev) => (
           <article
             key={rev.id}
-            className="rounded-2xl border border-[#EFE2D5] p-5 bg-[#FDF3EA]/40 space-y-3"
+            className="rounded-2xl border border-[#EFE2D5] p-4 sm:p-5 bg-white sm:bg-[#FDF3EA]/40 shadow-card sm:shadow-none space-y-2.5 sm:space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-0.5">

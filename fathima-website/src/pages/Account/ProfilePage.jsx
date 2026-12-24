@@ -48,7 +48,7 @@ export default function ProfilePage() {
     <AccountLayout title="My Profile">
       <form
         onSubmit={handleSaveProfile}
-        className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6"
+        className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6"
       >
         <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">Profile Information</h1>
 
@@ -106,7 +106,7 @@ export default function ProfilePage() {
 
       <form
         onSubmit={handlePasswordChange}
-        className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-5"
+        className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-5"
       >
         <h2 className="font-serif text-2xl text-[#1C1C1C]">Change Password</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

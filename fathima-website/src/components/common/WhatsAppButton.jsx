@@ -21,13 +21,18 @@ export default function FloatingActions() {
     'Hello Fathima Ladis Collection, I would like assistance with your fashion collection.'
   )}`;
 
-  // Lift floating buttons above sticky mobile action bar on cart/product pages
-  const hasMobileStickyBar = pathname === '/cart' || pathname.startsWith('/product/');
-  const mobileBottomCls = hasMobileStickyBar ? 'bottom-36' : 'bottom-20';
+  // Show floating Contact Us & WhatsApp buttons only on the Home page; keep inner catalog/cart/account pages clean
+  const showContactAndWhatsApp = pathname === '/';
+
+  if (!showContactAndWhatsApp && !showTop) return null;
+
+  // Desktop-only floating stack above the Shopping Bag card (hidden on mobile to keep screens uncluttered)
+  const hasBuyButton = pathname !== '/cart' && pathname !== '/checkout';
+  const desktopBottomCls = hasBuyButton ? 'sm:bottom-[104px]' : 'sm:bottom-6';
 
   return (
     <div
-      className={`fixed ${mobileBottomCls} lg:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-2.5`}
+      className={`hidden sm:flex fixed ${desktopBottomCls} right-4 sm:right-6 z-40 flex-col items-end gap-2.5`}
     >
       {showTop && (
         <button
@@ -41,27 +46,31 @@ export default function FloatingActions() {
         </button>
       )}
 
-      <Link
-        to="/contact"
-        aria-label="Contact Us"
-        title="Contact customer support"
-        className="group flex items-center gap-2 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium tracking-wide transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
-      >
-        <Mail className="w-4 h-4 shrink-0" />
-        <span className="hidden sm:inline">Contact Us</span>
-      </Link>
+      {showContactAndWhatsApp && (
+        <>
+          <Link
+            to="/contact"
+            aria-label="Contact Us"
+            title="Contact customer support"
+            className="group flex items-center gap-2 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium tracking-wide transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
+          >
+            <Mail className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">Contact Us</span>
+          </Link>
 
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title="Order or enquire on WhatsApp"
-        className="group flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
-      >
-        <MessageCircle className="w-5 h-5 shrink-0 fill-white/15" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Order or enquire on WhatsApp"
+            className="group flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
+          >
+            <MessageCircle className="w-5 h-5 shrink-0 fill-white/15" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </a>
+        </>
+      )}
     </div>
   );
 }

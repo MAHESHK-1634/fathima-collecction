@@ -4,9 +4,9 @@ import { REVIEWS } from '../../data/reviews';
 
 export default function CustomerPhotoGallery() {
   return (
-    <section aria-label="Customer photo gallery" className="py-10 sm:py-14">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+    <section aria-label="Customer photo gallery" className="py-6 sm:py-14">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3 mb-4 sm:mb-7">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A] mb-1.5">
               <Camera className="w-3.5 h-3.5" /> Real Customer Looks

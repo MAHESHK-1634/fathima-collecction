@@ -61,7 +61,7 @@ export default function ReturnsPage() {
 
   return (
     <AccountLayout title="Return & Exchange">
-      <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6">
+      <div className="bg-transparent sm:bg-white rounded-none sm:rounded-[24px] border-0 sm:border sm:border-[#EFE2D5] p-0 sm:p-8 shadow-none sm:shadow-soft space-y-4 sm:space-y-6">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">
             Return & Exchange Requests
@@ -73,7 +73,7 @@ export default function ReturnsPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="p-4 sm:p-6 rounded-2xl bg-[#FDF3EA] border border-[#EFE2D5] space-y-4"
+          className="p-4 sm:p-6 rounded-2xl bg-white sm:bg-[#FDF3EA] border border-[#EFE2D5] shadow-card sm:shadow-none space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -209,7 +209,7 @@ export default function ReturnsPage() {
           {returns.map((req) => (
             <div
               key={req.id}
-              className="p-4 rounded-2xl border border-[#EFE2D5] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="p-4 rounded-2xl bg-white border border-[#EFE2D5] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-full bg-[#F6DCC6] flex items-center justify-center text-[#D2622A] shrink-0">

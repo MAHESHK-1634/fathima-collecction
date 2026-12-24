@@ -33,12 +33,12 @@ export default function AccountLayout({ title, children }) {
   }
 
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="py-3 sm:py-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
         <Breadcrumbs items={[{ label: 'My Account', to: '/account' }, { label: title }]} />
 
         {/* Mobile Horizontal Tabs */}
-        <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+        <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3">
           {ACCOUNT_NAV.map((item) => {
             const Icon = item.icon;
             const active = item.exact
@@ -48,7 +48,7 @@ export default function AccountLayout({ title, children }) {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium border transition-colors min-h-[40px] ${
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium border transition-colors min-h-[38px] ${
                   active
                     ? 'bg-[#D2622A] text-white border-[#D2622A]'
                     : 'bg-white text-[#7A4A22] border-[#EFE2D5]'
@@ -70,7 +70,7 @@ export default function AccountLayout({ title, children }) {
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-7 items-start">
           {/* Desktop Sidebar */}
           <aside className="hidden lg:block lg:col-span-3 bg-white rounded-[24px] border border-[#EFE2D5] p-5 shadow-card sticky top-24 space-y-5">
             <div className="flex items-center gap-3 pb-4 border-b border-[#EFE2D5]">
@@ -129,7 +129,7 @@ export default function AccountLayout({ title, children }) {
           </aside>
 
           {/* Main Content */}
-          <div className="lg:col-span-9 space-y-6">{children}</div>
+          <div className="lg:col-span-9 space-y-4 sm:space-y-6">{children}</div>
         </div>
       </div>
     </div>

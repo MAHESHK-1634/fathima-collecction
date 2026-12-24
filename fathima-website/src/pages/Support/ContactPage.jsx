@@ -36,13 +36,13 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-3.5 sm:py-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8">
         <Breadcrumbs items={[{ label: 'Contact Us' }]} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-start">
           {/* Contact Information Placeholders */}
-          <div className="lg:col-span-5 bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+          <div className="lg:col-span-5 bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-6">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
                 Customer Concierge
@@ -94,7 +94,7 @@ export default function ContactPage() {
           </div>
 
           {/* Customer Enquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-5">
+          <div className="lg:col-span-7 bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-5">
             <h2 className="font-serif text-2xl text-[#1C1C1C]">Send an Enquiry</h2>
 
             {submitted && (

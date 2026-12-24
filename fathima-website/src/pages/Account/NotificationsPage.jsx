@@ -8,7 +8,7 @@ export default function NotificationsPage() {
 
   return (
     <AccountLayout title="Notifications">
-      <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-6">
+      <div className="bg-transparent sm:bg-white rounded-none sm:rounded-[24px] border-0 sm:border sm:border-[#EFE2D5] p-0 sm:p-8 shadow-none sm:shadow-soft space-y-4 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl text-[#1C1C1C]">Notifications</h1>
@@ -20,7 +20,7 @@ export default function NotificationsPage() {
             <button
               type="button"
               onClick={markAllNotificationsRead}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] text-xs font-semibold text-[#D2622A]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] text-xs font-semibold text-[#D2622A] min-h-[40px]"
             >
               <CheckCheck className="w-4 h-4" /> Mark all as read
             </button>
@@ -39,7 +39,7 @@ export default function NotificationsPage() {
               <div
                 key={notif.id}
                 onClick={() => markNotificationRead(notif.id)}
-                className={`p-4 rounded-2xl border transition-colors cursor-pointer flex items-start justify-between gap-3 ${
+                className={`p-4 rounded-2xl border transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 ${
                   notif.read
                     ? 'bg-white border-[#EFE2D5]'
                     : 'bg-[#FDF3EA] border-[#D2622A]/45'
@@ -58,7 +58,9 @@ export default function NotificationsPage() {
                     </p>
                   </div>
                 </div>
-                <span className="text-[11px] text-[#7A4A22]/75 shrink-0">{notif.timestamp}</span>
+                <span className="text-[11px] text-[#7A4A22]/75 shrink-0 pl-5 sm:pl-0">
+                  {notif.timestamp}
+                </span>
               </div>
             ))}
           </div>

@@ -37,16 +37,16 @@ export default function FaqPage() {
   }, [query, category]);
 
   return (
-    <div className="py-6 sm:py-10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="py-3.5 sm:py-10">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
         <Breadcrumbs items={[{ label: 'FAQ' }]} />
 
-        <div className="bg-white rounded-[24px] border border-[#EFE2D5] p-6 sm:p-8 shadow-soft space-y-5">
+        <div className="bg-white rounded-[22px] sm:rounded-[24px] border border-[#EFE2D5] p-4 sm:p-8 shadow-soft space-y-5">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
               Help Center (Editable Sample FAQ)
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#1C1C1C] mt-1">
+            <h1 className="font-serif text-2xl sm:text-4xl text-[#1C1C1C] mt-1">
               Frequently Asked Questions
             </h1>
           </div>
@@ -63,13 +63,13 @@ export default function FaqPage() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
             {FAQ_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors min-h-[38px] ${
                   category === cat
                     ? 'bg-[#1C1C1C] text-white border-[#1C1C1C]'
                     : 'bg-[#FDF3EA] text-[#7A4A22] border-[#EFE2D5] hover:border-[#D2622A]'

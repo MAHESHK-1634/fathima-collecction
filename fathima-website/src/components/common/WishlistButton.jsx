@@ -1,10 +1,15 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useToast } from '../../context/ToastContext';
 
 export default function WishlistButton({ productId, productName, className = '' }) {
-  const { isWishlisted, toggleWishlist } = useWishlist();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
+  const { isWishlisted, toggleWishlist, requestWishlistAuth } = useWishlist();
   const { showToast } = useToast();
   const [popping, setPopping] = useState(false);
 
@@ -13,6 +18,16 @@ export default function WishlistButton({ productId, productName, className = '' 
   const handleClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (!isAuthenticated) {
+      requestWishlistAuth(productId, productName);
+      showToast('Please sign in to save favourites to your Wishlist.', 'info');
+      navigate('/login', {
+        state: { from: `${location.pathname}${location.search}` },
+      });
+      return;
+    }
+
     setPopping(true);
     setTimeout(() => setPopping(false), 350);
     const added = toggleWishlist(productId);
