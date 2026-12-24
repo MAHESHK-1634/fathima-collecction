@@ -15,6 +15,7 @@ import {
 import { useAdmin } from '../../context/AdminContext';
 import { useToast } from '../../context/ToastContext';
 import { ADMIN_ROLES } from '../../data/adminData';
+import AdminSelect from './AdminSelect';
 
 export default function AdminHeader({
   breadcrumb = 'Dashboard',
@@ -46,6 +47,12 @@ export default function AdminHeader({
     else if (q.includes('return') || q.includes('ret-')) navigate('/admin/returns');
     else if (q.includes('stock') || q.includes('inv')) navigate('/admin/inventory');
     else if (q.includes('cust')) navigate('/admin/customers');
+    else if (q.includes('coupon') || q.includes('promo')) navigate('/admin/coupons');
+    else if (q.includes('rev') || q.includes('rat')) navigate('/admin/reviews');
+    else if (q.includes('invoice')) navigate('/admin/invoices');
+    else if (q.includes('ship')) navigate('/admin/shipping');
+    else if (q.includes('report') || q.includes('sale')) navigate('/admin/reports/sales');
+    else if (q.includes('set')) navigate('/admin/settings');
     else navigate('/admin/products');
     showToast(`Navigated to matching admin section for "${searchQuery}"`, 'info');
     setSearchQuery('');
@@ -120,7 +127,7 @@ export default function AdminHeader({
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 max-w-[90vw] bg-white rounded-2xl border border-[#EAEAEA] shadow-elevated p-3 space-y-2 z-50">
+            <div className="absolute -right-12 sm:right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white rounded-2xl border border-[#EAEAEA] shadow-elevated p-3 space-y-2 z-50">
               <div className="flex items-center justify-between px-1 pb-2 border-b border-[#EAEAEA]">
                 <span className="text-xs font-semibold text-[#1C1C1C]">
                   Notifications ({unreadCount} unread)
@@ -140,7 +147,7 @@ export default function AdminHeader({
                 {notifications.map((n) => (
                   <Link
                     key={n.id}
-                    to={n.to || '/admin/notifications'}
+                    to={n.to || '/admin/dashboard'}
                     onClick={() => {
                       markNotificationRead(n.id);
                       setNotifOpen(false);
@@ -191,20 +198,16 @@ export default function AdminHeader({
                 <label className="text-[10px] font-semibold uppercase tracking-wider text-[#7A4A22] flex items-center gap-1">
                   <Shield className="w-3 h-3 text-[#D2622A]" /> Preview Role
                 </label>
-                <select
+                <AdminSelect
+                  size="sm"
                   value={adminUser?.roleId || 'super_admin'}
-                  onChange={(e) => {
-                    switchDemoRole(e.target.value);
+                  onChange={(val) => {
+                    switchDemoRole(val);
                     showToast('Switched admin role preview', 'info');
                   }}
-                  className="w-full h-9 px-2.5 rounded-lg bg-[#F7F7F7] border border-[#EAEAEA] text-xs"
-                >
-                  {ADMIN_ROLES.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
+                  options={ADMIN_ROLES.map((r) => ({ value: r.id, label: r.name }))}
+                  ariaLabel="Preview Role"
+                />
               </div>
 
               <div className="pt-1 border-t border-[#EAEAEA] space-y-1 text-xs">

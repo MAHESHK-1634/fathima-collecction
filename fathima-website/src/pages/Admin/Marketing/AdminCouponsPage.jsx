@@ -5,6 +5,7 @@ import { useToast } from '../../../context/ToastContext';
 import AdminLayout from '../../../components/admin/AdminLayout';
 import StatusBadge from '../../../components/admin/StatusBadge';
 import Modal from '../../../components/common/Modal';
+import AdminSelect from '../../../components/admin/AdminSelect';
 
 export default function AdminCouponsPage() {
   const { adminCoupons, setAdminCoupons, logActivity } = useAdmin();
@@ -172,15 +173,13 @@ export default function AdminCouponsPage() {
             </div>
             <div>
               <label className="text-xs font-medium text-[#7A4A22] block mb-1">Type</label>
-              <select
+              <AdminSelect
+                variant="warm"
                 value={form.discountType}
-                onChange={(e) => setForm({ ...form, discountType: e.target.value })}
-                className="w-full h-10 px-3 rounded-xl bg-white border border-[#EFE2D5] text-sm"
-              >
-                <option>Percentage</option>
-                <option>Fixed Amount</option>
-                <option>Free Shipping</option>
-              </select>
+                onChange={(val) => setForm({ ...form, discountType: val })}
+                options={['Percentage', 'Fixed Amount', 'Free Shipping']}
+                ariaLabel="Coupon discount type"
+              />
             </div>
             <div className="sm:col-span-2">
               <label className="text-xs font-medium text-[#7A4A22] block mb-1">

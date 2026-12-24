@@ -23,6 +23,7 @@ import DashboardStatCard from '../../../components/admin/DashboardStatCard';
 import ChartCard from '../../../components/admin/ChartCard';
 import DataTable from '../../../components/admin/DataTable';
 import StatusBadge from '../../../components/admin/StatusBadge';
+import AdminSelect from '../../../components/admin/AdminSelect';
 
 export default function AdminDashboardPage() {
   const { activityLogs } = useAdmin();
@@ -131,6 +132,7 @@ export default function AdminDashboardPage() {
     {
       key: 'customer',
       label: 'Customer',
+      sortValue: (row) => row.address?.fullName || row.customerName || 'Guest Customer',
       render: (row) => (
         <span className="font-medium text-[#1C1C1C]">
           {row.address?.fullName || 'Guest Customer'}
@@ -141,6 +143,7 @@ export default function AdminDashboardPage() {
     {
       key: 'items',
       label: 'Items',
+      sortValue: (row) => row.items?.length || 1,
       render: (row) => <span>{row.items?.length || 1}</span>,
     },
     {
@@ -175,21 +178,16 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 bg-white border border-[#EAEAEA] rounded-xl px-3 py-2">
-              <Calendar className="w-4 h-4 text-[#D2622A] shrink-0" />
-              <select
-                value={dateFilterId}
-                onChange={(e) => setDateFilterId(e.target.value)}
-                aria-label="Dashboard date range"
-                className="bg-transparent text-xs sm:text-sm font-medium text-[#1C1C1C] focus:outline-none cursor-pointer"
-              >
-                {DASHBOARD_DATE_FILTERS.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <AdminSelect
+              variant="white"
+              align="right"
+              icon={Calendar}
+              value={dateFilterId}
+              onChange={setDateFilterId}
+              options={DASHBOARD_DATE_FILTERS.map((f) => ({ value: f.id, label: f.label }))}
+              className="min-w-[180px]"
+              ariaLabel="Dashboard date range"
+            />
 
             {dateFilterId === 'custom' && (
               <div className="flex flex-wrap items-center gap-2 bg-white border border-[#EAEAEA] rounded-xl px-3 py-1.5 text-xs">
@@ -461,17 +459,9 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="pt-2 border-t border-[#EAEAEA] space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#7A4A22] flex items-center gap-1">
-                  <History className="w-3.5 h-3.5 text-[#D2622A]" /> Recent Activity
-                </h3>
-                <Link
-                  to="/admin/activity-logs"
-                  className="text-[11px] text-[#D2622A] font-semibold"
-                >
-                  Logs
-                </Link>
-              </div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#7A4A22] flex items-center gap-1">
+                <History className="w-3.5 h-3.5 text-[#D2622A]" /> Recent Activity
+              </h3>
               {activityLogs.slice(0, 3).map((log) => (
                 <div key={log.id} className="text-[11px] py-1 border-b border-[#EAEAEA]/60 last:border-0">
                   <p className="font-medium text-[#1C1C1C]">{log.action}</p>

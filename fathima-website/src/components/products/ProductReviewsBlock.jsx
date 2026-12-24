@@ -21,7 +21,14 @@ export default function ProductReviewsBlock({ product }) {
     );
     const matchingSeed = REVIEWS.filter((r) => r.productSlug === product.slug);
     const base = matchingSeed.length > 0 ? matchingSeed : REVIEWS.slice(0, 2);
-    return [...custom, ...base].slice(0, 6);
+    const seenIds = new Set();
+    const merged = [];
+    for (const rev of [...custom, ...base]) {
+      if (!rev?.id || seenIds.has(rev.id)) continue;
+      seenIds.add(rev.id);
+      merged.push(rev);
+    }
+    return merged.slice(0, 6);
   }, [product.slug, userReviews]);
 
   const distribution = [

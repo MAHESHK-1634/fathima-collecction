@@ -1,5 +1,6 @@
 import { BRAND_CONFIG } from '../styles/designTokens';
 import { formatPrice } from './formatPrice';
+import { formatIndianAddress } from './formatAddress';
 
 /**
  * Generates a structured WhatsApp notification message for the store admin
@@ -9,7 +10,8 @@ export function buildAdminOrderWhatsAppText(order, originUrl = '') {
   if (!order) return '';
   const base =
     originUrl ||
-    (typeof window !== 'undefined' ? window.location.origin : 'https://your-domain.example');
+    (typeof window !== 'undefined' && window.location?.origin) ||
+    'https://your-domain.example';
 
   const itemsText = (order.items || [])
     .map((item, idx) => {
@@ -28,15 +30,7 @@ export function buildAdminOrderWhatsAppText(order, originUrl = '') {
     .join('\n\n');
 
   const addr = order.address || {};
-  const fullAddress = [
-    addr.house,
-    addr.street,
-    addr.area,
-    addr.landmark ? `Near ${addr.landmark}` : '',
-    `${addr.city || ''}, ${addr.state || ''} - ${addr.pinCode || ''}`,
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const fullAddress = formatIndianAddress(addr);
 
   return [
     `🛍️ *NEW ORDER — ${BRAND_CONFIG.name.toUpperCase()}*`,

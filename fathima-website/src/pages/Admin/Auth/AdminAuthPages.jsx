@@ -5,6 +5,7 @@ import { useAdmin } from '../../../context/AdminContext';
 import { useToast } from '../../../context/ToastContext';
 import { ADMIN_ROLES, DEMO_ADMIN_USER } from '../../../data/adminData';
 import { isValidEmail } from '../../../utils/validators';
+import AdminSelect from '../../../components/admin/AdminSelect';
 
 function AdminAuthShell({ title, subtitle, children }) {
   return (
@@ -152,17 +153,13 @@ export function AdminLoginPage() {
           <label className="text-xs font-medium text-[#1C1C1C] block mb-1">
             Preview Role (Demo RBAC)
           </label>
-          <select
+          <AdminSelect
+            size="lg"
             value={roleId}
-            onChange={(e) => setRoleId(e.target.value)}
-            className="w-full h-11 px-3.5 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-sm focus:outline-none focus:bg-white focus:border-[#D2622A]"
-          >
-            {ADMIN_ROLES.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-              </option>
-            ))}
-          </select>
+            onChange={setRoleId}
+            options={ADMIN_ROLES.map((r) => ({ value: r.id, label: r.name }))}
+            ariaLabel="Preview Role"
+          />
         </div>
 
         <div className="flex items-center justify-between text-xs">

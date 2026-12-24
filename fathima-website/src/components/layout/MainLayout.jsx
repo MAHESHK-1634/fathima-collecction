@@ -24,7 +24,7 @@ export default function MainLayout({ children }) {
 
       <FloatingBuyButton onOpenCart={() => setCartDrawerOpen(true)} />
       <FloatingActions />
-      <MobileBottomNavigation onOpenSearch={() => setSearchOpen(true)} />
+      <MobileBottomNavigation />
       <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
       <ToastContainer />

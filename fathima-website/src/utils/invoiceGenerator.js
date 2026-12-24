@@ -1,5 +1,6 @@
 import { BRAND_CONFIG } from '../styles/designTokens';
 import { formatPrice } from './formatPrice';
+import { formatIndianAddress } from './formatAddress';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -44,21 +45,7 @@ export function buildInvoiceData(order) {
   const sgst = totalGst - cgst;
 
   const addr = order.address || {};
-  const landmarkText = addr.landmark
-    ? /^near\s+/i.test(addr.landmark.trim())
-      ? addr.landmark.trim()
-      : `Near ${addr.landmark.trim()}`
-    : '';
-  const addressLine = [
-    addr.house,
-    addr.street,
-    addr.area,
-    landmarkText,
-    [addr.city, addr.state].filter(Boolean).join(', '),
-    addr.pinCode ? `PIN ${addr.pinCode}` : '',
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const addressLine = formatIndianAddress(addr, { pinPrefix: 'PIN ' });
 
   return {
     invoiceNumber: `INV-${order.id}`,

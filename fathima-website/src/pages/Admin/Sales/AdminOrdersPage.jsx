@@ -1,10 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Eye } from 'lucide-react';
+import { Search, Eye, History } from 'lucide-react';
 import { useAdmin } from '../../../context/AdminContext';
 import { formatPrice } from '../../../utils/formatPrice';
+import { isCompletedOrder } from '../../../utils/orderStatus';
 import AdminLayout from '../../../components/admin/AdminLayout';
 import StatusBadge from '../../../components/admin/StatusBadge';
+import AdminSelect from '../../../components/admin/AdminSelect';
+import SortableTh from '../../../components/admin/SortableTh';
+import TablePagination from '../../../components/admin/TablePagination';
+import { useTableSort } from '../../../hooks/useTableSort';
+import { useTablePagination } from '../../../hooks/useTablePagination';
 
 const STATUS_TABS = [
   'All',
@@ -13,7 +19,6 @@ const STATUS_TABS = [
   'Packed',
   'Shipped',
   'Out for Delivery',
-  'Delivered',
   'Cancelled',
   'Returned',
 ];
@@ -24,9 +29,16 @@ export default function AdminOrdersPage() {
   const [statusTab, setStatusTab] = useState('All');
   const [payFilter, setPayFilter] = useState('all');
 
+  const activeOrders = useMemo(
+    () => adminOrders.filter((o) => !isCompletedOrder(o)),
+    [adminOrders]
+  );
+
+  const completedCount = adminOrders.length - activeOrders.length;
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return adminOrders.filter((o) => {
+    return activeOrders.filter((o) => {
       if (
         q &&
         !o.id.toLowerCase().includes(q) &&
@@ -39,18 +51,42 @@ export default function AdminOrdersPage() {
       if (payFilter === 'online' && o.paymentMethod === 'Cash on Delivery') return false;
       return true;
     });
-  }, [adminOrders, query, statusTab, payFilter]);
+  }, [activeOrders, query, statusTab, payFilter]);
+
+  const {
+    sortedItems: sortedOrders,
+    sortConfig,
+    requestSort,
+  } = useTableSort(filtered, {
+    id: (o) => o.id,
+    customer: (o) => o.address?.fullName || o.customerName || 'Customer',
+    date: (o) => o.date || '',
+    items: (o) => o.items?.length || 1,
+    total: (o) => Number(o.total || 0),
+    payment: (o) => o.paymentMethod || '',
+    status: (o) => o.status || '',
+  });
+
+  const pagination = useTablePagination(sortedOrders, 10);
 
   return (
     <AdminLayout breadcrumb="Orders">
       <div className="space-y-5">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#1C1C1C]">
-            Order Management ({filtered.length})
-          </h1>
-          <p className="text-xs sm:text-sm text-[#7A4A22]">
-            Track customer orders, update fulfilment stages, and print invoices.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1C1C1C]">
+              Active Orders ({filtered.length})
+            </h1>
+            <p className="text-xs sm:text-sm text-[#7A4A22]">
+              Track active customer orders in progress. Completed orders appear in Order History.
+            </p>
+          </div>
+          <Link
+            to="/admin/order-history"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#EAEAEA] hover:border-[#D2622A] text-xs font-semibold text-[#1C1C1C] transition-colors self-start sm:self-auto"
+          >
+            <History className="w-4 h-4 text-[#D2622A]" /> Order History ({completedCount})
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -81,34 +117,37 @@ export default function AdminOrdersPage() {
               className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-xs sm:text-sm"
             />
           </div>
-          <select
+          <AdminSelect
+            align="right"
             value={payFilter}
-            onChange={(e) => setPayFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-xs sm:text-sm"
-          >
-            <option value="all">All Payment Methods</option>
-            <option value="cod">Cash on Delivery</option>
-            <option value="online">Online Payment</option>
-          </select>
+            onChange={setPayFilter}
+            options={[
+              { value: 'all', label: 'All Payment Methods' },
+              { value: 'cod', label: 'Cash on Delivery' },
+              { value: 'online', label: 'Online Payment' },
+            ]}
+            className="sm:min-w-[190px]"
+            ariaLabel="Filter by payment method"
+          />
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#EAEAEA]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs sm:text-sm">
               <thead className="bg-[#F7F7F7] border-b border-[#EAEAEA] text-[11px] uppercase tracking-wider text-[#7A4A22]">
                 <tr>
-                  <th className="py-3 px-4">Order ID</th>
-                  <th className="py-3 px-3">Customer</th>
-                  <th className="py-3 px-3">Date</th>
-                  <th className="py-3 px-3">Items</th>
-                  <th className="py-3 px-3">Amount</th>
-                  <th className="py-3 px-3">Payment</th>
-                  <th className="py-3 px-3">Order Status</th>
+                  <SortableTh label="Order ID" sortKey="id" sortConfig={sortConfig} onSort={requestSort} className="px-4" />
+                  <SortableTh label="Customer" sortKey="customer" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Date" sortKey="date" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Items" sortKey="items" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Amount" sortKey="total" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Payment" sortKey="payment" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Order Status" sortKey="status" sortConfig={sortConfig} onSort={requestSort} />
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EAEAEA]">
-                {filtered.map((ord) => (
+                {pagination.paginatedItems.map((ord) => (
                   <tr key={ord.id} className="hover:bg-[#FDF3EA]/40">
                     <td className="py-3 px-4 font-semibold text-[#D2622A]">#{ord.id}</td>
                     <td className="py-3 px-3 font-medium text-[#1C1C1C]">
@@ -116,7 +155,15 @@ export default function AdminOrdersPage() {
                     </td>
                     <td className="py-3 px-3 text-xs text-[#7A4A22]">{ord.date}</td>
                     <td className="py-3 px-3">{ord.items?.length || 1}</td>
-                    <td className="py-3 px-3 font-semibold">{formatPrice(ord.total)}</td>
+                    <td className="py-3 px-3">
+                      <span className="font-semibold text-[#1C1C1C]">{formatPrice(ord.total)}</span>
+                      {Number(ord.discount) > 0 && (
+                        <p className="text-[11px] text-[#2E9E5B]">
+                          Saved {formatPrice(ord.discount)}
+                          {ord.couponCode ? ` (${ord.couponCode})` : ''}
+                        </p>
+                      )}
+                    </td>
                     <td className="py-3 px-3">
                       <span className="text-xs block text-[#1C1C1C]">{ord.paymentMethod}</span>
                       <StatusBadge status={ord.paymentStatus || 'Pending'} />
@@ -137,6 +184,17 @@ export default function AdminOrdersPage() {
               </tbody>
             </table>
           </div>
+          <TablePagination
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems}
+            startItem={pagination.startItem}
+            endItem={pagination.endItem}
+            onPageChange={pagination.setPage}
+            onPageSizeChange={pagination.setPageSize}
+            className="rounded-b-2xl"
+          />
         </div>
       </div>
     </AdminLayout>

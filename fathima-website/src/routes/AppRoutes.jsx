@@ -46,25 +46,18 @@ import AdminProductsPage from '../pages/Admin/Catalog/AdminProductsPage';
 import AdminProductFormPage from '../pages/Admin/Catalog/AdminProductFormPage';
 import AdminCategoriesPage from '../pages/Admin/Catalog/AdminCategoriesPage';
 import AdminInventoryPage from '../pages/Admin/Catalog/AdminInventoryPage';
-import AdminSkuPage from '../pages/Admin/Catalog/AdminSkuPage';
 import AdminOrdersPage from '../pages/Admin/Sales/AdminOrdersPage';
+import AdminOrderHistoryPage from '../pages/Admin/Sales/AdminOrderHistoryPage';
 import AdminOrderDetailsPage from '../pages/Admin/Sales/AdminOrderDetailsPage';
-import AdminDeliveryPage from '../pages/Admin/Sales/AdminDeliveryPage';
 import AdminReturnsPage from '../pages/Admin/Sales/AdminReturnsPage';
 import AdminCustomersPage from '../pages/Admin/Sales/AdminCustomersPage';
 import AdminCustomerDetailsPage from '../pages/Admin/Sales/AdminCustomerDetailsPage';
 import AdminCouponsPage from '../pages/Admin/Marketing/AdminCouponsPage';
 import AdminContentPage from '../pages/Admin/Marketing/AdminContentPage';
 import AdminReviewsPage from '../pages/Admin/Marketing/AdminReviewsPage';
-import AdminPaymentsPage from '../pages/Admin/Finance/AdminPaymentsPage';
+import AdminInvoicesPage from '../pages/Admin/Finance/AdminInvoicesPage';
 import AdminShippingPage from '../pages/Admin/Finance/AdminShippingPage';
 import AdminReportsPage from '../pages/Admin/Analytics/AdminReportsPage';
-import AdminStaffPage from '../pages/Admin/Management/AdminStaffPage';
-import AdminRolesPage from '../pages/Admin/Management/AdminRolesPage';
-import {
-  AdminActivityLogsPage,
-  AdminNotificationsPage,
-} from '../pages/Admin/Management/AdminManagementPages';
 import AdminSettingsPage from '../pages/Admin/Settings/AdminSettingsPage';
 import {
   AdminNotFoundPage,
@@ -161,14 +154,6 @@ export default function AppRoutes() {
               </ProtectedAdminRoute>
             }
           />
-          <Route
-            path="/admin/sku"
-            element={
-              <ProtectedAdminRoute moduleKey="sku">
-                <AdminSkuPage />
-              </ProtectedAdminRoute>
-            }
-          />
 
           {/* Sales */}
           <Route
@@ -180,18 +165,18 @@ export default function AppRoutes() {
             }
           />
           <Route
-            path="/admin/orders/:id"
+            path="/admin/order-history"
             element={
               <ProtectedAdminRoute moduleKey="orders">
-                <AdminOrderDetailsPage />
+                <AdminOrderHistoryPage />
               </ProtectedAdminRoute>
             }
           />
           <Route
-            path="/admin/delivery"
+            path="/admin/orders/:id"
             element={
-              <ProtectedAdminRoute moduleKey="delivery">
-                <AdminDeliveryPage />
+              <ProtectedAdminRoute moduleKey="orders">
+                <AdminOrderDetailsPage />
               </ProtectedAdminRoute>
             }
           />
@@ -247,11 +232,7 @@ export default function AppRoutes() {
           />
           <Route
             path="/admin/promotions"
-            element={
-              <ProtectedAdminRoute moduleKey="coupons">
-                <AdminCouponsPage />
-              </ProtectedAdminRoute>
-            }
+            element={<Navigate to="/admin/coupons" replace />}
           />
           <Route
             path="/admin/content"
@@ -272,26 +253,10 @@ export default function AppRoutes() {
 
           {/* Finance */}
           <Route
-            path="/admin/payments"
-            element={
-              <ProtectedAdminRoute moduleKey="payments">
-                <AdminPaymentsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/cod"
-            element={
-              <ProtectedAdminRoute moduleKey="cod">
-                <AdminPaymentsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
             path="/admin/invoices"
             element={
               <ProtectedAdminRoute moduleKey="invoices">
-                <AdminPaymentsPage />
+                <AdminInvoicesPage />
               </ProtectedAdminRoute>
             }
           />
@@ -310,40 +275,6 @@ export default function AppRoutes() {
             element={
               <ProtectedAdminRoute moduleKey="reports">
                 <AdminReportsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-
-          {/* Management */}
-          <Route
-            path="/admin/staff"
-            element={
-              <ProtectedAdminRoute moduleKey="staff">
-                <AdminStaffPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/roles"
-            element={
-              <ProtectedAdminRoute moduleKey="roles">
-                <AdminRolesPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/notifications"
-            element={
-              <ProtectedAdminRoute moduleKey="notifications">
-                <AdminNotificationsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/activity-logs"
-            element={
-              <ProtectedAdminRoute moduleKey="staff">
-                <AdminActivityLogsPage />
               </ProtectedAdminRoute>
             }
           />

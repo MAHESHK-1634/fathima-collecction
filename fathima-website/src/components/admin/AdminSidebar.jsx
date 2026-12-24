@@ -5,28 +5,16 @@ import {
   ShoppingBag,
   FolderTree,
   Boxes,
-  Barcode,
   ClipboardList,
-  Truck,
+  History,
   RefreshCw,
   Users,
   TicketPercent,
-  Sparkles,
   Image,
   MessageSquareHeart,
-  CreditCard,
-  Banknote,
   MapPinned,
   FileSpreadsheet,
   BarChart3,
-  PackageSearch,
-  Warehouse,
-  UserCheck,
-  PieChart,
-  UserCog,
-  ShieldCheck,
-  Bell,
-  History,
   Settings,
   ChevronDown,
   X,
@@ -46,14 +34,13 @@ const MENU_GROUPS = [
       { label: 'Products', to: '/admin/products', icon: ShoppingBag, perm: 'products' },
       { label: 'Categories', to: '/admin/categories', icon: FolderTree, perm: 'categories' },
       { label: 'Inventory', to: '/admin/inventory', icon: Boxes, perm: 'inventory' },
-      { label: 'SKU Management', to: '/admin/sku', icon: Barcode, perm: 'sku' },
     ],
   },
   {
     group: 'SALES',
     items: [
       { label: 'Orders', to: '/admin/orders', icon: ClipboardList, perm: 'orders', badgeKey: 'pendingOrders' },
-      { label: 'Delivery', to: '/admin/delivery', icon: Truck, perm: 'delivery' },
+      { label: 'Order History', to: '/admin/order-history', icon: History, perm: 'orders', badgeKey: 'completedOrders' },
       { label: 'Returns & Exchanges', to: '/admin/returns', icon: RefreshCw, perm: 'returns', badgeKey: 'pendingReturns' },
       { label: 'Customers', to: '/admin/customers', icon: Users, perm: 'customers' },
     ],
@@ -61,8 +48,7 @@ const MENU_GROUPS = [
   {
     group: 'MARKETING',
     items: [
-      { label: 'Coupons', to: '/admin/coupons', icon: TicketPercent, perm: 'coupons' },
-      { label: 'Promotions', to: '/admin/promotions', icon: Sparkles, perm: 'coupons' },
+      { label: 'Coupons & Promotions', to: '/admin/coupons', icon: TicketPercent, perm: 'coupons' },
       { label: 'Homepage Content', to: '/admin/content', icon: Image, perm: 'content' },
       { label: 'Reviews & Ratings', to: '/admin/reviews', icon: MessageSquareHeart, perm: 'reviews' },
     ],
@@ -70,8 +56,6 @@ const MENU_GROUPS = [
   {
     group: 'FINANCE',
     items: [
-      { label: 'Payments', to: '/admin/payments', icon: CreditCard, perm: 'payments' },
-      { label: 'COD Management', to: '/admin/cod', icon: Banknote, perm: 'cod' },
       { label: 'Shipping Charges', to: '/admin/shipping', icon: MapPinned, perm: 'shipping' },
       { label: 'Invoices', to: '/admin/invoices', icon: FileSpreadsheet, perm: 'invoices' },
     ],
@@ -79,20 +63,7 @@ const MENU_GROUPS = [
   {
     group: 'ANALYTICS',
     items: [
-      { label: 'Sales Reports', to: '/admin/reports/sales', icon: BarChart3, perm: 'reports' },
-      { label: 'Product Reports', to: '/admin/reports/products', icon: PackageSearch, perm: 'reports' },
-      { label: 'Inventory Reports', to: '/admin/reports/inventory', icon: Warehouse, perm: 'reports' },
-      { label: 'Customer Reports', to: '/admin/reports/customers', icon: UserCheck, perm: 'reports' },
-      { label: 'Revenue Reports', to: '/admin/reports/revenue', icon: PieChart, perm: 'reports' },
-    ],
-  },
-  {
-    group: 'MANAGEMENT',
-    items: [
-      { label: 'Staff Accounts', to: '/admin/staff', icon: UserCog, perm: 'staff' },
-      { label: 'Roles & Permissions', to: '/admin/roles', icon: ShieldCheck, perm: 'roles' },
-      { label: 'Notifications', to: '/admin/notifications', icon: Bell, perm: 'notifications', badgeKey: 'unreadAlerts' },
-      { label: 'Activity Logs', to: '/admin/activity-logs', icon: History, perm: 'staff' },
+      { label: 'Reports & Analytics', to: '/admin/reports/sales', icon: BarChart3, perm: 'reports', matchPrefix: '/admin/reports' },
     ],
   },
   {
@@ -150,7 +121,7 @@ export default function AdminSidebar({
       </div>
 
       {/* Navigation Groups */}
-      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto p-3 space-y-4">
+      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-4">
         {MENU_GROUPS.map((grp) => {
           const visibleItems = grp.items.filter((item) => hasPermission(item.perm));
           if (visibleItems.length === 0) return null;
@@ -177,7 +148,9 @@ export default function AdminSidebar({
                 <div className="space-y-0.5">
                   {visibleItems.map((item) => {
                     const Icon = item.icon;
-                    const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+                    const active = item.matchPrefix
+                      ? pathname.startsWith(item.matchPrefix)
+                      : pathname === item.to || pathname.startsWith(`${item.to}/`);
                     const badgeVal = item.badgeKey ? badges[item.badgeKey] : 0;
 
                     return (
@@ -226,7 +199,7 @@ export default function AdminSidebar({
     <>
       <aside
         className={`hidden lg:block shrink-0 transition-all duration-300 sticky top-0 h-screen ${
-          collapsed ? 'w-[74px]' : 'w-64'
+          collapsed ? 'w-[74px]' : 'w-[280px]'
         }`}
       >
         {renderContent(false)}

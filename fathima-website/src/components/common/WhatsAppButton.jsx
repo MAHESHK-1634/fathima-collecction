@@ -26,36 +26,22 @@ export default function FloatingActions() {
 
   if (!showContactAndWhatsApp && !showTop) return null;
 
-  // Desktop-only floating stack above the Shopping Bag card (hidden on mobile to keep screens uncluttered)
+  // Desktop-only positioning above the bottom-right Shopping Bag card
   const hasBuyButton = pathname !== '/cart' && pathname !== '/checkout';
   const desktopBottomCls = hasBuyButton ? 'sm:bottom-[104px]' : 'sm:bottom-6';
 
   return (
-    <div
-      className={`hidden sm:flex fixed ${desktopBottomCls} right-4 sm:right-6 z-40 flex-col items-end gap-2.5`}
-    >
-      {showTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Scroll to top"
-          title="Back to top"
-          className="w-11 h-11 rounded-full bg-white text-[#1C1C1C] border border-[#EFE2D5] shadow-elevated flex items-center justify-center hover:bg-[#FDF3EA] hover:border-[#D2622A] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D2622A]"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      )}
-
+    <>
+      {/* Left Side: Icon-only Contact Us & WhatsApp Floating Actions */}
       {showContactAndWhatsApp && (
-        <>
+        <div className="hidden sm:flex fixed bottom-6 left-4 sm:left-6 z-40 flex-col items-start gap-2.5">
           <Link
             to="/contact"
             aria-label="Contact Us"
-            title="Contact customer support"
-            className="group flex items-center gap-2 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium tracking-wide transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
+            title="Contact Us"
+            className="w-12 h-12 rounded-full bg-[#D2622A] hover:bg-[#B64F1D] text-white shadow-elevated flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D2622A]"
           >
-            <Mail className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">Contact Us</span>
+            <Mail className="w-5 h-5" />
           </Link>
 
           <a
@@ -63,14 +49,28 @@ export default function FloatingActions() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            title="Order or enquire on WhatsApp"
-            className="group flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white p-3 sm:px-4 sm:py-2.5 shadow-elevated text-xs font-medium transition-all min-w-[44px] min-h-[44px] justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
+            title="Chat on WhatsApp"
+            className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-elevated flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
           >
-            <MessageCircle className="w-5 h-5 shrink-0 fill-white/15" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <MessageCircle className="w-5 h-5 fill-white/15" />
           </a>
-        </>
+        </div>
       )}
-    </div>
+
+      {/* Right Side: Scroll-to-Top Button above Quick Buy */}
+      {showTop && (
+        <div className={`hidden sm:flex fixed ${desktopBottomCls} right-4 sm:right-6 z-40`}>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            title="Back to top"
+            className="w-11 h-11 rounded-full bg-white text-[#1C1C1C] border border-[#EFE2D5] shadow-elevated flex items-center justify-center hover:bg-[#FDF3EA] hover:border-[#D2622A] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D2622A]"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </>
   );
 }

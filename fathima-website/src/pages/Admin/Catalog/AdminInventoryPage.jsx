@@ -6,6 +6,11 @@ import { formatPrice } from '../../../utils/formatPrice';
 import AdminLayout from '../../../components/admin/AdminLayout';
 import DashboardStatCard from '../../../components/admin/DashboardStatCard';
 import StatusBadge from '../../../components/admin/StatusBadge';
+import AdminSelect from '../../../components/admin/AdminSelect';
+import SortableTh from '../../../components/admin/SortableTh';
+import TablePagination from '../../../components/admin/TablePagination';
+import { useTableSort } from '../../../hooks/useTableSort';
+import { useTablePagination } from '../../../hooks/useTablePagination';
 
 export default function AdminInventoryPage() {
   const { adminProducts, adjustVariantStock, stockMovements } = useAdmin();
@@ -78,6 +83,20 @@ export default function AdminInventoryPage() {
     showToast('Inventory CSV exported', 'success');
   };
 
+  const {
+    sortedItems: sortedRows,
+    sortConfig,
+    requestSort,
+  } = useTableSort(filtered, {
+    product: (r) => r.productName,
+    sku: (r) => r.sku,
+    variant: (r) => `${r.size} ${r.color}`,
+    qty: (r) => Number(r.qty || 0),
+    status: (r) => r.status,
+  });
+
+  const pagination = useTablePagination(sortedRows, 10);
+
   return (
     <AdminLayout breadcrumb="Inventory">
       <div className="space-y-6">
@@ -142,33 +161,35 @@ export default function AdminInventoryPage() {
               className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#D2622A]"
             />
           </div>
-          <select
+          <AdminSelect
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-xs sm:text-sm"
-          >
-            <option value="all">All Stock Status</option>
-            <option value="In Stock">In Stock</option>
-            <option value="Low Stock">Low Stock</option>
-            <option value="Out of Stock">Out of Stock</option>
-          </select>
+            onChange={setStatusFilter}
+            options={[
+              { value: 'all', label: 'All Stock Status' },
+              { value: 'In Stock', label: 'In Stock' },
+              { value: 'Low Stock', label: 'Low Stock' },
+              { value: 'Out of Stock', label: 'Out of Stock' },
+            ]}
+            className="sm:min-w-[175px]"
+            ariaLabel="Filter by stock status"
+          />
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#EAEAEA]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs sm:text-sm">
               <thead className="bg-[#F7F7F7] border-b border-[#EAEAEA] text-[11px] uppercase tracking-wider text-[#7A4A22]">
                 <tr>
-                  <th className="py-3 px-4">Product</th>
-                  <th className="py-3 px-3">Variant SKU</th>
-                  <th className="py-3 px-3">Size / Colour</th>
-                  <th className="py-3 px-3">Available</th>
-                  <th className="py-3 px-3">Status</th>
+                  <SortableTh label="Product" sortKey="product" sortConfig={sortConfig} onSort={requestSort} className="px-4" />
+                  <SortableTh label="Variant SKU" sortKey="sku" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Size / Colour" sortKey="variant" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Available" sortKey="qty" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Status" sortKey="status" sortConfig={sortConfig} onSort={requestSort} />
                   <th className="py-3 px-4 text-right">Adjust Stock</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EAEAEA]">
-                {filtered.slice(0, 30).map((row) => (
+                {pagination.paginatedItems.map((row) => (
                   <tr key={row.id} className="hover:bg-[#FDF3EA]/40">
                     <td className="py-2.5 px-4">
                       <div className="flex items-center gap-2.5">
@@ -219,6 +240,17 @@ export default function AdminInventoryPage() {
               </tbody>
             </table>
           </div>
+          <TablePagination
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems}
+            startItem={pagination.startItem}
+            endItem={pagination.endItem}
+            onPageChange={pagination.setPage}
+            onPageSizeChange={pagination.setPageSize}
+            className="rounded-b-2xl"
+          />
         </div>
 
         {/* Stock Movement History */}

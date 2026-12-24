@@ -5,6 +5,10 @@ import { useAdmin } from '../../../context/AdminContext';
 import { formatPrice } from '../../../utils/formatPrice';
 import AdminLayout from '../../../components/admin/AdminLayout';
 import StatusBadge from '../../../components/admin/StatusBadge';
+import SortableTh from '../../../components/admin/SortableTh';
+import TablePagination from '../../../components/admin/TablePagination';
+import { useTableSort } from '../../../hooks/useTableSort';
+import { useTablePagination } from '../../../hooks/useTablePagination';
 
 export default function AdminCustomersPage() {
   const { adminCustomers } = useAdmin();
@@ -20,6 +24,21 @@ export default function AdminCustomersPage() {
         c.mobile.includes(q)
     );
   }, [adminCustomers, query]);
+
+  const {
+    sortedItems: sortedCustomers,
+    sortConfig,
+    requestSort,
+  } = useTableSort(filtered, {
+    name: (c) => c.name,
+    email: (c) => c.email,
+    city: (c) => c.city || '',
+    orders: (c) => Number(c.ordersCount || 0),
+    spent: (c) => Number(c.totalSpent || 0),
+    status: (c) => c.status || 'Active',
+  });
+
+  const pagination = useTablePagination(sortedCustomers, 10);
 
   return (
     <AdminLayout breadcrumb="Customers">
@@ -46,22 +65,22 @@ export default function AdminCustomersPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#EAEAEA]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[740px] text-left text-xs sm:text-sm">
               <thead className="bg-[#F7F7F7] border-b border-[#EAEAEA] text-[11px] uppercase tracking-wider text-[#7A4A22]">
                 <tr>
-                  <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-3">Contact</th>
-                  <th className="py-3 px-3">City</th>
-                  <th className="py-3 px-3">Orders</th>
-                  <th className="py-3 px-3">Total Spent</th>
-                  <th className="py-3 px-3">Status</th>
+                  <SortableTh label="Customer" sortKey="name" sortConfig={sortConfig} onSort={requestSort} className="px-4" />
+                  <SortableTh label="Contact" sortKey="email" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="City" sortKey="city" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Orders" sortKey="orders" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Total Spent" sortKey="spent" sortConfig={sortConfig} onSort={requestSort} />
+                  <SortableTh label="Status" sortKey="status" sortConfig={sortConfig} onSort={requestSort} />
                   <th className="py-3 px-4 text-right">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EAEAEA]">
-                {filtered.map((cust) => (
+                {pagination.paginatedItems.map((cust) => (
                   <tr key={cust.id} className="hover:bg-[#FDF3EA]/40">
                     <td className="py-3 px-4">
                       <p className="font-semibold text-[#1C1C1C]">{cust.name}</p>
@@ -90,6 +109,17 @@ export default function AdminCustomersPage() {
               </tbody>
             </table>
           </div>
+          <TablePagination
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems}
+            startItem={pagination.startItem}
+            endItem={pagination.endItem}
+            onPageChange={pagination.setPage}
+            onPageSizeChange={pagination.setPageSize}
+            className="rounded-b-2xl"
+          />
         </div>
       </div>
     </AdminLayout>

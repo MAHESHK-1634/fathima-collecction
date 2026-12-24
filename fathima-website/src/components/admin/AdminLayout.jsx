@@ -3,6 +3,7 @@ import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
 import ToastContainer from '../feedback/Toast';
 import { useAdmin } from '../../context/AdminContext';
+import { isCompletedOrder } from '../../utils/orderStatus';
 
 export default function AdminLayout({ breadcrumb = 'Dashboard', children }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -11,20 +12,22 @@ export default function AdminLayout({ breadcrumb = 'Dashboard', children }) {
 
   const badges = useMemo(() => {
     const pendingOrders = adminOrders.filter(
-      (o) => o.status === 'Processing' || o.status === 'Order Placed' || o.status === 'Shipped'
+      (o) => !isCompletedOrder(o) && o.status !== 'Cancelled' && o.status !== 'Returned'
     ).length;
+    const completedOrders = adminOrders.filter(isCompletedOrder).length;
     const pendingReturns = adminReturns.filter(
       (r) => r.status === 'Pending' || r.status === 'Requested'
     ).length;
     return {
       pendingOrders,
+      completedOrders,
       pendingReturns,
       unreadAlerts: unreadCount,
     };
   }, [adminOrders, adminReturns, unreadCount]);
 
   return (
-    <div className="min-h-screen bg-[#F7F7F7] text-[#1C1C1C] flex">
+    <div className="min-h-screen bg-[#F7F7F7] text-[#1C1C1C] flex overflow-x-clip">
       <AdminSidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}
@@ -40,7 +43,7 @@ export default function AdminLayout({ breadcrumb = 'Dashboard', children }) {
           onOpenMobileSidebar={() => setMobileOpen(true)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-7 max-w-[1440px] w-full mx-auto">
           {children}
         </main>
       </div>

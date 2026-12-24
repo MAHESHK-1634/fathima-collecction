@@ -205,9 +205,6 @@ export function AdminProvider({ children }) {
             ? 'Cancelled'
             : 'Pending Collection'
           : 'N/A'),
-      courier: o.courier || 'BlueDart Express (Demo)',
-      trackingId: o.trackingId || `BD${String(o.id).slice(-4)}992IN`,
-      expectedDelivery: o.expectedDelivery || '2026-12-24',
       notes: o.notes || '',
     }))
   );
