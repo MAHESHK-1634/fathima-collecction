@@ -41,43 +41,60 @@ class _AlertsTabState extends State<AlertsTab> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  ChoiceChip(
-                    label: const Text('All'),
-                    selected: !_unreadOnly,
-                    selectedColor: AppColors.terracotta,
-                    labelStyle: TextStyle(
-                      color: !_unreadOnly ? AppColors.white : AppColors.charcoal,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
+          child: SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('All'),
+                      selected: !_unreadOnly,
+                      selectedColor: AppColors.terracotta,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      labelStyle: TextStyle(
+                        color: !_unreadOnly
+                            ? AppColors.white
+                            : AppColors.charcoal,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12.5,
+                      ),
+                      onSelected: (_) => setState(() => _unreadOnly = false),
                     ),
-                    onSelected: (_) => setState(() => _unreadOnly = false),
-                  ),
-                  const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: Text('Unread (${store.unreadNotificationsCount})'),
-                    selected: _unreadOnly,
-                    selectedColor: AppColors.terracotta,
-                    labelStyle: TextStyle(
-                      color: _unreadOnly ? AppColors.white : AppColors.charcoal,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
+                    ChoiceChip(
+                      label:
+                          Text('Unread (${store.unreadNotificationsCount})'),
+                      selected: _unreadOnly,
+                      selectedColor: AppColors.terracotta,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      labelStyle: TextStyle(
+                        color:
+                            _unreadOnly ? AppColors.white : AppColors.charcoal,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12.5,
+                      ),
+                      onSelected: (_) => setState(() => _unreadOnly = true),
                     ),
-                    onSelected: (_) => setState(() => _unreadOnly = true),
+                  ],
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(0, 36),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                ],
-              ),
-              TextButton(
-                onPressed: store.unreadNotificationsCount > 0
-                    ? store.markAllNotificationsRead
-                    : null,
-                child: const Text('Mark all read'),
-              ),
-            ],
+                  onPressed: store.unreadNotificationsCount > 0
+                      ? store.markAllNotificationsRead
+                      : null,
+                  child: const Text('Mark all read'),
+                ),
+              ],
+            ),
           ),
         ),
         Expanded(
@@ -117,7 +134,7 @@ class _AlertsTabState extends State<AlertsTab> {
                             context,
                             MaterialPageRoute(
                               builder: (_) =>
-                                  const MarketingScreen(initialTab: 2),
+                                  const MarketingScreen(initialTab: 1),
                             ),
                           );
                         }

@@ -239,7 +239,7 @@ export default function AdminDashboardPage() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#7A4A22]">Coupon Discounts</span>
+                  <span className="text-[#7A4A22]">Offer Discounts</span>
                   <span className="font-medium text-[#D64545]">
                     − {formatPrice(Math.round(kpis.totalRevenue * 0.12))}
                   </span>

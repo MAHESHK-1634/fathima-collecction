@@ -245,9 +245,7 @@ export default function AdminOrderDetailsPage() {
               </div>
 
               <div className="flex justify-between text-[#7A4A22]">
-                <span>
-                  Discount {order.couponCode ? `(${order.couponCode})` : ''}
-                </span>
+                <span>Offer Discount</span>
                 <span
                   className={
                     Number(inv?.discount || 0) > 0

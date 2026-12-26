@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Instagram, MessageCircle, ShieldCheck } from 'lucide-react';
 import { BRAND_CONFIG } from '../../styles/designTokens';
+import BrandLogo from '../common/BrandLogo';
 import { useToast } from '../../context/ToastContext';
 import { isValidEmail } from '../../utils/validators';
 
@@ -15,7 +16,7 @@ export default function Footer() {
       showToast('Please enter a valid email address.', 'error');
       return;
     }
-    showToast('Welcome to Fathima Ladis Collection! Enjoy 15% OFF with FATHIMA15.', 'success');
+    showToast('Welcome to Fathima Ladis Collection! Thank you for joining our inner circle.', 'success');
     setEmail('');
   };
 
@@ -26,9 +27,11 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block">
-              <span className="font-serif text-2xl font-semibold tracking-wide text-white">
-                Fathima Ladis Collection.
-              </span>
+              <BrandLogo
+                variant="full"
+                theme="dark"
+                imgClassName="h-24 sm:h-28 w-auto"
+              />
             </Link>
             <p className="text-sm text-[#FDF3EA]/70 leading-relaxed max-w-xs">
               Premium Indian women’s fashion crafted for modern celebrations. Elevating your

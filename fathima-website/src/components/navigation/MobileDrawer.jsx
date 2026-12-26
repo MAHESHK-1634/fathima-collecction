@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { X, ChevronRight, Heart, User, MessageCircle, Sparkles } from 'lucide-react';
 import { BRAND_CONFIG } from '../../styles/designTokens';
+import BrandLogo from '../common/BrandLogo';
 import { useWishlist } from '../../context/WishlistContext';
 
 const MOBILE_LINKS = [
@@ -41,15 +42,10 @@ export default function MobileDrawer({ isOpen, onClose }) {
 
       <aside className="relative w-[84%] max-w-xs bg-[#FDF3EA] h-full shadow-elevated flex flex-col justify-between overflow-y-auto z-10">
         <div>
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[#EFE2D5] bg-white">
-            <div>
-              <p className="font-serif text-lg font-semibold tracking-wide text-[#1C1C1C]">
-                FATHIMA
-              </p>
-              <p className="text-[10px] tracking-[0.22em] uppercase text-[#7A4A22]">
-                Ladis Collection
-              </p>
-            </div>
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#EFE2D5] bg-white">
+            <Link to="/" onClick={onClose}>
+              <BrandLogo variant="lockup" theme="light" subtitle="Collections" />
+            </Link>
             <button
               type="button"
               onClick={onClose}

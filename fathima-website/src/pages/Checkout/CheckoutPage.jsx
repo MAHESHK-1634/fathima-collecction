@@ -33,10 +33,8 @@ export default function CheckoutPage() {
     items,
     itemCount,
     subtotal,
-    discount,
     shippingCharge,
     finalTotal,
-    appliedCoupon,
     clearCart,
     setLastOrder,
   } = useCart();
@@ -88,10 +86,9 @@ export default function CheckoutPage() {
       address: selectedAddress,
       paymentMethod,
       subtotal,
-      discount,
+      discount: 0,
       shippingCharge,
       total: finalTotal,
-      couponCode: appliedCoupon?.code || null,
     });
     setLastOrder(order);
     clearCart();

@@ -11,12 +11,10 @@ class AdminStore extends ChangeNotifier {
   List<OrderModel> _orders = List.of(SeedData.orders);
   List<ReturnRequestModel> _returns = List.of(SeedData.returns);
   List<CustomerModel> _customers = List.of(SeedData.customers);
-  List<CouponModel> _coupons = List.of(SeedData.coupons);
   List<BannerModel> _banners = List.of(SeedData.banners);
   List<ReviewModel> _reviews = List.of(SeedData.reviews);
   List<NotificationModel> _notifications = List.of(SeedData.notifications);
   List<ActivityLogModel> _activityLogs = List.of(SeedData.activityLogs);
-  List<StockMovementModel> _stockMovements = List.of(SeedData.stockMovements);
   List<StaffModel> _staff = List.of(SeedData.staffList);
   ShippingSettingsModel _shipping = SeedData.shippingSettings;
   BusinessSettingsModel _business = SeedData.businessSettings;
@@ -35,12 +33,10 @@ class AdminStore extends ChangeNotifier {
   List<OrderModel> get orders => _orders;
   List<ReturnRequestModel> get returns => _returns;
   List<CustomerModel> get customers => _customers;
-  List<CouponModel> get coupons => _coupons;
   List<BannerModel> get banners => _banners;
   List<ReviewModel> get reviews => _reviews;
   List<NotificationModel> get notifications => _notifications;
   List<ActivityLogModel> get activityLogs => _activityLogs;
-  List<StockMovementModel> get stockMovements => _stockMovements;
   List<StaffModel> get staff => _staff;
   ShippingSettingsModel get shipping => _shipping;
   BusinessSettingsModel get business => _business;
@@ -56,12 +52,19 @@ class AdminStore extends ChangeNotifier {
   int get unreadNotificationsCount =>
       _notifications.where((n) => !n.read).length;
 
+  List<OrderModel> get activeOrders =>
+      _orders.where((o) => !o.isCompleted).toList();
+  List<OrderModel> get completedOrders =>
+      _orders.where((o) => o.isCompleted).toList();
+
   int get pendingOrdersCount => _orders
       .where((o) =>
-          o.status == 'Confirmed' ||
-          o.status == 'Processing' ||
-          o.status == 'Packed')
+          !o.isCompleted &&
+          o.status != 'Cancelled' &&
+          o.status != 'Returned')
       .length;
+
+  int get completedOrdersCount => completedOrders.length;
 
   int get pendingReturnsCount => _returns
       .where((r) => r.status == 'Requested' || r.status == 'Pending')
@@ -146,12 +149,28 @@ class AdminStore extends ChangeNotifier {
     ];
   }
 
-  // --- Orders ---
+  void toggleOrderPaymentStatus(String orderId) {
+    _orders = _orders.map((o) {
+      if (o.id != orderId) return o;
+      final next = o.paymentStatus == 'Paid' ? 'Pending' : 'Paid';
+      return o.copyWith(paymentStatus: next);
+    }).toList();
+    notifyListeners();
+  }
+
+  void updateOrderPaymentStatus(String orderId, String paymentStatus) {
+    _orders = _orders
+        .map((o) => o.id == orderId ? o.copyWith(paymentStatus: paymentStatus) : o)
+        .toList();
+    notifyListeners();
+  }
+
   void updateOrderStatus(String orderId, String newStatus, {String? note}) {
     _orders = _orders.map((o) {
       if (o.id != orderId) return o;
       return o.copyWith(
         status: newStatus,
+        paymentStatus: newStatus == 'Delivered' ? 'Paid' : o.paymentStatus,
         adminNote: note ?? o.adminNote,
         codCollectionStatus: newStatus == 'Cancelled' && o.paymentMethod == 'Cash on Delivery'
             ? 'Cancelled'
@@ -209,12 +228,9 @@ class AdminStore extends ChangeNotifier {
     required String productId,
     required String sku,
     required int delta,
-    required String reason,
   }) {
-    String prodName = '';
     _products = _products.map((p) {
       if (p.id != productId) return p;
-      prodName = p.name;
       final updatedVariants = p.variants.map((v) {
         if (v.sku != sku) return v;
         final nextStock = (v.stock + delta).clamp(0, 9999);
@@ -223,21 +239,9 @@ class AdminStore extends ChangeNotifier {
       return p.copyWith(variants: updatedVariants);
     }).toList();
 
-    _stockMovements = [
-      StockMovementModel(
-        id: 'mov-${DateTime.now().millisecondsSinceEpoch}',
-        sku: sku,
-        productName: prodName,
-        delta: delta,
-        reason: reason,
-        by: _currentUser.name,
-        timestamp: 'Just now',
-      ),
-      ..._stockMovements,
-    ];
     _addLog(
       'Inventory',
-      'Adjusted stock ${delta >= 0 ? '+$delta' : '$delta'} ($reason)',
+      'Adjusted stock ${delta >= 0 ? '+$delta' : '$delta'}',
       sku,
     );
     notifyListeners();
@@ -253,15 +257,58 @@ class AdminStore extends ChangeNotifier {
   }
 
   void addCategory(CategoryModel cat) {
-    _categories = [..._categories, cat];
+    _categories = [..._categories, cat]
+      ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
     _addLog('Categories', 'Added category ${cat.name}', cat.id);
     notifyListeners();
   }
 
+  void updateCategory(CategoryModel updated) {
+    _categories = _categories
+        .map((c) => c.id == updated.id ? updated : c)
+        .toList()
+      ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+    _addLog('Categories', 'Updated category ${updated.name}', updated.id);
+    notifyListeners();
+  }
+
+  void deleteCategory(String id) {
+    _categories = _categories.where((c) => c.id != id).toList();
+    notifyListeners();
+  }
+
+  void reorderCategory(String id, int delta) {
+    final idx = _categories.indexWhere((c) => c.id == id);
+    final target = idx + delta;
+    if (idx < 0 || target < 0 || target >= _categories.length) return;
+    final next = List.of(_categories);
+    final item = next[idx];
+    next[idx] = next[target];
+    next[target] = item;
+    _categories = [
+      for (int i = 0; i < next.length; i++) next[i].copyWith(displayOrder: i + 1),
+    ];
+    notifyListeners();
+  }
+
+  void ensureSubcategory(String categoryName, String subcategory) {
+    final clean = subcategory.trim();
+    if (clean.isEmpty) return;
+    _categories = _categories.map((c) {
+      if (c.name != categoryName) return c;
+      final exists =
+          c.subcategories.any((s) => s.toLowerCase() == clean.toLowerCase());
+      if (exists) return c;
+      return c.copyWith(subcategories: [...c.subcategories, clean]);
+    }).toList();
+    notifyListeners();
+  }
+
   // --- Returns ---
-  void updateReturnStatus(String id, String status) {
+  void updateReturnStatus(String id, String status, {String? adminNote}) {
     _returns = _returns
-        .map((r) => r.id == id ? r.copyWith(status: status) : r)
+        .map((r) =>
+            r.id == id ? r.copyWith(status: status, adminNote: adminNote) : r)
         .toList();
     _addLog('Returns', 'Updated return request to $status', id);
     notifyListeners();
@@ -278,26 +325,29 @@ class AdminStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  // --- Coupons, Banners, Reviews ---
-  void toggleCouponActive(String id) {
-    _coupons = _coupons
-        .map((c) => c.id == id ? c.copyWith(active: !c.active) : c)
-        .toList();
-    _addLog('Coupons', 'Toggled coupon status', id);
-    notifyListeners();
-  }
-
-  void addCoupon(CouponModel coupon) {
-    _coupons = [coupon, ..._coupons];
-    _addLog('Coupons', 'Created coupon ${coupon.code}', coupon.code);
-    notifyListeners();
-  }
-
+  // --- Banners & Reviews ---
   void toggleBannerActive(String id) {
     _banners = _banners
         .map((b) => b.id == id ? b.copyWith(active: !b.active) : b)
         .toList();
     _addLog('Content', 'Updated homepage banner visibility', id);
+    notifyListeners();
+  }
+
+  void saveBanner(BannerModel banner, {bool isNew = false}) {
+    if (isNew) {
+      _banners = [..._banners, banner];
+      _addLog('Content', 'Added banner ${banner.title}', banner.id);
+    } else {
+      _banners = _banners.map((b) => b.id == banner.id ? banner : b).toList();
+      _addLog('Content', 'Updated banner ${banner.title}', banner.id);
+    }
+    notifyListeners();
+  }
+
+  void deleteBanner(String id) {
+    if (_banners.length <= 1) return;
+    _banners = _banners.where((b) => b.id != id).toList();
     notifyListeners();
   }
 

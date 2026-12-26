@@ -18,6 +18,7 @@ import { BRAND_CONFIG } from '../../styles/designTokens';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
 import Modal from '../../components/common/Modal';
 import InstagramGallery from '../../components/home/InstagramGallery';
+import BrandLogo from '../../components/common/BrandLogo';
 
 const LOOKBOOK_REELS = [
   {
@@ -113,8 +114,9 @@ export default function AboutPage() {
         {/* 1. Hero Story Card */}
         <section className="bg-white rounded-[28px] border border-[#EFE2D5] overflow-hidden shadow-soft grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-5 sm:p-12 flex flex-col justify-center space-y-5">
+            <BrandLogo variant="full" theme="light" imgClassName="h-24 sm:h-28 w-auto" className="self-start" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A]">
-              Our Brand Story (Editable Sample Content)
+              Our Brand Story
             </span>
             <h1 className="font-serif text-3xl sm:text-5xl text-[#1C1C1C] leading-tight">
               Fathima Ladis Collection

@@ -34,12 +34,18 @@ export const RADII = {
 export const BRAND_CONFIG = {
   name: 'Fathima Ladis Collection',
   shortName: 'FATHIMA',
-  subBrand: 'LADIS COLLECTION',
+  subBrand: 'COLLECTIONS',
   tagline: 'Timeless Indian elegance crafted for the modern woman.',
+  logo: '/images/brand-logo.png',
+  logoMark: '/images/brand-mark.png',
   // Configured WhatsApp business/admin number (+91 84284 79218)
   whatsappNumber: '918428479218',
+  displayPhone: '+91 84284 79218',
+  instagramHandle: '@fathimaladis',
+  address: '123 Fashion Promenade, Heritage Square, Kochi — 682001',
+  shortAddress: 'Heritage Square, Kochi, Kerala',
   supportEmail: 'care@fathimaladiscollection.example',
-  supportHours: 'Mon - Sat, 10 AM to 7 PM IST',
+  supportHours: 'Mon – Sat, 10 AM to 7 PM IST',
   freeShippingThreshold: 999,
   defaultShippingCharge: 79,
 };

@@ -29,9 +29,24 @@ class _FathimaAdminMobileAppState extends State<FathimaAdminMobileApp> {
     return AdminScope(
       store: _store,
       child: MaterialApp(
-        title: 'Fathima Ladis Admin',
+        title: 'Fathima Collections Admin',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
+        builder: (context, child) {
+          final mq = MediaQuery.of(context);
+          final clampedScaler = mq.textScaler.clamp(
+            minScaleFactor: 0.85,
+            maxScaleFactor: 1.22,
+          );
+          return MediaQuery(
+            data: mq.copyWith(textScaler: clampedScaler),
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: child ?? const SizedBox.shrink(),
+            ),
+          );
+        },
         home: AnimatedBuilder(
           animation: _store,
           builder: (_, __) =>

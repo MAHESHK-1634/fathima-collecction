@@ -7,6 +7,8 @@ class AppColors {
   static const Color softPeach = Color(0xFFF6DCC6);
   static const Color terracotta = Color(0xFFD2622A);
   static const Color festiveGold = Color(0xFFE8A317);
+  static const Color espresso = Color(0xFF241811);
+  static const Color goldAccent = Color(0xFFF4C762);
   static const Color deepBrown = Color(0xFF7A4A22);
   static const Color charcoal = Color(0xFF1C1C1C);
   static const Color white = Color(0xFFFFFFFF);
@@ -37,15 +39,19 @@ class AppTheme {
 
     return base.copyWith(
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.warmCream,
         foregroundColor: AppColors.charcoal,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        shape: Border(
+          bottom: BorderSide(color: AppColors.softBorder, width: 1),
+        ),
         titleTextStyle: TextStyle(
           color: AppColors.charcoal,
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
+          fontSize: 17,
+          fontWeight: FontWeight.w800,
           letterSpacing: -0.2,
         ),
       ),
@@ -58,10 +64,66 @@ class AppTheme {
           side: const BorderSide(color: AppColors.cardBorder),
         ),
       ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.white,
+        selectedColor: AppColors.terracotta,
+        side: const BorderSide(color: AppColors.cardBorder),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        showCheckmark: false,
+      ),
+      tabBarTheme: const TabBarThemeData(
+        labelColor: AppColors.terracotta,
+        unselectedLabelColor: AppColors.mutedText,
+        indicatorColor: AppColors.terracotta,
+        indicatorSize: TabBarIndicatorSize.label,
+        labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        unselectedLabelStyle:
+            TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return AppColors.terracotta;
+            }
+            return AppColors.white;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return AppColors.white;
+            }
+            return AppColors.deepBrown;
+          }),
+          side: WidgetStateProperty.all(
+            const BorderSide(color: AppColors.softBorder),
+          ),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          textStyle: WidgetStateProperty.all(
+            const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
+          ),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: Color(0xFFF0EAE4),
+        thickness: 1,
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        fillColor: AppColors.lightGrey,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        labelStyle: const TextStyle(
+          fontSize: 12.5,
+          color: AppColors.deepBrown,
+          fontWeight: FontWeight.w600,
+        ),
+        hintStyle: TextStyle(
+          fontSize: 13,
+          color: AppColors.mutedText.withAlpha(180),
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.cardBorder),
@@ -79,21 +141,25 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.terracotta,
           foregroundColor: AppColors.white,
+          elevation: 0,
           minimumSize: const Size(44, 46),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.charcoal,
           minimumSize: const Size(44, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           side: const BorderSide(color: AppColors.softBorder),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
         ),
       ),
     );

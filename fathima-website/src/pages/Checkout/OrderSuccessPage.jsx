@@ -19,6 +19,7 @@ import {
 } from '../../utils/whatsappOrderMessage';
 import OrderInvoiceModal from '../../components/orders/OrderInvoiceModal';
 import EmptyState from '../../components/common/EmptyState';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function OrderSuccessPage() {
   const location = useLocation();
@@ -74,6 +75,7 @@ export default function OrderSuccessPage() {
       <div className="max-w-2xl mx-auto bg-white rounded-2xl sm:rounded-[28px] border border-[#EFE2D5] shadow-elevated p-4 sm:p-8 space-y-4 sm:space-y-6 animate-fade-slide-up">
         {/* Clean Confirmation Header */}
         <div className="text-center space-y-2 pb-4 border-b border-[#EFE2D5]">
+          <BrandLogo variant="mark" imgClassName="w-11 h-11" className="mx-auto mb-1" />
           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#2E9E5B]/15 text-[#2E9E5B] flex items-center justify-center mx-auto animate-heart-pop">
             <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>

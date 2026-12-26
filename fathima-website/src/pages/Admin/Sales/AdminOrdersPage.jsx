@@ -160,7 +160,6 @@ export default function AdminOrdersPage() {
                       {Number(ord.discount) > 0 && (
                         <p className="text-[11px] text-[#2E9E5B]">
                           Saved {formatPrice(ord.discount)}
-                          {ord.couponCode ? ` (${ord.couponCode})` : ''}
                         </p>
                       )}
                     </td>

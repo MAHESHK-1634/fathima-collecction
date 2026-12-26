@@ -9,7 +9,6 @@ import {
   History,
   RefreshCw,
   Users,
-  TicketPercent,
   Image,
   MessageSquareHeart,
   MapPinned,
@@ -20,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
+import BrandLogo from '../common/BrandLogo';
 
 const MENU_GROUPS = [
   {
@@ -48,7 +48,6 @@ const MENU_GROUPS = [
   {
     group: 'MARKETING',
     items: [
-      { label: 'Coupons & Promotions', to: '/admin/coupons', icon: TicketPercent, perm: 'coupons' },
       { label: 'Homepage Content', to: '/admin/content', icon: Image, perm: 'content' },
       { label: 'Reviews & Ratings', to: '/admin/reviews', icon: MessageSquareHeart, perm: 'reviews' },
     ],
@@ -92,20 +91,13 @@ export default function AdminSidebar({
     <div className="flex flex-col h-full bg-[#241811] text-[#FDF3EA] border-r border-[#3B281C]">
       {/* Brand Header */}
       <div className="h-16 px-4 flex items-center justify-between border-b border-[#3B281C] shrink-0">
-        <Link to="/admin/dashboard" className="flex items-center gap-2.5 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-[#D2622A] text-white font-serif text-lg font-semibold flex items-center justify-center shrink-0 shadow-sm">
-            F
-          </span>
-          {(!collapsed || isMobile) && (
-            <div className="min-w-0 leading-none">
-              <p className="font-serif text-base font-semibold text-white truncate">
-                FATHIMA
-              </p>
-              <p className="text-[9px] font-semibold tracking-[0.2em] uppercase text-[#F4C762] mt-0.5">
-                Admin Suite
-              </p>
-            </div>
-          )}
+        <Link to="/admin/dashboard" className="min-w-0 group">
+          <BrandLogo
+            variant="lockup"
+            theme="dark"
+            subtitle="Admin Suite"
+            collapsed={collapsed && !isMobile}
+          />
         </Link>
 
         {isMobile && (

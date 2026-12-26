@@ -6,19 +6,18 @@ import { useToast } from '../../../context/ToastContext';
 import { ADMIN_ROLES, DEMO_ADMIN_USER } from '../../../data/adminData';
 import { isValidEmail } from '../../../utils/validators';
 import AdminSelect from '../../../components/admin/AdminSelect';
+import BrandLogo from '../../../components/common/BrandLogo';
 
 function AdminAuthShell({ title, subtitle, children }) {
   return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col justify-center py-10 px-4">
+    <div className="min-h-screen bg-[#FDF3EA]/60 flex flex-col justify-center py-8 px-4">
       <div className="max-w-md w-full mx-auto space-y-5">
         <div className="text-center space-y-1.5">
           <Link to="/" className="inline-block">
-            <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#1C1C1C]">
-              FATHIMA
-            </span>
+            <BrandLogo variant="full" theme="light" imgClassName="h-28 w-auto mx-auto" />
           </Link>
           <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#D2622A]">
-            Ladis Collection • Admin Portal
+            Admin Portal
           </p>
         </div>
 

@@ -271,9 +271,9 @@ export const ADMIN_ACTIVITY_LOGS_INIT = [
   {
     id: 'LOG-506',
     adminName: 'Fathima Nisha',
-    action: 'Created festive coupon FESTIVE20',
-    module: 'Coupons',
-    record: 'FESTIVE20 (20% OFF)',
+    action: 'Published festive Special Offers collection (Under ₹799 & ₹999)',
+    module: 'Special Offers',
+    record: 'Budget Boutique Edit',
     timestamp: '2026-12-18 12:10',
   },
   {
@@ -345,53 +345,5 @@ export const ADMIN_REVIEWS_SEED = [
     verified: true,
     status: 'Rejected',
     moderationNote: 'Duplicate submission of exchange feedback',
-  },
-];
-
-export const ADMIN_STOCK_MOVEMENTS_SEED = [
-  {
-    id: 'MOV-101',
-    sku: 'FLC-FW-101',
-    productName: 'Marigold Embroidered Festive Set',
-    variant: 'M / Marigold Yellow',
-    delta: '+6',
-    reason: 'New festive batch restock',
-    date: '2026-12-20 18:40',
-  },
-  {
-    id: 'MOV-102',
-    sku: 'FLC-SR-103',
-    productName: 'Royal Plum Banarasi Silk Saree',
-    variant: 'Free Size / Royal Plum',
-    delta: '-1',
-    reason: 'Order #FLC-2026-8905 dispatched',
-    date: '2026-12-20 15:10',
-  },
-  {
-    id: 'MOV-103',
-    sku: 'FLC-DR-104',
-    productName: 'Olive Zari Embroidered Anarkali',
-    variant: 'L / Forest Olive',
-    delta: '-1',
-    reason: 'Order #FLC-2026-9014 reserved',
-    date: '2026-12-19 14:22',
-  },
-  {
-    id: 'MOV-104',
-    sku: 'FLC-TP-110',
-    productName: 'Ivory Schiffli Embroidered Peplum Top',
-    variant: 'M / Ivory White',
-    delta: '+12',
-    reason: 'Atelier replenishment batch',
-    date: '2026-12-18 11:05',
-  },
-  {
-    id: 'MOV-105',
-    sku: 'FLC-SR-120',
-    productName: 'Pastel Mehfil Organza Drape',
-    variant: 'Free Size / Blush Rose',
-    delta: '-2',
-    reason: 'Warehouse quality audit hold',
-    date: '2026-12-17 09:50',
   },
 ];

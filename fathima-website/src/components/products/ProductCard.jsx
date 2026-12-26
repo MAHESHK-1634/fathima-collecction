@@ -63,20 +63,20 @@ export default function ProductCard({ product }) {
         </div>
       </Link>
 
-      <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-1.5 sm:gap-2">
+      <div className="p-3 sm:p-4.5 flex-1 flex flex-col justify-between gap-2 sm:gap-2.5">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[10.5px] uppercase tracking-wider text-[#7A4A22]/75 font-medium truncate">
+            <span className="text-[11.5px] sm:text-xs uppercase tracking-wider text-[#7A4A22]/80 font-medium truncate">
               {product.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#7A4A22]">
-              <Star className="w-3 h-3 fill-[#E8A317] text-[#E8A317]" />
+            <span className="inline-flex items-center gap-1 text-xs sm:text-[13px] font-medium text-[#7A4A22]">
+              <Star className="w-3.5 h-3.5 fill-[#E8A317] text-[#E8A317]" />
               {product.rating?.toFixed(1)}
             </span>
           </div>
 
           <Link to={`/product/${product.slug}`} className="block">
-            <h3 className="text-[15px] sm:text-base lg:text-[17px] font-medium text-[#1C1C1C] leading-snug group-hover:text-[#D2622A] transition-colors">
+            <h3 className="text-base sm:text-[17px] lg:text-[19px] font-medium text-[#1C1C1C] leading-snug group-hover:text-[#D2622A] transition-colors">
               {product.name}
             </h3>
           </Link>
@@ -97,16 +97,16 @@ export default function ProductCard({ product }) {
         </div>
 
         <div className="flex items-center flex-wrap gap-1.5 sm:gap-2 pt-1">
-          <span className="text-[15px] sm:text-lg font-semibold text-[#1C1C1C]">
+          <span className="text-base sm:text-xl font-semibold text-[#1C1C1C]">
             {formatPrice(product.price)}
           </span>
           {product.mrp > product.price && (
-            <span className="text-xs sm:text-sm text-[#7A4A22]/60 line-through">
+            <span className="text-[13px] sm:text-[15px] text-[#7A4A22]/60 line-through">
               {formatPrice(product.mrp)}
             </span>
           )}
           {discount > 0 && (
-            <span className="ml-auto px-2.5 py-0.5 rounded-full bg-[#F6DCC6] text-[#7A4A22] text-[10.5px] sm:text-[11px] font-semibold tracking-wide">
+            <span className="ml-auto px-2.5 py-0.5 rounded-full bg-[#F6DCC6] text-[#7A4A22] text-[11px] sm:text-xs font-semibold tracking-wide">
               {discount}% OFF
             </span>
           )}

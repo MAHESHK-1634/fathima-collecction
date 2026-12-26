@@ -60,7 +60,6 @@ export function buildInvoiceData(order) {
         : order.paymentMethod === 'Cash on Delivery'
         ? 'Payable on Delivery'
         : 'Demo Confirmed'),
-    couponCode: order.couponCode || null,
     customerName: addr.fullName || order.customerName || 'Valued Customer',
     customerMobile: addr.mobile || order.customerMobile || '0000000000',
     addressLine: addressLine || 'Indian Delivery Address (Demo)',
@@ -162,12 +161,15 @@ export function buildPrintableInvoiceHtml(order) {
   </div>
   <div class="sheet">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:2px solid #EFE2D5;padding-bottom:20px;">
-      <div>
-        <h1 class="brand">${escapeHtml(BRAND_CONFIG.shortName)} ${escapeHtml(BRAND_CONFIG.subBrand)}</h1>
-        <p style="margin:4px 0 0;font-size:12px;color:#7A4A22;">Sample Customer Tax Invoice (Frontend Demo)</p>
-        <p style="margin:2px 0 0;font-size:11px;color:#7A4A22;">GSTIN: [Editable Business GSTIN] • ${escapeHtml(
-          BRAND_CONFIG.supportEmail
-        )}</p>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="/images/brand-mark.png" alt="${escapeHtml(BRAND_CONFIG.name)}" style="width:52px;height:52px;object-fit:contain;border-radius:12px;background:#FDF3EA;border:1px solid #EFE2D5;padding:4px;" />
+        <div>
+          <h1 class="brand">${escapeHtml(BRAND_CONFIG.shortName)} ${escapeHtml(BRAND_CONFIG.subBrand)}</h1>
+          <p style="margin:4px 0 0;font-size:12px;color:#7A4A22;">Sample Customer Tax Invoice (Frontend Demo)</p>
+          <p style="margin:2px 0 0;font-size:11px;color:#7A4A22;">GSTIN: [Editable Business GSTIN] • ${escapeHtml(
+            BRAND_CONFIG.supportEmail
+          )}</p>
+        </div>
       </div>
       <div style="text-align:right;">
         <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#FDF3EA;border:1px solid #EFE2D5;color:#D2622A;font-size:11px;font-weight:700;">
@@ -228,7 +230,7 @@ export function buildPrintableInvoiceHtml(order) {
         ${
           inv.discount > 0
             ? `<div style="display:flex;justify-content:space-between;margin-bottom:6px;color:#2E9E5B;">
-                <span>Discount${inv.couponCode ? ` (${escapeHtml(inv.couponCode)})` : ''}</span>
+                <span>Offer Savings</span>
                 <span>- ${escapeHtml(formatPrice(inv.discount))}</span>
               </div>`
             : ''
@@ -577,7 +579,7 @@ export function buildInvoicePdfBytes(order) {
     ...(inv.discount > 0
       ? [
           {
-            label: `Discount${inv.couponCode ? ` (${inv.couponCode})` : ''}`,
+            label: 'Offer Savings',
             val: `- ${formatPrice(inv.discount)}`,
             color: '#2E9E5B',
           },

@@ -18,7 +18,7 @@ export default function NewsletterAndWhatsApp() {
       showToast('Please enter a valid email address.', 'error');
       return;
     }
-    showToast('Subscribed! Use FATHIMA15 for 15% OFF your first order.', 'success');
+    showToast('Welcome to the Fathima Inner Circle! You will hear first about new drops.', 'success');
     setEmail('');
   };
 
@@ -64,7 +64,7 @@ export default function NewsletterAndWhatsApp() {
               <Sparkles className="w-3.5 h-3.5 text-[#E8A317]" /> The Fathima Inner Circle
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C1C1C] leading-snug">
-              Get Early Access & 15% Off Your First Order
+              Get Early Access to New Drops &amp; Festive Looks
             </h2>
             <p className="text-xs sm:text-sm text-[#7A4A22] leading-relaxed max-w-md">
               Join our list for new saree drops, festive lookbooks, and private seasonal offers.

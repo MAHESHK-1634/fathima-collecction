@@ -24,10 +24,10 @@ export default function CategoryCard({ category }) {
 
       <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 lg:p-5 flex items-end justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-serif text-base sm:text-lg lg:text-xl font-medium text-white leading-tight">
+          <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-medium text-white leading-tight">
             {category.name}
           </h3>
-          <p className="text-[11px] sm:text-xs text-[#F6DCC6]/90 mt-0.5 line-clamp-1">
+          <p className="text-xs sm:text-sm text-[#F6DCC6]/95 mt-1 line-clamp-1">
             {category.tagline}
           </p>
         </div>

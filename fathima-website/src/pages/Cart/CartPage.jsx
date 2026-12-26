@@ -6,7 +6,6 @@ import { useToast } from '../../context/ToastContext';
 import { formatPrice } from '../../utils/formatPrice';
 import Breadcrumbs from '../../components/common/Breadcrumbs';
 import QuantityStepper from '../../components/common/QuantityStepper';
-import CouponBox from '../../components/cart/CouponBox';
 import PriceSummary from '../../components/cart/PriceSummary';
 import EmptyState from '../../components/common/EmptyState';
 import ConfirmModal from '../../components/common/ConfirmModal';
@@ -146,9 +145,8 @@ export default function CartPage() {
               ))}
             </div>
 
-            {/* Summary & Coupons */}
+            {/* Order Summary */}
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
-              <CouponBox />
               <PriceSummary
                 actionSlot={
                   <button

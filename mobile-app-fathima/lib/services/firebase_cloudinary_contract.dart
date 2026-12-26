@@ -9,7 +9,6 @@
 ///    - `orders` + `order_status_history`
 ///    - `returns`
 ///    - `customers`
-///    - `coupons`
 ///    - `banners`
 ///    - `reviews`
 ///    - `staff` & `roles`

@@ -8,6 +8,7 @@ import {
 } from '../../utils/invoiceGenerator';
 import { useToast } from '../../context/ToastContext';
 import Modal from '../common/Modal';
+import BrandLogo from '../common/BrandLogo';
 
 export default function OrderInvoiceModal({ isOpen, onClose, order, isAdmin = false }) {
   const { showToast } = useToast();
@@ -27,17 +28,20 @@ export default function OrderInvoiceModal({ isOpen, onClose, order, isAdmin = fa
       <div className="bg-white rounded-xl sm:rounded-2xl border border-[#EFE2D5] p-3.5 sm:p-6 space-y-3.5 sm:space-y-5 text-xs sm:text-sm">
         {/* Store Header + Invoice Metadata */}
         <div className="flex flex-col sm:flex-row justify-between items-start gap-2.5 sm:gap-3 border-b border-[#EFE2D5] pb-3 sm:pb-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D2622A]">
-              <FileText className="w-3.5 h-3.5 shrink-0" />
-              <span>{isAdmin ? 'Admin Tax Invoice' : 'Tax Invoice'} (Demo)</span>
+          <div className="flex items-start gap-3 min-w-0">
+            <BrandLogo variant="mark" imgClassName="w-10 h-10" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D2622A]">
+                <FileText className="w-3.5 h-3.5 shrink-0" />
+                <span>{isAdmin ? 'Admin Tax Invoice' : 'Tax Invoice'} (Demo)</span>
+              </div>
+              <p className="font-serif text-base sm:text-xl font-semibold text-[#1C1C1C] mt-0.5">
+                {BRAND_CONFIG.shortName} {BRAND_CONFIG.subBrand}
+              </p>
+              <p className="text-[11px] text-[#7A4A22] mt-0.5 break-all sm:break-normal">
+                GSTIN: [Editable GSTIN] • {BRAND_CONFIG.supportEmail}
+              </p>
             </div>
-            <p className="font-serif text-base sm:text-xl font-semibold text-[#1C1C1C] mt-0.5">
-              {BRAND_CONFIG.shortName} {BRAND_CONFIG.subBrand}
-            </p>
-            <p className="text-[11px] text-[#7A4A22] mt-0.5 break-all sm:break-normal">
-              GSTIN: [Editable GSTIN] • {BRAND_CONFIG.supportEmail}
-            </p>
           </div>
 
           <div className="w-full sm:w-auto flex flex-wrap sm:flex-col items-center sm:items-end justify-between gap-1.5 pt-1 sm:pt-0 text-[11px] sm:text-xs text-[#7A4A22]">
@@ -121,7 +125,7 @@ export default function OrderInvoiceModal({ isOpen, onClose, order, isAdmin = fa
           </div>
           {inv.discount > 0 && (
             <div className="flex justify-between text-[#2E9E5B]">
-              <span>Coupon Discount {inv.couponCode ? `(${inv.couponCode})` : ''}</span>
+              <span>Offer Discount</span>
               <span>− {formatPrice(inv.discount)}</span>
             </div>
           )}

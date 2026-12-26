@@ -17,31 +17,30 @@ class SeedData {
     RoleModel(
       id: 'super_admin',
       name: 'Super Admin / Owner',
-      description: 'Full access to all sales, catalog, finance, staff & settings',
+      description: 'Full access to sales, catalog, finance, reports & settings',
       modules: [
-        'Dashboard', 'Orders', 'Delivery', 'Returns', 'Products',
-        'Inventory', 'SKU', 'Categories', 'Customers', 'Coupons',
-        'Banners', 'Reviews', 'Payments', 'COD', 'Shipping',
-        'Reports', 'Staff', 'Roles', 'Logs', 'Settings',
+        'Dashboard', 'Orders', 'Order History', 'Returns', 'Customers',
+        'Products', 'Categories', 'Inventory', 'Banners',
+        'Reviews', 'Invoices', 'Shipping', 'Reports', 'Settings',
       ],
     ),
     RoleModel(
       id: 'order_manager',
       name: 'Order Manager',
-      description: 'Manage orders, dispatch couriers, COD & returns',
-      modules: ['Dashboard', 'Orders', 'Delivery', 'Returns', 'Customers', 'COD'],
+      description: 'Manage active orders, order history, returns & customers',
+      modules: ['Dashboard', 'Orders', 'Order History', 'Returns', 'Customers'],
     ),
     RoleModel(
       id: 'inventory_manager',
       name: 'Inventory & Catalog',
-      description: 'Manage products, photos, variant stock & SKUs',
-      modules: ['Dashboard', 'Products', 'Inventory', 'SKU', 'Categories'],
+      description: 'Manage products, categories, pricing & variant stock',
+      modules: ['Dashboard', 'Products', 'Categories', 'Inventory'],
     ),
     RoleModel(
-      id: 'marketing_manager',
-      name: 'Marketing & Reviews',
-      description: 'Coupons, homepage banners & customer review moderation',
-      modules: ['Dashboard', 'Coupons', 'Banners', 'Reviews', 'Reports'],
+      id: 'finance_manager',
+      name: 'Finance & Billing',
+      description: 'Manage customer invoices, shipping rates & sales reports',
+      modules: ['Dashboard', 'Invoices', 'Shipping', 'Reports'],
     ),
   ];
 
@@ -887,57 +886,6 @@ class SeedData {
     ),
   ];
 
-  static const List<CouponModel> coupons = [
-    CouponModel(
-      id: 'cpn-1',
-      code: 'WELCOME10',
-      title: '10% Off First Boutique Order',
-      type: 'Percentage',
-      value: 10,
-      minOrder: 1499,
-      maxDiscount: 600,
-      usedCount: 84,
-      expiryDate: '31 Mar 2027',
-      active: true,
-    ),
-    CouponModel(
-      id: 'cpn-2',
-      code: 'FLAT200',
-      title: 'Flat ₹200 Off Ethnic & Sarees',
-      type: 'Fixed',
-      value: 200,
-      minOrder: 1999,
-      maxDiscount: 200,
-      usedCount: 53,
-      expiryDate: '28 Feb 2027',
-      active: true,
-    ),
-    CouponModel(
-      id: 'cpn-3',
-      code: 'FESTIVE20',
-      title: '20% Festive Collection Special',
-      type: 'Percentage',
-      value: 20,
-      minOrder: 3999,
-      maxDiscount: 1200,
-      usedCount: 29,
-      expiryDate: '31 Jan 2027',
-      active: true,
-    ),
-    CouponModel(
-      id: 'cpn-4',
-      code: 'FREESHIP',
-      title: 'Complimentary Express Shipping',
-      type: 'Free Shipping',
-      value: 99,
-      minOrder: 799,
-      maxDiscount: 99,
-      usedCount: 41,
-      expiryDate: '31 Dec 2026',
-      active: false,
-    ),
-  ];
-
   static const List<BannerModel> banners = [
     BannerModel(
       id: 'bnr-1',
@@ -1096,40 +1044,10 @@ class SeedData {
     ActivityLogModel(
       id: 'log-4',
       adminName: 'Fathima Nisha',
-      module: 'Coupons',
-      action: 'Activated Festive coupon FESTIVE20 (20% Off)',
-      recordId: 'FESTIVE20',
+      module: 'Special Offers',
+      action: 'Published festive Special Offers edit (Under ₹799 & ₹999)',
+      recordId: 'OFFER-BUDGET',
       timestamp: '19 Dec 2026, 11:10 AM',
-    ),
-  ];
-
-  static const List<StockMovementModel> stockMovements = [
-    StockMovementModel(
-      id: 'mov-1',
-      sku: 'FLC-SAR-001-FS-PUR',
-      productName: 'Royal Purple Banarasi Silk Saree',
-      delta: 6,
-      reason: 'Fresh weaver lot received',
-      by: 'Fathima Nisha',
-      timestamp: '21 Dec, 06:15 PM',
-    ),
-    StockMovementModel(
-      id: 'mov-2',
-      sku: 'FLC-FES-002-L-GLD',
-      productName: 'Marigold Festive Lehenga Set (L)',
-      delta: -2,
-      reason: 'Offline boutique sale',
-      by: 'Amina Farooq',
-      timestamp: '21 Dec, 02:30 PM',
-    ),
-    StockMovementModel(
-      id: 'mov-3',
-      sku: 'FLC-TOP-007-M-IVR',
-      productName: 'Ivory Chikankari Tunic (M)',
-      delta: -1,
-      reason: 'Reserved for order #FLC-2026-8410',
-      by: 'System',
-      timestamp: '20 Dec, 04:05 PM',
     ),
   ];
 
@@ -1178,7 +1096,7 @@ class SeedData {
     storeName: 'Fathima Ladis Collection',
     whatsappNumber: '+91 84284 79218',
     supportEmail: 'care@fathimaladis.demo',
-    announcementText: 'New Season Banarasi Sarees & Handcrafted Anarkalis Just Landed • Use NEW10',
+    announcementText: 'Visit Our Boutique: Heritage Square, Chennai • Complimentary Shipping Above ₹999',
     storeAddress: 'Boutique Studio, Commercial Street, Chennai, Tamil Nadu 600001',
     whatsappOrderAlerts: true,
     lowStockAlerts: true,

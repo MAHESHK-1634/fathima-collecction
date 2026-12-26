@@ -163,17 +163,17 @@ export default function SearchOverlay({ isOpen, onClose }) {
                         className="w-14 h-[72px] object-cover rounded-xl bg-[#F6DCC6] shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[11px] uppercase tracking-wider text-[#7A4A22]/80">
+                        <p className="text-xs uppercase tracking-wider text-[#7A4A22]/80">
                           {product.category}
                         </p>
-                        <p className="text-sm font-medium text-[#1C1C1C] truncate group-hover:text-[#D2622A]">
+                        <p className="text-base font-medium text-[#1C1C1C] truncate group-hover:text-[#D2622A]">
                           {product.name}
                         </p>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className="text-sm font-semibold text-[#1C1C1C]">
+                          <span className="text-[15px] font-semibold text-[#1C1C1C]">
                             {formatPrice(product.price)}
                           </span>
-                          <span className="text-xs text-[#7A4A22]/60 line-through">
+                          <span className="text-[13px] text-[#7A4A22]/60 line-through">
                             {formatPrice(product.mrp)}
                           </span>
                         </div>

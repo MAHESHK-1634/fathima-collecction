@@ -4,8 +4,10 @@ import '../../state/admin_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
 import '../catalog/add_edit_product_screen.dart';
+import '../modules/invoices_screen.dart';
 import '../modules/returns_screen.dart';
 import '../orders/order_detail_screen.dart';
+import '../orders/order_history_screen.dart';
 
 class DashboardTab extends StatefulWidget {
   const DashboardTab({super.key});
@@ -21,7 +23,7 @@ class _DashboardTabState extends State<DashboardTab> {
   @override
   Widget build(BuildContext context) {
     final store = AdminScope.of(context);
-    final recentOrders = store.orders.take(4).toList();
+    final recentOrders = store.activeOrders.take(4).toList();
     final multiplier = _period == 'Today'
         ? 0.22
         : _period == 'Last 7 Days'
@@ -31,180 +33,187 @@ class _DashboardTabState extends State<DashboardTab> {
     return RefreshIndicator(
       color: AppColors.terracotta,
       onRefresh: () async {
-        await Future<void>.delayed(const Duration(milliseconds: 350));
+        await Future<void>.delayed(const Duration(milliseconds: 300));
         if (context.mounted) {
-          showAppSnackBar(context, 'Dashboard synced (Demo Data)');
+          showAppSnackBar(context, 'Store dashboard refreshed');
         }
       },
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
         children: [
-          // Greeting banner
+          // Executive Deep Espresso Hero Banner
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.warmCream, AppColors.softPeach],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              color: AppColors.espresso,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.softBorder),
-            ),
-            child: Row(
-              children: [
-                BoutiqueImage(
-                  assetPath: store.currentUser.avatarAsset,
-                  width: 48,
-                  height: 48,
-                  borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.espresso.withAlpha(28),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Salaam, ${store.currentUser.name.split(' ').first}',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.charcoal,
-                        ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    BoutiqueImage(
+                      assetPath: store.currentUser.avatarAsset,
+                      width: 46,
+                      height: 46,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Salaam, ${store.currentUser.name.split(' ').first}',
+                            style: const TextStyle(
+                              fontSize: 16.5,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${store.pendingOrdersCount} active orders • ${store.pendingReturnsCount} returns open',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.goldAccent,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${store.pendingOrdersCount} orders need packing • ${store.pendingReturnsCount} returns open',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.deepBrown,
-                          fontWeight: FontWeight.w600,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(0, 40),
                         ),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AddEditProductScreen(),
+                          ),
+                        ),
+                        icon: const Icon(Icons.add, size: 17),
+                        label: const Text('Add Product',
+                            style: TextStyle(fontSize: 12.5)),
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 40),
+                          foregroundColor: AppColors.warmCream,
+                          side: BorderSide(
+                              color: AppColors.warmCream.withAlpha(65)),
+                        ),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const InvoicesScreen()),
+                        ),
+                        icon: const Icon(Icons.receipt_long_outlined, size: 16),
+                        label: const Text('Invoices',
+                            style: TextStyle(fontSize: 12.5)),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
           const SizedBox(height: 14),
-          // Period Chips
-          SizedBox(
-            height: 36,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: _periods.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemBuilder: (_, i) {
-                final p = _periods[i];
-                final selected = _period == p;
-                return ChoiceChip(
-                  label: Text(p),
-                  selected: selected,
-                  selectedColor: AppColors.terracotta,
-                  labelStyle: TextStyle(
-                    color: selected ? AppColors.white : AppColors.charcoal,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                  ),
-                  onSelected: (_) => setState(() => _period = p),
-                );
-              },
+          // Period Selector Pills
+          HorizontalChipBar(
+            items: _periods,
+            selected: _period,
+            padding: EdgeInsets.zero,
+            onSelected: (p) => setState(() => _period = p),
+          ),
+          const SizedBox(height: 14),
+          // Overflow-Safe KPI Pairs
+          KpiPairRow(
+            left: StatKpiCard(
+              title: 'Net Revenue',
+              value: formatInr(store.totalRevenue * multiplier),
+              subtitle: '+14.2% vs last period',
+              icon: Icons.currency_rupee,
+              accent: AppColors.terracotta,
+              onTap: () => store.setTab(1),
+            ),
+            right: StatKpiCard(
+              title: 'Active Orders',
+              value: '${store.activeOrders.length}',
+              subtitle: '${store.pendingOrdersCount} to fulfill',
+              icon: Icons.shopping_bag_outlined,
+              accent: AppColors.deepBrown,
+              onTap: () => store.setTab(1),
             ),
           ),
-          const SizedBox(height: 14),
-          // 2x3 KPI Grid
-          GridView.count(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.38,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              StatKpiCard(
-                title: 'Net Revenue',
-                value: formatInr(store.totalRevenue * multiplier),
-                subtitle: '+14.2% vs last period',
-                icon: Icons.currency_rupee,
-                accent: AppColors.terracotta,
-                onTap: () => store.setTab(1),
+          const SizedBox(height: 10),
+          KpiPairRow(
+            left: StatKpiCard(
+              title: 'Order History',
+              value: '${store.completedOrdersCount}',
+              subtitle: 'Delivered & closed',
+              icon: Icons.history_rounded,
+              accent: AppColors.successGreen,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => const OrderHistoryScreen()),
               ),
-              StatKpiCard(
-                title: 'Total Orders',
-                value: '${(store.orders.length * multiplier).ceil()}',
-                subtitle: '${store.pendingOrdersCount} to fulfill',
-                icon: Icons.shopping_bag_outlined,
-                accent: AppColors.deepBrown,
-                onTap: () => store.setTab(1),
-              ),
-              StatKpiCard(
-                title: 'Pending COD',
-                value: formatInr(store.pendingCodAmount),
-                subtitle: 'Collected ${formatInr(store.collectedCodAmount)}',
-                icon: Icons.payments_outlined,
-                accent: AppColors.festiveGold,
-                onTap: () => store.setTab(1, ordersFilter: 'Confirmed'),
-              ),
-              StatKpiCard(
-                title: 'Low / Out Stock',
-                value: '${store.lowStockVariantsCount} SKUs',
-                subtitle: 'Tap to restock now',
-                icon: Icons.inventory_2_outlined,
-                accent: AppColors.errorRed,
-                onTap: () => store.setTab(2),
-              ),
-              StatKpiCard(
-                title: 'Customers',
-                value: '${store.customers.length}',
-                subtitle: 'Active Indian shoppers',
-                icon: Icons.people_outline,
-                accent: AppColors.successGreen,
-              ),
-              StatKpiCard(
-                title: 'Open Returns',
-                value: '${store.pendingReturnsCount}',
-                subtitle: 'Refund & size exchanges',
-                icon: Icons.assignment_return_outlined,
-                accent: AppColors.terracotta,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ReturnsScreen()),
-                ),
-              ),
-            ],
+            ),
+            right: StatKpiCard(
+              title: 'Low / Out Stock',
+              value: '${store.lowStockVariantsCount} SKUs',
+              subtitle: 'Tap to restock now',
+              icon: Icons.inventory_2_outlined,
+              accent: AppColors.errorRed,
+              onTap: () => store.setTab(2),
+            ),
           ),
-          const SizedBox(height: 14),
-          // Quick Action Row
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const AddEditProductScreen(),
-                    ),
-                  ),
-                  icon: const Icon(Icons.add_a_photo_outlined, size: 18),
-                  label: const Text('Add Product'),
-                ),
+          const SizedBox(height: 10),
+          KpiPairRow(
+            left: StatKpiCard(
+              title: 'Customers',
+              value: '${store.customers.length}',
+              subtitle: 'Registered shoppers',
+              icon: Icons.people_outline,
+              accent: AppColors.deepBrown,
+              onTap: () => store.setTab(4),
+            ),
+            right: StatKpiCard(
+              title: 'Open Returns',
+              value: '${store.pendingReturnsCount}',
+              subtitle: 'Refund & size swaps',
+              icon: Icons.assignment_return_outlined,
+              accent: AppColors.festiveGold,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ReturnsScreen()),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => store.setTab(2),
-                  icon: const Icon(Icons.tune, size: 18),
-                  label: const Text('Update Stock'),
-                ),
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: 16),
           const SalesMiniChart(series: SeedData.dailySalesSeries),
           const SizedBox(height: 16),
           SectionHeader(
-            title: 'Recent Orders',
+            title: 'Active Orders',
             actionLabel: 'View All',
             onAction: () => store.setTab(1),
           ),
@@ -243,21 +252,28 @@ class _DashboardTabState extends State<DashboardTab> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    order.id,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 13,
+                                  Expanded(
+                                    child: Text(
+                                      '#${order.id}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                      ),
                                     ),
                                   ),
+                                  const SizedBox(width: 8),
                                   StatusBadge(label: order.status),
                                 ],
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 '${order.customerName} • ${order.city}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 12.5,
                                   color: AppColors.mutedText,
                                 ),
                               ),
@@ -266,21 +282,25 @@ class _DashboardTabState extends State<DashboardTab> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    formatInr(order.total),
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.terracotta,
-                                      fontSize: 14,
+                                  Expanded(
+                                    child: Text(
+                                      formatInr(order.total),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.terracotta,
+                                        fontSize: 14.5,
+                                      ),
                                     ),
                                   ),
                                   Text(
                                     order.paymentMethod == 'Cash on Delivery'
                                         ? 'COD'
-                                        : 'Paid Online',
+                                        : 'Online Paid',
                                     style: const TextStyle(
                                       fontSize: 11,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w700,
                                       color: AppColors.deepBrown,
                                     ),
                                   ),

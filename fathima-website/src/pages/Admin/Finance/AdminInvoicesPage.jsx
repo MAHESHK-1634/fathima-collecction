@@ -89,7 +89,6 @@ export default function AdminInvoicesPage() {
         inv.invoiceNumber.toLowerCase().includes(q) ||
         ord.id.toLowerCase().includes(q) ||
         inv.customerName.toLowerCase().includes(q) ||
-        (inv.couponCode || '').toLowerCase().includes(q) ||
         inv.customerMobile.includes(q);
       return matchMethod && matchStatus && matchQuery;
     });
@@ -131,7 +130,7 @@ export default function AdminInvoicesPage() {
             Invoices &amp; Payment Details ({filtered.length})
           </h1>
           <p className="text-xs sm:text-sm text-[#7A4A22]">
-            Track billing totals, coupon discounts, GST breakdown, payment modes, and download PDF invoices.
+            Track billing totals, special offer savings, GST breakdown, payment modes, and download PDF invoices.
           </p>
         </div>
 
@@ -145,7 +144,7 @@ export default function AdminInvoicesPage() {
             accentClass="bg-[#FDF3EA] text-[#D2622A]"
           />
           <DashboardStatCard
-            title="Discounts & Coupons"
+            title="Offer Discounts"
             value={formatPrice(stats.totalDiscounts)}
             subtitle={`Applied on ${stats.discountOrders} orders`}
             icon={Tag}
@@ -175,7 +174,7 @@ export default function AdminInvoicesPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search Invoice, Order ID, customer, or coupon..."
+              placeholder="Search Invoice, Order ID, customer, or mobile..."
               className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#F7F7F7] border border-[#EAEAEA] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#D2622A]"
             />
           </div>
@@ -281,11 +280,6 @@ export default function AdminInvoicesPage() {
                             <span className="text-[#2E9E5B] font-semibold">
                               -{formatPrice(inv.discount)}
                             </span>
-                            {inv.couponCode && (
-                              <span className="px-1.5 py-0.5 rounded bg-[#FDF3EA] border border-[#D2622A]/20 text-[10px] font-mono font-semibold text-[#D2622A]">
-                                {inv.couponCode}
-                              </span>
-                            )}
                           </div>
                         ) : (
                           <p className="text-[11px] text-[#7A4A22]/70 mt-1">No discount</p>

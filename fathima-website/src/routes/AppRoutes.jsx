@@ -52,7 +52,6 @@ import AdminOrderDetailsPage from '../pages/Admin/Sales/AdminOrderDetailsPage';
 import AdminReturnsPage from '../pages/Admin/Sales/AdminReturnsPage';
 import AdminCustomersPage from '../pages/Admin/Sales/AdminCustomersPage';
 import AdminCustomerDetailsPage from '../pages/Admin/Sales/AdminCustomerDetailsPage';
-import AdminCouponsPage from '../pages/Admin/Marketing/AdminCouponsPage';
 import AdminContentPage from '../pages/Admin/Marketing/AdminContentPage';
 import AdminReviewsPage from '../pages/Admin/Marketing/AdminReviewsPage';
 import AdminInvoicesPage from '../pages/Admin/Finance/AdminInvoicesPage';
@@ -206,34 +205,6 @@ export default function AppRoutes() {
           />
 
           {/* Marketing */}
-          <Route
-            path="/admin/coupons"
-            element={
-              <ProtectedAdminRoute moduleKey="coupons">
-                <AdminCouponsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/coupons/add"
-            element={
-              <ProtectedAdminRoute moduleKey="coupons">
-                <AdminCouponsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/coupons/:id/edit"
-            element={
-              <ProtectedAdminRoute moduleKey="coupons">
-                <AdminCouponsPage />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route
-            path="/admin/promotions"
-            element={<Navigate to="/admin/coupons" replace />}
-          />
           <Route
             path="/admin/content"
             element={

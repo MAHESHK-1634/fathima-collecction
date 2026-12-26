@@ -40,18 +40,27 @@ export const HERO_SLIDES = [
 export const ANNOUNCEMENTS = [
   {
     id: 'ann-1',
-    text: 'FESTIVE EDIT LIVE: Flat 15% OFF on Orders Above ₹2,999 — Use Code',
-    code: 'FATHIMA15',
+    icon: 'map',
+    text: 'Visit Our Boutique: 123 Fashion Promenade, Heritage Square, Kochi',
+    to: '/contact',
   },
   {
     id: 'ann-2',
-    text: 'Complimentary Express Shipping Across India on Orders Above ₹999',
-    code: null,
+    icon: 'instagram',
+    text: 'Follow Our Lookbook on Instagram @fathimaladis',
+    action: 'instagram',
   },
   {
     id: 'ann-3',
-    text: 'New Season Banarasi Sarees & Handcrafted Anarkalis Just Landed',
-    code: 'NEW10',
+    icon: 'truck',
+    text: 'Complimentary Express Shipping Across India on Orders Above ₹999',
+    to: '/products',
+  },
+  {
+    id: 'ann-4',
+    icon: 'clock',
+    text: 'Boutique Hours: Mon – Sat, 10 AM to 7 PM IST • +91 84284 79218',
+    href: 'https://wa.me/918428479218',
   },
 ];
 

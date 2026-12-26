@@ -114,7 +114,7 @@ export default function AdminOrderHistoryPage() {
           <DashboardStatCard
             title="Discounts Applied"
             value={formatPrice(stats.discounts)}
-            subtitle="Coupon & offer savings"
+            subtitle="Special offer savings"
             icon={Tag}
             accentClass="bg-indigo-50 text-indigo-700"
           />
@@ -250,7 +250,6 @@ export default function AdminOrderHistoryPage() {
                           {Number(ord.discount) > 0 && (
                             <p className="text-[11px] text-[#2E9E5B]">
                               Saved {formatPrice(ord.discount)}
-                              {ord.couponCode ? ` (${ord.couponCode})` : ''}
                             </p>
                           )}
                         </td>

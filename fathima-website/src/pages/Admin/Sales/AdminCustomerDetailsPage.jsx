@@ -432,8 +432,7 @@ export default function AdminCustomerDetailsPage() {
                               </span>
                               {Number(ord.discount) > 0 && (
                                 <span className="text-[#2E9E5B]">
-                                  Discount{ord.couponCode ? ` (${ord.couponCode})` : ''}: -
-                                  {formatPrice(ord.discount)}
+                                  Discount: -{formatPrice(ord.discount)}
                                 </span>
                               )}
                               <span>

@@ -47,7 +47,6 @@ export default function AdminHeader({
     else if (q.includes('return') || q.includes('ret-')) navigate('/admin/returns');
     else if (q.includes('stock') || q.includes('inv')) navigate('/admin/inventory');
     else if (q.includes('cust')) navigate('/admin/customers');
-    else if (q.includes('coupon') || q.includes('promo')) navigate('/admin/coupons');
     else if (q.includes('rev') || q.includes('rat')) navigate('/admin/reviews');
     else if (q.includes('invoice')) navigate('/admin/invoices');
     else if (q.includes('ship')) navigate('/admin/shipping');

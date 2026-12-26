@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { BRAND_CONFIG } from '../styles/designTokens';
-import { COUPONS } from '../data/orders';
 
 const CART_STORAGE_KEY = 'flc_cart_v1';
 const SAVED_STORAGE_KEY = 'flc_saved_v1';
@@ -24,7 +23,6 @@ export function CartProvider({ children }) {
   const [recentlyViewedIds, setRecentlyViewedIds] = useState(() =>
     readJson(RECENT_STORAGE_KEY, ['FLC-101', 'FLC-103', 'FLC-104', 'FLC-108'])
   );
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [lastOrder, setLastOrder] = useState(() => readJson(LAST_ORDER_KEY, null));
 
   useEffect(() => {
@@ -173,7 +171,6 @@ export function CartProvider({ children }) {
 
   const clearCart = () => {
     setItems([]);
-    setAppliedCoupon(null);
   };
 
   const trackRecentlyViewed = (productId) => {
@@ -195,39 +192,10 @@ export function CartProvider({ children }) {
 
   const productSavings = Math.max(0, mrpTotal - subtotal);
 
-  const applyCoupon = (code) => {
-    const cleanCode = String(code || '').trim().toUpperCase();
-    const match = COUPONS.find((c) => c.code === cleanCode);
-    if (!match) {
-      return {
-        ok: false,
-        message: 'Invalid coupon code. Try WELCOME10, FLAT200, or FESTIVE20.',
-      };
-    }
-    if (subtotal < match.minOrder) {
-      return {
-        ok: false,
-        message: `Add ₹${match.minOrder - subtotal} more to unlock ${match.code}.`,
-      };
-    }
-    setAppliedCoupon(match);
-    return { ok: true, message: `Coupon ${match.code} applied!` };
-  };
-
-  const removeCoupon = () => setAppliedCoupon(null);
-
   const itemCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items]
   );
-
-  const discount = useMemo(() => {
-    if (!appliedCoupon || subtotal < appliedCoupon.minOrder) return 0;
-    if (appliedCoupon.type === 'percent') {
-      return Math.round((subtotal * appliedCoupon.value) / 100);
-    }
-    return Math.min(subtotal, appliedCoupon.value);
-  }, [appliedCoupon, subtotal]);
 
   const shippingCharge = useMemo(() => {
     if (subtotal === 0) return 0;
@@ -237,7 +205,7 @@ export function CartProvider({ children }) {
   }, [subtotal]);
 
   const freeShippingRemaining = Math.max(0, BRAND_CONFIG.freeShippingThreshold - subtotal);
-  const finalTotal = Math.max(0, subtotal - discount + shippingCharge);
+  const finalTotal = Math.max(0, subtotal + shippingCharge);
 
   return (
     <CartContext.Provider
@@ -249,11 +217,9 @@ export function CartProvider({ children }) {
         mrpTotal,
         productSavings,
         subtotal,
-        discount,
         shippingCharge,
         freeShippingRemaining,
         finalTotal,
-        appliedCoupon,
         lastOrder,
         setLastOrder,
         addToCart,
@@ -264,8 +230,6 @@ export function CartProvider({ children }) {
         removeSavedItem,
         clearCart,
         trackRecentlyViewed,
-        applyCoupon,
-        removeCoupon,
       }}
     >
       {children}

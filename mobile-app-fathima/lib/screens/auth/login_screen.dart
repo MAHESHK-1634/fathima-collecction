@@ -27,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleLogin() {
     if (_emailCtrl.text.trim().isEmpty || _passCtrl.text.trim().isEmpty) {
-      showAppSnackBar(context, 'Enter demo email and password', isError: true);
+      showAppSnackBar(context, 'Enter admin email and password', isError: true);
       return;
     }
     AdminScope.of(context).loginDemo(
@@ -57,12 +57,12 @@ class _LoginScreenState extends State<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Reset Admin Password (Demo)',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              'Reset Admin Password',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
             const Text(
-              'In production, Firebase Auth sends a password reset link or OTP to your admin mobile/email.',
+              'Enter your registered admin email or mobile number to receive a recovery link.',
               style: TextStyle(fontSize: 13, color: AppColors.mutedText),
             ),
             const SizedBox(height: 16),
@@ -81,10 +81,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   Navigator.pop(ctx);
                   showAppSnackBar(
                     context,
-                    'Demo reset OTP sent to ${resetCtrl.text.trim()}',
+                    'Reset link sent to ${resetCtrl.text.trim()}',
                   );
                 },
-                child: const Text('Send Demo Reset Link'),
+                child: const Text('Send Reset Link'),
               ),
             ),
           ],
@@ -95,79 +95,76 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final currentRoleName = SeedData.roles
+        .firstWhere((r) => r.id == _selectedRole,
+            orElse: () => SeedData.roles.first)
+        .name;
+
     return Scaffold(
       backgroundColor: AppColors.warmCream,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 12),
-              // Brand header card
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.deepBrown, AppColors.terracotta],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 54,
-                      height: 54,
-                      decoration: BoxDecoration(
-                        color: AppColors.warmCream,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          'FL',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.terracotta,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 8),
+                  // Deep Espresso Brand Header featuring Fathima Collections Crest
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: AppColors.espresso,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.espresso.withAlpha(35),
+                          blurRadius: 18,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
+                    ),
+                    child: const Row(
+                      children: [
+                        BrandCrest(size: 54),
+                        SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'FATHIMA COLLECTIONS',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.9,
+                                ),
+                              ),
+                              SizedBox(height: 3),
+                              Text(
+                                'ADMIN MOBILE SUITE',
+                                style: TextStyle(
+                                  color: AppColors.goldAccent,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.5,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'FATHIMA LADIS',
-                            style: TextStyle(
-                              color: AppColors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.1,
-                            ),
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            'Boutique Admin Mobile Suite',
-                            style: TextStyle(
-                              color: AppColors.softPeach,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                  ),
               const SizedBox(height: 20),
-              // Form card
+              // Sign-In Form Card
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: AppColors.white,
                   borderRadius: BorderRadius.circular(24),
@@ -177,19 +174,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Welcome Back',
+                      'Admin Sign In',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: AppColors.charcoal,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Manage orders, saree & dress stock, and alerts on the go.',
-                      style: TextStyle(fontSize: 13, color: AppColors.mutedText),
-                    ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 18),
                     TextField(
                       controller: _emailCtrl,
                       keyboardType: TextInputType.emailAddress,
@@ -214,27 +206,26 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    DropdownButtonFormField<String>(
-                      initialValue: _selectedRole,
-                      decoration: const InputDecoration(
-                        labelText: 'Preview Role (Demo RBAC)',
-                        prefixIcon: Icon(Icons.verified_user_outlined),
-                      ),
-                      items: SeedData.roles
-                          .map((r) => DropdownMenuItem(
-                                value: r.id,
-                                child: Text(r.name),
-                              ))
-                          .toList(),
-                      onChanged: (v) {
-                        if (v != null) setState(() => _selectedRole = v);
+                    BoutiqueDropdown(
+                      label: 'Access Role',
+                      value: currentRoleName,
+                      options: SeedData.roles.map((r) => r.name).toList(),
+                      icon: Icons.verified_user_outlined,
+                      onChanged: (name) {
+                        final role = SeedData.roles
+                            .firstWhere((r) => r.name == name);
+                        setState(() => _selectedRole = role.id);
                       },
                     ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    const SizedBox(height: 10),
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 4,
+                      runSpacing: 4,
                       children: [
                         Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             Checkbox(
                               value: _rememberMe,
@@ -242,8 +233,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               onChanged: (v) =>
                                   setState(() => _rememberMe = v ?? true),
                             ),
-                            const Text('Remember me',
-                                style: TextStyle(fontSize: 13)),
+                            const Text('Keep me signed in',
+                                style: TextStyle(fontSize: 12.5)),
                           ],
                         ),
                         TextButton(
@@ -252,7 +243,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Forgot Password?',
                             style: TextStyle(
                               color: AppColors.terracotta,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5,
                             ),
                           ),
                         ),
@@ -270,33 +262,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppColors.softPeach.withAlpha(110),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.softBorder),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.cloud_queue, color: AppColors.deepBrown, size: 20),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'UI Prototype Mode • Ready to connect Firebase Auth, Firestore & Cloudinary media uploads.',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.deepBrown,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
+        ),
+      ),
         ),
       ),
     );

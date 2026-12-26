@@ -3,6 +3,7 @@ import '../../state/admin_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
 import '../orders/order_detail_screen.dart';
+import '../orders/order_history_screen.dart';
 
 class OrdersTab extends StatefulWidget {
   const OrdersTab({super.key});
@@ -14,6 +15,7 @@ class OrdersTab extends StatefulWidget {
 class _OrdersTabState extends State<OrdersTab> {
   String _query = '';
   String _statusFilter = 'All';
+  String _sortBy = 'Default';
 
   static const _filters = [
     'All',
@@ -22,7 +24,6 @@ class _OrdersTabState extends State<OrdersTab> {
     'Packed',
     'Shipped',
     'Out for Delivery',
-    'Delivered',
     'Cancelled',
   ];
 
@@ -39,7 +40,7 @@ class _OrdersTabState extends State<OrdersTab> {
   @override
   Widget build(BuildContext context) {
     final store = AdminScope.of(context);
-    final filtered = store.orders.where((o) {
+    var filtered = store.activeOrders.where((o) {
       final matchesStatus =
           _statusFilter == 'All' || o.status == _statusFilter;
       final q = _query.trim().toLowerCase();
@@ -50,47 +51,84 @@ class _OrdersTabState extends State<OrdersTab> {
       return matchesStatus && matchesQuery;
     }).toList();
 
+    if (_sortBy == 'High–Low') {
+      filtered.sort((a, b) => b.total.compareTo(a.total));
+    } else if (_sortBy == 'Low–High') {
+      filtered.sort((a, b) => a.total.compareTo(b.total));
+    }
+
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: TextField(
-            onChanged: (v) => setState(() => _query = v),
-            decoration: const InputDecoration(
-              hintText: 'Search Order ID, customer or city...',
-              prefixIcon: Icon(Icons.search),
-            ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Active Orders (${filtered.length})',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 38),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      backgroundColor: AppColors.white,
+                    ),
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const OrderHistoryScreen()),
+                    ),
+                    icon: const Icon(Icons.history_rounded,
+                        size: 16, color: AppColors.terracotta),
+                    label: Text(
+                      'History (${store.completedOrdersCount})',
+                      style: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              ResponsiveSearchFilterRow(
+                searchField: TextField(
+                  onChanged: (v) => setState(() => _query = v),
+                  decoration: const InputDecoration(
+                    hintText: 'Search Order ID or customer...',
+                    prefixIcon: Icon(Icons.search),
+                    isDense: true,
+                  ),
+                ),
+                filterField: BoutiqueDropdown(
+                  label: 'Sort',
+                  value: _sortBy,
+                  options: const ['Default', 'High–Low', 'Low–High'],
+                  onChanged: (v) => setState(() => _sortBy = v),
+                ),
+              ),
+            ],
           ),
         ),
-        SizedBox(
-          height: 38,
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            scrollDirection: Axis.horizontal,
-            itemCount: _filters.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (_, i) {
-              final f = _filters[i];
-              final selected = _statusFilter == f;
-              return ChoiceChip(
-                label: Text(f),
-                selected: selected,
-                selectedColor: AppColors.terracotta,
-                labelStyle: TextStyle(
-                  color: selected ? AppColors.white : AppColors.charcoal,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
-                onSelected: (_) => setState(() => _statusFilter = f),
-              );
-            },
-          ),
+        HorizontalChipBar(
+          items: _filters,
+          selected: _statusFilter,
+          onSelected: (f) => setState(() => _statusFilter = f),
         ),
         const SizedBox(height: 8),
         Expanded(
           child: filtered.isEmpty
               ? const Center(
-                  child: Text('No matching orders found.',
+                  child: Text('No active orders matching this filter.',
                       style: TextStyle(color: AppColors.mutedText)),
                 )
               : ListView.separated(
@@ -134,16 +172,25 @@ class _OrdersTabState extends State<OrdersTab> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          Text(order.id,
+                                          Expanded(
+                                            child: Text(
+                                              '#${order.id}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
                                                   fontWeight: FontWeight.w700,
-                                                  fontSize: 13)),
+                                                  fontSize: 13),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
                                           StatusBadge(label: order.status),
                                         ],
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
                                         '${order.customerName} (${order.city})',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                             fontWeight: FontWeight.w600,
                                             fontSize: 13),
@@ -151,6 +198,8 @@ class _OrdersTabState extends State<OrdersTab> {
                                       const SizedBox(height: 2),
                                       Text(
                                         '${order.items.length} item(s) • ${order.date}',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                             fontSize: 11,
                                             color: AppColors.mutedText),
@@ -164,23 +213,37 @@ class _OrdersTabState extends State<OrdersTab> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Row(
-                                  children: [
-                                    StatusBadge(
-                                      label: order.paymentMethod ==
-                                              'Cash on Delivery'
-                                          ? 'COD • ${order.codCollectionStatus}'
-                                          : 'Paid Online',
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: StatusBadge(
+                                      label:
+                                          '${order.paymentMethod == 'Cash on Delivery' ? 'COD' : 'Online'} • ${order.paymentStatus}',
                                     ),
-                                  ],
-                                ),
-                                Text(
-                                  formatInr(order.total),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 15,
-                                    color: AppColors.terracotta,
                                   ),
+                                ),
+                                const SizedBox(width: 8),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      formatInr(order.total),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 15.5,
+                                        color: AppColors.terracotta,
+                                      ),
+                                    ),
+                                    if (order.discount > 0)
+                                      Text(
+                                        'Saved ${formatInr(order.discount)}',
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          color: AppColors.successGreen,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                  ],
                                 ),
                               ],
                             ),

@@ -5,12 +5,11 @@ import {
   ADMIN_NOTIFICATIONS_INIT,
   ADMIN_REVIEWS_SEED,
   ADMIN_ROLES,
-  ADMIN_STOCK_MOVEMENTS_SEED,
   DEMO_ADMIN_USER,
 } from '../data/adminData';
 import { PRODUCTS } from '../data/products';
 import { CATEGORIES } from '../data/categories';
-import { COUPONS, SAMPLE_ORDERS, SAMPLE_RETURNS } from '../data/orders';
+import { SAMPLE_ORDERS, SAMPLE_RETURNS } from '../data/orders';
 import { HERO_SLIDES } from '../data/banners';
 import { REVIEWS } from '../data/reviews';
 import { BRAND_CONFIG } from '../styles/designTokens';
@@ -20,8 +19,6 @@ const ADMIN_NOTIFS_KEY = 'flc_admin_notifs_v1';
 const ADMIN_LOGS_KEY = 'flc_admin_logs_v1';
 const ADMIN_PRODUCTS_KEY = 'flc_admin_products_v1';
 const ADMIN_CATEGORIES_KEY = 'flc_admin_categories_v1';
-const ADMIN_STOCK_LOGS_KEY = 'flc_admin_stock_logs_v1';
-const ADMIN_COUPONS_KEY = 'flc_admin_coupons_v1';
 const ADMIN_BANNERS_KEY = 'flc_admin_banners_v1';
 const ADMIN_REVIEWS_KEY = 'flc_admin_reviews_v1';
 const ADMIN_CUSTOMERS_KEY = 'flc_admin_customers_v1';
@@ -110,23 +107,6 @@ const INIT_STAFF = [
   },
 ];
 
-const INIT_COUPONS = COUPONS.map((c, idx) => ({
-  id: `CPN-${idx + 1}`,
-  name: c.label,
-  code: c.code,
-  discountType: c.type === 'percent' ? 'Percentage' : 'Fixed Amount',
-  value: c.value,
-  minOrder: c.minOrder,
-  maxDiscount: c.type === 'percent' ? 1500 : c.value,
-  startDate: '2026-11-01',
-  expiryDate: '2027-03-31',
-  usageLimit: 500,
-  perCustomerLimit: 2,
-  usedCount: 24 + idx * 9,
-  categories: ['All'],
-  active: true,
-}));
-
 const INIT_SHIPPING = {
   baseCharge: BRAND_CONFIG.defaultShippingCharge,
   freeShippingThreshold: BRAND_CONFIG.freeShippingThreshold,
@@ -187,9 +167,6 @@ export function AdminProvider({ children }) {
   const [adminCategories, setAdminCategories] = useState(() =>
     readJson(ADMIN_CATEGORIES_KEY, INIT_CATEGORIES)
   );
-  const [stockMovements, setStockMovements] = useState(() =>
-    mergeSeedById(ADMIN_STOCK_LOGS_KEY, ADMIN_STOCK_MOVEMENTS_SEED)
-  );
   const [adminOrders, setAdminOrders] = useState(() =>
     mergeSeedById('flc_orders_v1', SAMPLE_ORDERS).map((o) => ({
       ...o,
@@ -213,9 +190,6 @@ export function AdminProvider({ children }) {
   );
   const [adminCustomers, setAdminCustomers] = useState(() =>
     mergeSeedById(ADMIN_CUSTOMERS_KEY, ADMIN_CUSTOMERS_SAMPLE)
-  );
-  const [adminCoupons, setAdminCoupons] = useState(() =>
-    readJson(ADMIN_COUPONS_KEY, INIT_COUPONS)
   );
   const [adminBanners, setAdminBanners] = useState(() =>
     readJson(
@@ -247,11 +221,9 @@ export function AdminProvider({ children }) {
   useEffect(() => localStorage.setItem(ADMIN_LOGS_KEY, JSON.stringify(activityLogs)), [activityLogs]);
   useEffect(() => localStorage.setItem(ADMIN_PRODUCTS_KEY, JSON.stringify(adminProducts)), [adminProducts]);
   useEffect(() => localStorage.setItem(ADMIN_CATEGORIES_KEY, JSON.stringify(adminCategories)), [adminCategories]);
-  useEffect(() => localStorage.setItem(ADMIN_STOCK_LOGS_KEY, JSON.stringify(stockMovements)), [stockMovements]);
   useEffect(() => localStorage.setItem('flc_orders_v1', JSON.stringify(adminOrders)), [adminOrders]);
   useEffect(() => localStorage.setItem('flc_returns_v1', JSON.stringify(adminReturns)), [adminReturns]);
   useEffect(() => localStorage.setItem(ADMIN_CUSTOMERS_KEY, JSON.stringify(adminCustomers)), [adminCustomers]);
-  useEffect(() => localStorage.setItem(ADMIN_COUPONS_KEY, JSON.stringify(adminCoupons)), [adminCoupons]);
   useEffect(() => localStorage.setItem(ADMIN_BANNERS_KEY, JSON.stringify(adminBanners)), [adminBanners]);
   useEffect(() => localStorage.setItem(ADMIN_REVIEWS_KEY, JSON.stringify(adminReviews)), [adminReviews]);
   useEffect(() => localStorage.setItem(ADMIN_STAFF_KEY, JSON.stringify(staffList)), [staffList]);
@@ -356,7 +328,7 @@ export function AdminProvider({ children }) {
     logActivity('Duplicated product', 'Products', copy.name);
   };
 
-  const adjustVariantStock = (productId, variantKey, delta, reason = 'Manual adjustment') => {
+  const adjustVariantStock = (productId, variantKey, delta) => {
     setAdminProducts((prev) =>
       prev.map((p) => {
         if (p.id !== productId) return p;
@@ -369,18 +341,6 @@ export function AdminProvider({ children }) {
       })
     );
     const prod = adminProducts.find((p) => p.id === productId);
-    setStockMovements((prev) => [
-      {
-        id: `MOV-${Date.now().toString().slice(-4)}`,
-        sku: prod?.sku || productId,
-        productName: prod?.name || productId,
-        variant: variantKey.replace('-', ' / '),
-        delta: delta > 0 ? `+${delta}` : String(delta),
-        reason,
-        date: new Date().toISOString().slice(0, 16).replace('T', ' '),
-      },
-      ...prev,
-    ]);
     logActivity(`Adjusted stock (${delta > 0 ? `+${delta}` : delta})`, 'Inventory', `${prod?.sku} ${variantKey}`);
   };
 
@@ -436,7 +396,6 @@ export function AdminProvider({ children }) {
         deleteProduct,
         duplicateProduct,
         adjustVariantStock,
-        stockMovements,
         adminCategories,
         setAdminCategories,
         // Sales
@@ -447,8 +406,6 @@ export function AdminProvider({ children }) {
         adminCustomers,
         setAdminCustomers,
         // Marketing & Finance
-        adminCoupons,
-        setAdminCoupons,
         adminBanners,
         setAdminBanners,
         adminReviews,

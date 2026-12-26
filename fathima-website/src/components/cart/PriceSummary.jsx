@@ -9,11 +9,9 @@ export default function PriceSummary({ actionSlot }) {
     mrpTotal,
     productSavings,
     subtotal,
-    discount,
     shippingCharge,
     freeShippingRemaining,
     finalTotal,
-    appliedCoupon,
   } = useCart();
 
   const progressPct = Math.min(
@@ -66,13 +64,6 @@ export default function PriceSummary({ actionSlot }) {
           <span>Subtotal</span>
           <span>{formatPrice(subtotal)}</span>
         </div>
-
-        {discount > 0 && (
-          <div className="flex justify-between text-[#2E9E5B]">
-            <span>Coupon ({appliedCoupon?.code})</span>
-            <span>− {formatPrice(discount)}</span>
-          </div>
-        )}
 
         <div className="flex justify-between text-[#7A4A22]">
           <span>Shipping Charge</span>

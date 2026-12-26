@@ -39,7 +39,6 @@ export const SAMPLE_ORDERS = [
     discount: 350,
     shippingCharge: 0,
     total: 3149,
-    couponCode: 'WELCOME10',
     address: SAMPLE_ADDRESSES[0],
     trackingStep: 6,
     items: [
@@ -65,7 +64,6 @@ export const SAMPLE_ORDERS = [
     discount: 1095,
     shippingCharge: 0,
     total: 6203,
-    couponCode: 'FATHIMA15',
     address: SAMPLE_ADDRESSES[0],
     trackingStep: 4,
     items: [
@@ -102,7 +100,6 @@ export const SAMPLE_ORDERS = [
     discount: 200,
     shippingCharge: 0,
     total: 4599,
-    couponCode: 'FLAT200',
     address: {
       fullName: 'Priyadharshini S.',
       mobile: '9840123456',
@@ -137,7 +134,6 @@ export const SAMPLE_ORDERS = [
     discount: 1100,
     shippingCharge: 0,
     total: 4399,
-    couponCode: 'FESTIVE20',
     address: {
       fullName: 'Meera Krishnan',
       mobile: '9900112233',
@@ -172,7 +168,6 @@ export const SAMPLE_ORDERS = [
     discount: 330,
     shippingCharge: 0,
     total: 2969,
-    couponCode: 'WELCOME10',
     address: {
       fullName: 'Fathima Zahra',
       mobile: '9700445566',
@@ -207,7 +202,6 @@ export const SAMPLE_ORDERS = [
     discount: 0,
     shippingCharge: 0,
     total: 3899,
-    couponCode: null,
     address: {
       fullName: 'Nandini Rajagopal',
       mobile: '9894011223',
@@ -242,7 +236,6 @@ export const SAMPLE_ORDERS = [
     discount: 400,
     shippingCharge: 0,
     total: 3898,
-    couponCode: 'COORD400',
     address: {
       fullName: 'Roshni Menon',
       mobile: '9820334455',
@@ -288,7 +281,6 @@ export const SAMPLE_ORDERS = [
     discount: 0,
     shippingCharge: 0,
     total: 1899,
-    couponCode: null,
     address: {
       fullName: 'Shabana Latheef',
       mobile: '9447099887',
@@ -378,8 +370,8 @@ export const SAMPLE_NOTIFICATIONS = [
   },
   {
     id: 'notif-3',
-    title: 'Festive Privilege: Extra 20% Off',
-    message: 'Use demonstration coupon FESTIVE20 on festive orders above ₹3,999.',
+    title: 'Festive Privilege: Under ₹999 Edit',
+    message: 'Explore curated festive kurtis, fusion dresses & sarees priced under ₹999.',
     timestamp: '5 days ago',
     type: 'promo',
     read: true,
@@ -391,57 +383,5 @@ export const SAMPLE_NOTIFICATIONS = [
     timestamp: '3 weeks ago',
     type: 'order',
     read: true,
-  },
-];
-
-export const COUPONS = [
-  {
-    code: 'WELCOME10',
-    type: 'percent',
-    value: 10,
-    minOrder: 999,
-    label: '10% OFF on orders above ₹999',
-  },
-  {
-    code: 'FLAT200',
-    type: 'flat',
-    value: 200,
-    minOrder: 1999,
-    label: 'Flat ₹200 OFF on orders above ₹1,999',
-  },
-  {
-    code: 'FESTIVE20',
-    type: 'percent',
-    value: 20,
-    minOrder: 3999,
-    label: '20% OFF on festive orders above ₹3,999',
-  },
-  {
-    code: 'FATHIMA15',
-    type: 'percent',
-    value: 15,
-    minOrder: 2999,
-    label: '15% OFF on orders above ₹2,999',
-  },
-  {
-    code: 'DRAPE35',
-    type: 'percent',
-    value: 20,
-    minOrder: 3999,
-    label: '20% OFF on saree drapes above ₹3,999',
-  },
-  {
-    code: 'COORD400',
-    type: 'flat',
-    value: 400,
-    minOrder: 2499,
-    label: 'Flat ₹400 OFF on co-ord orders above ₹2,499',
-  },
-  {
-    code: 'NEW10',
-    type: 'percent',
-    value: 10,
-    minOrder: 1499,
-    label: '10% OFF on New Arrivals above ₹1,499',
   },
 ];

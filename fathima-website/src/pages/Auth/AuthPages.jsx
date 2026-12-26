@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { isValidEmail, isValidIndianMobile } from '../../utils/validators';
+import BrandLogo from '../../components/common/BrandLogo';
 
 function AuthSplitShell({ eyebrow, title, subtitle, children }) {
   return (
@@ -21,11 +22,12 @@ function AuthSplitShell({ eyebrow, title, subtitle, children }) {
         <div className="hidden lg:block lg:col-span-5 relative bg-[#4D2C12] min-h-[540px]">
           <img
             src="/images/prod-purple-saree.jpg"
-            alt="Fathima Ladis Collection Banarasi Silk Saree"
+            alt="Fathima Collections Banarasi Silk Saree"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#2E1A0B]/90 via-[#2E1A0B]/25 to-transparent p-8 flex flex-col justify-end text-[#FDF3EA]">
-            <span className="font-script text-2xl text-[#F4C762]">Fathima Ladis Collection</span>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2E1A0B]/95 via-[#2E1A0B]/30 to-transparent p-8 flex flex-col justify-end text-[#FDF3EA]">
+            <BrandLogo variant="mark" imgClassName="w-10 h-10" className="w-fit mb-3" />
+            <span className="font-script text-2xl text-[#F4C762]">Fathima Collections</span>
             <p className="font-serif text-2xl text-white mt-1 leading-snug">
               Timeless drapes and handcrafted festive silhouettes.
             </p>
@@ -37,16 +39,19 @@ function AuthSplitShell({ eyebrow, title, subtitle, children }) {
 
         {/* Right Form Panel */}
         <div className="lg:col-span-7 p-5 sm:p-10 flex flex-col justify-center">
-          <div className="space-y-1.5 mb-5 sm:mb-6">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A] block">
-              {eyebrow}
-            </span>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#1C1C1C] leading-tight">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="text-xs sm:text-sm text-[#7A4A22] pt-0.5">{subtitle}</p>
-            )}
+          <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6">
+            <div className="space-y-1.5 min-w-0">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D2622A] block">
+                {eyebrow}
+              </span>
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#1C1C1C] leading-tight">
+                {title}
+              </h1>
+              {subtitle && (
+                <p className="text-xs sm:text-sm text-[#7A4A22] pt-0.5">{subtitle}</p>
+              )}
+            </div>
+            <BrandLogo variant="full" theme="light" imgClassName="h-14 sm:h-16 w-auto" className="shrink-0" />
           </div>
           {children}
         </div>

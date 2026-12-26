@@ -3,13 +3,15 @@ import '../../data/seed_data.dart';
 import '../../state/admin_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
-import '../modules/categories_sku_screen.dart';
+import '../modules/categories_screen.dart';
 import '../modules/customers_screen.dart';
-import '../modules/delivery_screen.dart';
-import '../modules/finance_screen.dart';
+import '../modules/invoices_screen.dart';
 import '../modules/marketing_screen.dart';
-import '../modules/reports_staff_settings_screen.dart';
+import '../modules/reports_screen.dart';
 import '../modules/returns_screen.dart';
+import '../modules/settings_screen.dart';
+import '../modules/shipping_screen.dart';
+import '../orders/order_history_screen.dart';
 
 class MoreTab extends StatelessWidget {
   const MoreTab({super.key});
@@ -20,6 +22,14 @@ class MoreTab extends StatelessWidget {
 
     final salesModules = [
       _ModuleItem(
+        title: 'Order History',
+        subtitle: '${store.completedOrdersCount} completed orders',
+        icon: Icons.history_rounded,
+        allowed: store.hasModuleAccess('Order History'),
+        onTap: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const OrderHistoryScreen())),
+      ),
+      _ModuleItem(
         title: 'Returns & Exchanges',
         subtitle: '${store.pendingReturnsCount} pending',
         icon: Icons.assignment_return_outlined,
@@ -28,16 +38,8 @@ class MoreTab extends StatelessWidget {
             context, MaterialPageRoute(builder: (_) => const ReturnsScreen())),
       ),
       _ModuleItem(
-        title: 'Delivery Tracker',
-        subtitle: 'Couriers & dispatch',
-        icon: Icons.local_shipping_outlined,
-        allowed: store.hasModuleAccess('Delivery'),
-        onTap: () => Navigator.push(
-            context, MaterialPageRoute(builder: (_) => const DeliveryScreen())),
-      ),
-      _ModuleItem(
         title: 'Customers',
-        subtitle: '${store.customers.length} shoppers',
+        subtitle: '${store.customers.length} profiles & invoices',
         icon: Icons.people_outline,
         allowed: store.hasModuleAccess('Customers'),
         onTap: () => Navigator.push(
@@ -47,20 +49,12 @@ class MoreTab extends StatelessWidget {
 
     final catalogMarketing = [
       _ModuleItem(
-        title: 'Categories & SKUs',
+        title: 'Categories',
         subtitle: '${store.categories.length} categories',
         icon: Icons.category_outlined,
         allowed: store.hasModuleAccess('Categories'),
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const CategoriesSkuScreen())),
-      ),
-      _ModuleItem(
-        title: 'Coupons & Offers',
-        subtitle: '${store.coupons.length} promo codes',
-        icon: Icons.local_offer_outlined,
-        allowed: store.hasModuleAccess('Coupons'),
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const MarketingScreen(initialTab: 0))),
+            MaterialPageRoute(builder: (_) => const CategoriesScreen())),
       ),
       _ModuleItem(
         title: 'Homepage Banners',
@@ -68,61 +62,45 @@ class MoreTab extends StatelessWidget {
         icon: Icons.view_carousel_outlined,
         allowed: store.hasModuleAccess('Banners'),
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const MarketingScreen(initialTab: 1))),
+            MaterialPageRoute(builder: (_) => const MarketingScreen(initialTab: 0))),
       ),
       _ModuleItem(
         title: 'Reviews Moderation',
-        subtitle: '${store.reviews.length} reviews',
+        subtitle: '${store.reviews.length} customer reviews',
         icon: Icons.rate_review_outlined,
         allowed: store.hasModuleAccess('Reviews'),
         onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const MarketingScreen(initialTab: 2))),
+            MaterialPageRoute(builder: (_) => const MarketingScreen(initialTab: 1))),
       ),
     ];
 
     final financeAdmin = [
       _ModuleItem(
-        title: 'Payments & COD',
-        subtitle: 'Pending ${formatInr(store.pendingCodAmount)}',
-        icon: Icons.account_balance_wallet_outlined,
-        allowed: store.hasModuleAccess('Payments') || store.hasModuleAccess('COD'),
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const FinanceScreen(initialTab: 0))),
+        title: 'Invoices & Billing',
+        subtitle: '${store.orders.length} GST invoices',
+        icon: Icons.receipt_long_outlined,
+        allowed: store.hasModuleAccess('Invoices'),
+        onTap: () => Navigator.push(
+            context, MaterialPageRoute(builder: (_) => const InvoicesScreen())),
       ),
       _ModuleItem(
         title: 'Shipping Charges',
         subtitle: 'Free >= ${formatInr(store.shipping.freeShippingThreshold)}',
-        icon: Icons.price_change_outlined,
+        icon: Icons.local_shipping_outlined,
         allowed: store.hasModuleAccess('Shipping'),
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const FinanceScreen(initialTab: 2))),
+        onTap: () => Navigator.push(
+            context, MaterialPageRoute(builder: (_) => const ShippingScreen())),
       ),
       _ModuleItem(
-        title: 'Reports & Stock Log',
-        subtitle: 'Sales & valuation',
+        title: 'Reports & Analytics',
+        subtitle: '5-tab performance metrics',
         icon: Icons.bar_chart_rounded,
         allowed: store.hasModuleAccess('Reports'),
         onTap: () => Navigator.push(
             context, MaterialPageRoute(builder: (_) => const ReportsScreen())),
       ),
       _ModuleItem(
-        title: 'Staff & Roles',
-        subtitle: '${store.staff.length} team members',
-        icon: Icons.admin_panel_settings_outlined,
-        allowed: store.hasModuleAccess('Staff'),
-        onTap: () => Navigator.push(
-            context, MaterialPageRoute(builder: (_) => const StaffRolesScreen())),
-      ),
-      _ModuleItem(
-        title: 'Activity Logs',
-        subtitle: '${store.activityLogs.length} audit events',
-        icon: Icons.history_rounded,
-        allowed: store.hasModuleAccess('Logs'),
-        onTap: () => Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const ActivityLogsScreen())),
-      ),
-      _ModuleItem(
-        title: 'Store & WhatsApp',
+        title: 'Website Settings',
         subtitle: store.business.whatsappNumber,
         icon: Icons.settings_outlined,
         allowed: store.hasModuleAccess('Settings'),
@@ -153,34 +131,41 @@ class MoreTab extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(store.currentUser.name,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w800, fontSize: 15)),
-                        Text(store.currentUser.email,
-                            style: const TextStyle(
-                                fontSize: 12, color: AppColors.mutedText)),
-                      ],
-                    ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        store.currentUser.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 15),
+                      ),
+                      Text(
+                        store.currentUser.email,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.mutedText),
+                      ),
+                    ],
                   ),
-                  StatusBadge(label: store.currentUser.roleLabel),
+                ),
+                const SizedBox(width: 6),
+                StatusBadge(label: store.currentUser.roleLabel),
                 ],
               ),
               const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                initialValue: store.currentUser.roleId,
-                decoration: const InputDecoration(
-                  labelText: 'Switch Role Preview (RBAC Demo)',
-                  isDense: true,
-                ),
-                items: SeedData.roles
-                    .map((r) => DropdownMenuItem(value: r.id, child: Text(r.name)))
-                    .toList(),
-                onChanged: (v) {
-                  if (v != null) store.switchRolePreview(v);
+              BoutiqueDropdown(
+                label: 'Preview Role (RBAC)',
+                value: store.currentRole.name,
+                options: SeedData.roles.map((r) => r.name).toList(),
+                icon: Icons.verified_user_outlined,
+                onChanged: (name) {
+                  final role =
+                      SeedData.roles.firstWhere((r) => r.name == name);
+                  store.switchRolePreview(role.id);
                 },
               ),
             ],
@@ -191,7 +176,7 @@ class MoreTab extends StatelessWidget {
         const SizedBox(height: 14),
         _ModuleGroup(title: 'Catalog & Marketing', items: catalogMarketing),
         const SizedBox(height: 14),
-        _ModuleGroup(title: 'Finance, Analytics & Management', items: financeAdmin),
+        _ModuleGroup(title: 'Finance, Analytics & Configuration', items: financeAdmin),
         const SizedBox(height: 18),
         OutlinedButton.icon(
           onPressed: store.logout,
@@ -231,6 +216,31 @@ class _ModuleGroup extends StatelessWidget {
     final visible = items.where((i) => i.allowed).toList();
     if (visible.isEmpty) return const SizedBox.shrink();
 
+    final rows = <Widget>[];
+    for (int i = 0; i < visible.length; i += 2) {
+      final leftItem = visible[i];
+      final rightItem = i + 1 < visible.length ? visible[i + 1] : null;
+      rows.add(
+        Padding(
+          padding: EdgeInsets.only(bottom: i + 2 < visible.length ? 10 : 0),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _ModuleTileCard(item: leftItem)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: rightItem != null
+                      ? _ModuleTileCard(item: rightItem)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -243,73 +253,65 @@ class _ModuleGroup extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        GridView.builder(
-          itemCount: visible.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.52,
-          ),
-          itemBuilder: (_, i) {
-            final item = visible[i];
-            return InkWell(
-              onTap: item.onTap,
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                padding: const EdgeInsets.all(13),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.cardBorder),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        color: AppColors.warmCream,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Icon(item.icon,
-                          color: AppColors.terracotta, size: 19),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13,
-                            color: AppColors.charcoal,
-                          ),
-                        ),
-                        Text(
-                          item.subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: AppColors.mutedText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
+        ...rows,
       ],
+    );
+  }
+}
+
+class _ModuleTileCard extends StatelessWidget {
+  final _ModuleItem item;
+  const _ModuleTileCard({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: item.onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.cardBorder),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: AppColors.warmCream,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(item.icon, color: AppColors.terracotta, size: 20),
+            ),
+            const SizedBox(height: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 13.5),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  item.subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 11.5, color: AppColors.mutedText),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

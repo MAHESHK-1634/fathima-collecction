@@ -38,7 +38,6 @@ export function buildAdminOrderWhatsAppText(order, originUrl = '') {
     `📦 *Order ID:* #${order.id}`,
     `📅 *Date:* ${order.date}`,
     `💳 *Payment:* ${order.paymentMethod}`,
-    order.couponCode ? `🏷️ *Coupon:* ${order.couponCode}` : null,
     ``,
     `👤 *CUSTOMER DETAILS*`,
     `• Name: ${addr.fullName || 'Guest Customer'}`,

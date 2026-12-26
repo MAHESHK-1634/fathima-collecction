@@ -4,6 +4,7 @@ import { productService } from '../../services/productService';
 import HeroSlider from '../../components/home/HeroSlider';
 import TrustBar from '../../components/home/TrustBar';
 import ShopByCategory from '../../components/home/ShopByCategory';
+import SpecialOfferSection from '../../components/home/SpecialOfferSection';
 import NewArrivalsSection from '../../components/home/NewArrivalsSection';
 import ProductCarousel from '../../components/home/ProductCarousel';
 import PromoBanner from '../../components/home/PromoBanner';
@@ -32,6 +33,9 @@ export default function HomePage() {
 
       {/* 3. Shop by Category */}
       <ShopByCategory />
+
+      {/* 3.5 Special Offers (Under ₹799 & ₹999) */}
+      <SpecialOfferSection />
 
       {/* 4. New Arrivals (Signature Asymmetric Grid) */}
       <NewArrivalsSection products={newArrivals} />

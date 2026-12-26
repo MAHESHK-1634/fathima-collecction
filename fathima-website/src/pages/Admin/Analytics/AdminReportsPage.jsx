@@ -254,7 +254,7 @@ export default function AdminReportsPage() {
                   ? formatPrice(metrics.discounts)
                   : adminOrders.length
               }
-              change={section === 'revenue' ? 'Coupons & offers' : 'Fulfilment queue'}
+              change={section === 'revenue' ? 'Special offers' : 'Fulfilment queue'}
               icon={Users}
             />
           </div>

@@ -262,10 +262,10 @@ export default function ProductDetailsPage() {
             <div className="bg-white -mx-4 px-4 py-5 border-b border-[#EFE2D5] sm:mx-0 sm:rounded-[24px] sm:border sm:p-7 sm:shadow-soft space-y-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D2622A]">
+                  <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D2622A]">
                     {product.brand} • {product.subcategory}
                   </span>
-                  <h1 className="font-serif text-2xl sm:text-4xl text-[#1C1C1C] mt-1 leading-tight">
+                  <h1 className="font-serif text-[26px] sm:text-[40px] text-[#1C1C1C] mt-1 leading-tight">
                     {product.name}
                   </h1>
                 </div>
@@ -273,7 +273,7 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Rating & SKU */}
-              <div className="flex flex-wrap items-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FDF3EA] border border-[#EFE2D5] font-semibold text-[#1C1C1C]">
                   <Star className="w-3.5 h-3.5 fill-[#E8A317] text-[#E8A317]" />
                   {product.rating.toFixed(1)}
@@ -285,20 +285,20 @@ export default function ProductDetailsPage() {
 
               {/* Pricing */}
               <div className="flex items-baseline flex-wrap gap-3 pb-4 border-b border-[#EFE2D5]">
-                <span className="font-serif text-3xl sm:text-4xl font-semibold text-[#1C1C1C]">
+                <span className="font-serif text-[32px] sm:text-[42px] font-semibold text-[#1C1C1C]">
                   {formatPrice(product.price)}
                 </span>
                 {product.mrp > product.price && (
-                  <span className="text-base text-[#7A4A22]/60 line-through">
+                  <span className="text-base sm:text-lg text-[#7A4A22]/60 line-through">
                     {formatPrice(product.mrp)}
                   </span>
                 )}
                 {product.discountPercentage > 0 && (
-                  <span className="px-3 py-1 rounded-full bg-[#F6DCC6] text-[#D2622A] text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#F6DCC6] text-[#D2622A] text-xs sm:text-sm font-semibold">
                     {product.discountPercentage}% OFF
                   </span>
                 )}
-                <span className="w-full text-[11px] text-[#7A4A22]/75">
+                <span className="w-full text-xs text-[#7A4A22]/75">
                   Inclusive of all taxes
                 </span>
               </div>
@@ -476,26 +476,26 @@ export default function ProductDetailsPage() {
               {/* About This Product */}
               <div className="pt-4 border-t border-[#EFE2D5] space-y-4">
                 <div>
-                  <h2 className="font-serif text-lg sm:text-xl text-[#1C1C1C] mb-1.5">
+                  <h2 className="font-serif text-xl sm:text-2xl text-[#1C1C1C] mb-1.5">
                     About This Product
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#7A4A22] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#7A4A22] leading-relaxed">
                     {product.description}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 border-t border-[#EFE2D5]/70">
                   <div className="p-3 rounded-2xl bg-[#FDF3EA]/80 border border-[#EFE2D5]">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D2622A]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D2622A]">
                       Fabric & Craft
                     </p>
-                    <p className="text-xs sm:text-sm text-[#1C1C1C] mt-1">{product.fabric}</p>
+                    <p className="text-sm sm:text-[15px] text-[#1C1C1C] mt-1">{product.fabric}</p>
                   </div>
                   <div className="p-3 rounded-2xl bg-[#FDF3EA]/80 border border-[#EFE2D5]">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D2622A]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D2622A]">
                       Wash & Care
                     </p>
-                    <p className="text-xs sm:text-sm text-[#1C1C1C] mt-1">{product.care}</p>
+                    <p className="text-sm sm:text-[15px] text-[#1C1C1C] mt-1">{product.care}</p>
                   </div>
                 </div>
               </div>

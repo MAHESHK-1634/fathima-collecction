@@ -164,6 +164,8 @@ export default function ProductsPage() {
     ? 'Trending Styles'
     : filterParam === 'sale'
     ? 'Festive & Seasonal Sale'
+    : filters.maxPrice < 9000
+    ? `Under ₹${filters.maxPrice}`
     : 'All Collections';
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);

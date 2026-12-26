@@ -292,7 +292,7 @@ export default function OrderDetailsPage() {
             </div>
             {order.discount > 0 && (
               <div className="flex justify-between text-[#2E9E5B]">
-                <span>Coupon Discount</span>
+                <span>Offer Savings</span>
                 <span>− {formatPrice(order.discount)}</span>
               </div>
             )}
